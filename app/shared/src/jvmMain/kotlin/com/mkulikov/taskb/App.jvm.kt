@@ -4,8 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.mkulikov.taskb.core.database.AppDatabase
 import com.mkulikov.taskb.core.database.open
+import com.mkulikov.taskb.ui.layout.DeviceType
 
 @Composable
 actual fun App() {
-    App(databaseFactory = remember { { AppDatabase.open() } })
+    App(databaseFactory = remember { { AppDatabase.open() } }, deviceType = DeviceType.Desktop)
 }

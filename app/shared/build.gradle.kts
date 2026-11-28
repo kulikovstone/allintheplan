@@ -96,6 +96,7 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.window)
         }
         jvmTest.dependencies {
             implementation(project(":feature:item:api"))
