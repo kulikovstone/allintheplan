@@ -60,7 +60,7 @@ class EventEditorTimingTest {
     }
 
     @Test
-    fun `choosing time supplies an end thirty minutes later and midnight advances the end date`(): TestResult {
+    fun `choosing time supplies an end one hour later and midnight advances the end date`(): TestResult {
         return runTest {
             val repo = FakeEventRepository()
             ItemEditorStore(
@@ -80,11 +80,11 @@ class EventEditorTimingTest {
                         expected = LocalDate(year = 2026, month = 11, day = 7),
                         actual = store.eventSchedule.endDate,
                     )
-                    assertEquals(expected = LocalTime(hour = 0, minute = 20), actual = store.eventSchedule.endTime)
-                    assertEquals(expected = 30, actual = store.eventSchedule.editedDurationMinutes)
+                    assertEquals(expected = LocalTime(hour = 0, minute = 50), actual = store.eventSchedule.endTime)
+                    assertEquals(expected = 60, actual = store.eventSchedule.editedDurationMinutes)
                     store.accept(intent = ItemEditorIntent.Save)
                     runCurrent()
-                    assertEquals(expected = 30, actual = repo.lastWrite?.durationMinutes)
+                    assertEquals(expected = 60, actual = repo.lastWrite?.durationMinutes)
                 }
         }
     }
@@ -170,14 +170,14 @@ class EventEditorTimingTest {
                         expected = LocalDate(year = 2026, month = 11, day = 12),
                         actual = store.eventSchedule.endDate,
                     )
-                    assertEquals(expected = LocalTime(hour = 9, minute = 30), actual = store.eventSchedule.endTime)
+                    assertEquals(expected = LocalTime(hour = 10, minute = 0), actual = store.eventSchedule.endTime)
                     store.accept(intent = ItemEditorIntent.DurationChanged(minutes = 15))
                     runCurrent()
                     assertEquals(
                         expected = LocalDate(year = 2026, month = 11, day = 12),
                         actual = store.eventSchedule.endDate,
                     )
-                    assertEquals(expected = LocalTime(hour = 9, minute = 30), actual = store.eventSchedule.endTime)
+                    assertEquals(expected = LocalTime(hour = 10, minute = 0), actual = store.eventSchedule.endTime)
                     store.accept(intent = ItemEditorIntent.StartTimeChanged(time = null))
                     runCurrent()
                     assertEquals(
@@ -256,7 +256,7 @@ class EventEditorTimingTest {
                         assertFalse(actual = store.state.value.canSave, message = original.name)
                         assertEquals(expected = original.endDate, actual = store.eventSchedule.endDate)
                         assertEquals(
-                            expected = if (original.startTime == null) null else original.durationMinutes ?: 30,
+                            expected = if (original.startTime == null) null else original.durationMinutes ?: 60,
                             actual = store.eventSchedule.editedDurationMinutes,
                         )
                     }

@@ -68,17 +68,17 @@ class EventTimingTest {
     }
 
     @Test
-    fun `a timed event defaults to thirty minutes even when the duration is explicitly omitted`() {
+    fun `a timed event defaults to one hour even when the duration is explicitly omitted`() {
         val date = LocalDate(year = 2026, month = 11, day = 6)
         val event = Event(name = "Call", dueDate = date, startTime = LocalTime(hour = 12, minute = 0))
-        assertEquals(expected = 30, actual = event.durationMinutes)
+        assertEquals(expected = 60, actual = event.durationMinutes)
         assertEquals(
-            expected = LocalDateTime(year = 2026, month = 11, day = 6, hour = 12, minute = 30),
+            expected = LocalDateTime(year = 2026, month = 11, day = 6, hour = 13, minute = 0),
             actual = event.endDateTime,
         )
         val late = event.copy(startTime = LocalTime(hour = 23, minute = 45), durationMinutes = null)
         assertEquals(
-            expected = LocalDateTime(year = 2026, month = 11, day = 7, hour = 0, minute = 15),
+            expected = LocalDateTime(year = 2026, month = 11, day = 7, hour = 0, minute = 45),
             actual = late.endDateTime,
         )
         assertTrue(actual = late.occursOn(date = date))

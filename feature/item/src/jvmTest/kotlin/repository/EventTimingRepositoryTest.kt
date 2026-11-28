@@ -43,7 +43,7 @@ class EventTimingRepositoryTest {
     }
 
     @Test
-    fun `a timed save defaults missing duration to thirty minutes and rejects invalid durations`() {
+    fun `a timed save defaults missing duration to one hour and rejects invalid durations`() {
         runBlocking<Unit> {
             val db = AppDatabase.open(file = folder.root.toPath().resolve("default-duration.db"))
             try {
@@ -57,8 +57,8 @@ class EventTimingRepositoryTest {
                     )
                 )
                 val saved = repo.events.first().single()
-                assertEquals(expected = 30, actual = saved.durationMinutes)
-                assertEquals(expected = 30, actual = db.eventDao().getById(id = saved.id)?.durationMinutes)
+                assertEquals(expected = 60, actual = saved.durationMinutes)
+                assertEquals(expected = 60, actual = db.eventDao().getById(id = saved.id)?.durationMinutes)
                 assertFailsWith<IllegalArgumentException> { repo.save(event = saved.copy(durationMinutes = 0)) }
                 assertFailsWith<IllegalArgumentException> { repo.save(event = saved.copy(durationMinutes = -1)) }
                 assertFailsWith<IllegalArgumentException> {
@@ -69,7 +69,7 @@ class EventTimingRepositoryTest {
                 assertNull(actual = db.eventDao().getById(id = saved.id)?.durationMinutes)
                 val timedAgain = saved.copy(startTime = LocalTime(hour = 15, minute = 0), durationMinutes = null)
                 assertTrue(actual = repo.save(event = timedAgain))
-                assertEquals(expected = 30, actual = repo.getById(id = saved.id)?.durationMinutes)
+                assertEquals(expected = 60, actual = repo.getById(id = saved.id)?.durationMinutes)
                 assertTrue(actual = repo.save(event = timedAgain.copy(durationMinutes = 45)))
                 assertTrue(actual = repo.save(event = timedAgain.copy(startTime = LocalTime(hour = 16, minute = 0))))
                 assertEquals(expected = 45, actual = repo.getById(id = saved.id)?.durationMinutes)
