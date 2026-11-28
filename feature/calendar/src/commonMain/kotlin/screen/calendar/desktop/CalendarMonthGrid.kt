@@ -76,7 +76,7 @@ internal fun CalendarMonthGrid(
     val weather = state.weatherByDate
     Column(
         modifier = modifier
-            .calendarMonthGestures(onIntent = onIntent)
+            .calendarScrollNavigation(onIntent = onIntent)
             .testTag(tag = "calendar-grid")
             .clipToBounds()
             .border(width = 1.dp, color = colors.border)

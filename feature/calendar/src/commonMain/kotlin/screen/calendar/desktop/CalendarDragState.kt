@@ -2,7 +2,6 @@ package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.runtime.Composable
@@ -97,7 +96,6 @@ internal class CalendarDragState {
     }
 }
 
-/** Mouse dragging starts after slop; touch dragging starts after a long press, leaving swipes to the month grid. */
 @Composable
 internal fun Modifier.calendarTaskDrag(
     task: CalendarItem,
@@ -118,12 +116,10 @@ internal fun Modifier.calendarTaskDrag(
             try {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
-                    val start = if (down.type == PointerType.Mouse) {
-                        awaitTouchSlopOrCancellation(pointerId = down.id) { change, _ -> change.consume() }
-                    } else {
-                        awaitLongPressOrCancellation(pointerId = down.id)
+                    if (down.type != PointerType.Mouse) return@awaitEachGesture
+                    val start = awaitTouchSlopOrCancellation(pointerId = down.id) { change, _ ->
+                        change.consume()
                     } ?: return@awaitEachGesture
-                    start.consume()
                     val origin = coordinates?.takeIf { coordinates ->
                         coordinates.isAttached
                     } ?: return@awaitEachGesture
