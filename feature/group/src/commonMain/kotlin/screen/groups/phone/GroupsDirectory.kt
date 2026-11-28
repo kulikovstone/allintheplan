@@ -33,9 +33,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.group.api.model.Group
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.screen.groups.GroupFilter
 import com.mkulikov.taskb.feature.group.screen.groups.GroupSort
 import com.mkulikov.taskb.feature.group.screen.groups.GroupsState
+import com.mkulikov.taskb.feature.group.screen.groups.emptyMessage
 import com.mkulikov.taskb.ui.component.TaskBLoadError
 import com.mkulikov.taskb.ui.component.TaskBLoading
 import com.mkulikov.taskb.ui.component.TaskBSortHeader
@@ -43,6 +45,7 @@ import com.mkulikov.taskb.ui.component.TaskBVerticalScrollbar
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 private const val GroupNameWeight = 0.6f
 private const val GroupCountWeight = 0.2f
@@ -112,7 +115,7 @@ internal fun GroupsDirectory(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             GroupColumnHeading(
-                label = "Name",
+                label = stringResource(resource = Res.string.name),
                 sort = GroupSort.Name,
                 state = state,
                 onSort = onSort,
@@ -121,7 +124,7 @@ internal fun GroupsDirectory(
                     .padding(start = GroupRowStartPadding + GroupIconSize + GroupNamePadding),
             )
             GroupColumnHeading(
-                label = "Tasks",
+                label = stringResource(resource = Res.string.tasks),
                 sort = GroupSort.Tasks,
                 state = state,
                 onSort = onSort,
@@ -130,7 +133,7 @@ internal fun GroupsDirectory(
                     .padding(start = GroupCountPadding),
             )
             GroupColumnHeading(
-                label = "Events",
+                label = stringResource(resource = Res.string.events),
                 sort = GroupSort.Events,
                 state = state,
                 onSort = onSort,
@@ -143,7 +146,7 @@ internal fun GroupsDirectory(
         when {
             state.isLoading -> TaskBLoading(modifier = Modifier.weight(weight = 1f))
             state.loadError != null -> TaskBLoadError(
-                message = state.loadError,
+                message = stringResource(resource = state.loadError),
                 onRetry = onRetry,
             )
             groups.isEmpty() -> Box(

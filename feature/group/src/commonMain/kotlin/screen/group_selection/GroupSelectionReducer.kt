@@ -2,6 +2,7 @@ package com.mkulikov.taskb.feature.group.screen.group_selection
 
 import com.mkulikov.taskb.feature.group.api.GroupSelectionResult
 import com.mkulikov.taskb.feature.group.api.model.Group
+import com.mkulikov.taskb.feature.group.resources.*
 
 internal sealed interface GroupSelectionMessage {
     data class Loaded(val groups: List<Group>) : GroupSelectionMessage
@@ -20,7 +21,7 @@ internal fun reduceGroupSelection(state: GroupSelectionState, message: GroupSele
         GroupSelectionMessage.Loading -> state.copy(isLoading = true, loadError = null)
         GroupSelectionMessage.LoadFailed -> state.copy(
             isLoading = false,
-            loadError = "Couldn't load groups. Please try again.",
+            loadError = Res.string.groups_load_error,
         )
     }
 }

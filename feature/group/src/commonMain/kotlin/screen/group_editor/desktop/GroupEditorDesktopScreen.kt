@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.group.preview.previewGroups
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorActions
 import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorState
 import com.mkulikov.taskb.ui.component.TaskBEditorButton
@@ -19,6 +20,7 @@ import com.mkulikov.taskb.ui.component.TaskBEditorTopAppBar
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupEditorDesktopScreen(
@@ -27,29 +29,33 @@ internal fun GroupEditorDesktopScreen(
     actions: GroupEditorActions,
     onBack: () -> Unit,
 ) {
+    val deleteDescription = stringResource(resource = Res.string.delete_group)
+    val saveDescription = stringResource(resource = Res.string.save_group)
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             TaskBEditorTopAppBar(
-                title = if (state.isNew) "New group" else "Edit group",
+                title = stringResource(resource = if (state.isNew) Res.string.new_group else Res.string.edit_group),
                 onBack = onBack,
                 backEnabled = !state.isWriting,
                 height = 70.dp,
             ) {
                 if (!state.isNew)
                     TaskBEditorButton(
-                        label = "Delete",
+                        label = stringResource(resource = Res.string.delete),
                         icon = TaskBIcons.Delete,
                         onClick = actions::requestDelete,
                         enabled = state.canDelete,
                         destructive = true,
-                        modifier = Modifier.semantics { contentDescription = "Delete group" },
+                        modifier = Modifier.semantics { contentDescription = deleteDescription },
                     )
                 TaskBEditorButton(
-                    label = if (state.isNew) "Create group" else "Save changes",
+                    label = stringResource(
+                        resource = if (state.isNew) Res.string.create_group else Res.string.save_changes,
+                    ),
                     icon = if (state.isNew) TaskBIcons.Add else TaskBIcons.Done,
                     onClick = actions::save,
                     enabled = state.canSave,
-                    modifier = Modifier.semantics { contentDescription = "Save group" },
+                    modifier = Modifier.semantics { contentDescription = saveDescription },
                 )
             }
             Box(

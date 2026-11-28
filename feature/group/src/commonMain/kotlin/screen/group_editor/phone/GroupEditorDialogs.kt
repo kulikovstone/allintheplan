@@ -1,29 +1,31 @@
 package com.mkulikov.taskb.feature.group.screen.group_editor.phone
 
 import androidx.compose.runtime.Composable
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorActions
 import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorDialog
 import com.mkulikov.taskb.ui.dialog.TaskBConfirmationDialog
 import com.mkulikov.taskb.ui.dialog.TaskBMessageDialog
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupEditorDialogs(dialog: GroupEditorDialog?, actions: GroupEditorActions) {
     when (dialog) {
         GroupEditorDialog.NameConflict -> TaskBMessageDialog(
-            title = "Name conflict",
-            message = "A group with this name already exists.",
+            title = stringResource(resource = Res.string.name_conflict),
+            message = stringResource(resource = Res.string.group_name_conflict),
             onDismiss = actions::dismissDialog,
         )
         GroupEditorDialog.ConfirmDelete -> TaskBConfirmationDialog(
-            title = "Delete group",
-            message = "The group will be deleted. Its tasks will be kept.",
-            confirmText = "Delete",
+            title = stringResource(resource = Res.string.delete_group),
+            message = stringResource(resource = Res.string.group_delete_message),
+            confirmText = stringResource(resource = Res.string.delete),
             onConfirm = actions::confirmDelete,
             onDismiss = actions::dismissDialog,
         )
         is GroupEditorDialog.Error -> TaskBMessageDialog(
-            title = "Group error",
-            message = dialog.message,
+            title = stringResource(resource = Res.string.group_error),
+            message = stringResource(resource = dialog.message),
             onDismiss = actions::dismissDialog,
         )
         null -> Unit

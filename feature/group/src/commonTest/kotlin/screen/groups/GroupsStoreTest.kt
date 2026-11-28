@@ -54,7 +54,8 @@ class GroupsStoreTest {
                     expected = listOf(element = "Ideas"),
                     actual = store.state.value.visibleGroups.map(transform = Group::name),
                 )
-                assertEquals(expected = "1 of 4 groups", actual = store.state.value.summary)
+                assertEquals(expected = 1, actual = store.state.value.filteredCount)
+                assertEquals(expected = 4, actual = store.state.value.groups.size)
                 store.state.value.query.setTextAndPlaceCursorAtEnd(text = "")
                 store.accept(intent = GroupsIntent.Filter(filter = GroupFilter.All))
                 store.accept(intent = GroupsIntent.Sort(sort = GroupSort.Tasks))

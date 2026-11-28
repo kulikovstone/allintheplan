@@ -8,6 +8,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
         commonMain.dependencies {
+            implementation(libs.compose.resources)
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.kotlinx.coroutines.core)
@@ -25,4 +26,8 @@ kotlin {
             implementation(project(":ui"))
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.mkulikov.taskb.feature.item.resources"
 }

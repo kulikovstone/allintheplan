@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavKey
+import com.mkulikov.taskb.app.shared.resources.*
 import com.mkulikov.taskb.core.navigation.AppRoot
 import com.mkulikov.taskb.feature.calendar.api.CalendarRoute
 import com.mkulikov.taskb.feature.hello.api.HelloRoute
@@ -20,6 +21,7 @@ import com.mkulikov.taskb.feature.settings.api.IThemeSettings
 import com.mkulikov.taskb.ui.component.TaskBLoading
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlinx.coroutines.CancellationException
+import org.jetbrains.compose.resources.getString
 
 @Composable
 internal fun TaskBApp(settings: IAppSettings, themeSettings: IThemeSettings, appVersion: String = AppVersion.value) {
@@ -33,7 +35,7 @@ internal fun TaskBApp(settings: IAppSettings, themeSettings: IThemeSettings, app
         } catch (exception: CancellationException) {
             throw exception
         } catch (_: Exception) {
-            initialError = "Couldn't read settings."
+            initialError = getString(resource = Res.string.settings_read_error)
             true
         }
         startDestination = if (showWelcomeScreen) {

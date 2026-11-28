@@ -5,6 +5,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            implementation(libs.compose.resources)
             implementation(libs.koin.core)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.koin.compose)
@@ -25,4 +26,8 @@ kotlin {
         jvmMain.dependencies { implementation(libs.ktor.client.cio) }
         androidMain.dependencies { implementation(libs.ktor.client.cio) }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.mkulikov.taskb.feature.settings.resources"
 }

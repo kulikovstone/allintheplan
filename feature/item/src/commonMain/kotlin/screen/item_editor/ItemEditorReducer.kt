@@ -4,9 +4,12 @@ import androidx.compose.foundation.text.input.TextFieldState
 import com.mkulikov.taskb.feature.group.api.model.Group
 import com.mkulikov.taskb.feature.item.api.model.Event
 import com.mkulikov.taskb.feature.item.api.model.Item
+import com.mkulikov.taskb.feature.item.api.model.ItemType
 import com.mkulikov.taskb.feature.item.api.model.Task
 import com.mkulikov.taskb.feature.item.api.model.endDateTime
+import com.mkulikov.taskb.feature.item.resources.*
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.StringResource
 
 internal sealed interface ItemEditorMessage {
     data class Loaded(val item: Item?) : ItemEditorMessage
@@ -35,7 +38,7 @@ internal sealed interface ItemEditorMessage {
 
     data object Finished : ItemEditorMessage
 
-    data class Failed(val message: String) : ItemEditorMessage
+    data class Failed(val message: StringResource) : ItemEditorMessage
 }
 
 internal fun reduceItemEditor(state: ItemEditorState, message: ItemEditorMessage): ItemEditorState {
@@ -56,14 +59,14 @@ internal fun reduceItemEditor(state: ItemEditorState, message: ItemEditorMessage
         ItemEditorMessage.GroupsLoading -> state.copy(isLoadingGroups = true, groupsLoadError = null)
         ItemEditorMessage.GroupsLoadFailed -> state.copy(
             isLoadingGroups = false,
-            groupsLoadError = "Couldn't load groups. Please try again.",
+            groupsLoadError = Res.string.groups_load_error,
         )
         is ItemEditorMessage.Today -> state.copy(today = message.value)
         is ItemEditorMessage.Dialog -> state.copy(dialog = message.value)
         ItemEditorMessage.Loading -> state.copy(isLoading = true, loadError = null)
         ItemEditorMessage.LoadFailed -> state.copy(
             isLoading = false,
-            loadError = "Couldn't load this ${state.type.name.lowercase()}. Please try again.",
+            loadError = if (state.type == ItemType.Task) Res.string.task_load_error else Res.string.event_load_error,
         )
         ItemEditorMessage.Saving -> state.copy(isSaving = true, dialog = null)
         ItemEditorMessage.Finished -> state.copy(isSaving = false, isFinished = true)
@@ -75,7 +78,10 @@ internal fun reduceItemEditor(state: ItemEditorState, message: ItemEditorMessage
 }
 
 private fun ItemEditorState.loaded(item: Item?): ItemEditorState {
-    if (item == null) return copy(isLoading = false, loadError = "This ${type.name.lowercase()} no longer exists.")
+    if (item == null) return copy(
+        isLoading = false,
+        loadError = if (type == ItemType.Task) Res.string.task_missing else Res.string.event_missing,
+    )
     val original = if (item is Event && item.startTime != null && (item.durationMinutes ?: 0) <= 0) {
         item.copy(durationMinutes = Event.DEFAULT_DURATION_MINUTES)
     } else {

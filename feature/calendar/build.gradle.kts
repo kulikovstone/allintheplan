@@ -23,6 +23,9 @@ kotlin {
             implementation(project(":feature:settings:api"))
             implementation(project(":ui"))
         }
+        jvmTest.dependencies {
+            runtimeOnly(compose.desktop.currentOs)
+        }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
         }

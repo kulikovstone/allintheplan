@@ -10,6 +10,7 @@ import com.mkulikov.taskb.feature.item.screen.item_editor.EventSchedule
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorState
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun EventItemEditorSchedule(
@@ -55,7 +56,11 @@ internal fun EventItemEditorSchedule(
             }
             details.timingError?.let { error ->
                 Spacer(modifier = Modifier.height(height = 8.dp))
-                Text(text = error, style = TaskBTheme.typography.small, color = TaskBTheme.colors.danger)
+                Text(
+                    text = stringResource(resource = error),
+                    style = TaskBTheme.typography.small,
+                    color = TaskBTheme.colors.danger,
+                )
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(space = 24.dp)) {

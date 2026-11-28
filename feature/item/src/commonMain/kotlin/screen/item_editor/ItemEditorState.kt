@@ -8,6 +8,7 @@ import com.mkulikov.taskb.feature.item.api.model.Item
 import com.mkulikov.taskb.feature.item.api.model.ItemType
 import com.mkulikov.taskb.feature.item.api.model.Task
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.StringResource
 
 internal data class ItemEditorState(
     val isNew: Boolean = true,
@@ -19,12 +20,12 @@ internal data class ItemEditorState(
     val groupId: Int? = null,
     val groups: List<Group> = emptyList(),
     val isLoadingGroups: Boolean = true,
-    val groupsLoadError: String? = null,
+    val groupsLoadError: StringResource? = null,
     val today: LocalDate = currentDate(),
     val isLoading: Boolean = false,
     val isSaving: Boolean = false,
     val isFinished: Boolean = false,
-    val loadError: String? = null,
+    val loadError: StringResource? = null,
     val dialog: ItemEditorDialog? = null,
 ) {
     val type: ItemType
@@ -99,5 +100,5 @@ internal sealed interface ItemEditorDialog {
 
     data object MoveOccurrence : ItemEditorDialog
 
-    data class Error(val message: String) : ItemEditorDialog
+    data class Error(val message: StringResource) : ItemEditorDialog
 }

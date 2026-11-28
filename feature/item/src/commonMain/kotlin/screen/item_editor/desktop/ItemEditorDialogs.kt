@@ -3,6 +3,8 @@ package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
 import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
+import com.mkulikov.taskb.feature.item.api.model.ItemType
+import com.mkulikov.taskb.feature.item.resources.*
 import com.mkulikov.taskb.feature.item.screen.item_editor.EventSchedule
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorDialog
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
@@ -12,6 +14,7 @@ import com.mkulikov.taskb.ui.dialog.TaskBChoiceDialog
 import com.mkulikov.taskb.ui.dialog.TaskBConfirmationDialog
 import com.mkulikov.taskb.ui.dialog.TaskBDialogChoice
 import com.mkulikov.taskb.ui.dialog.TaskBMessageDialog
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ItemEditorDialogs(
@@ -19,17 +22,27 @@ internal fun ItemEditorDialogs(
     onIntent: (ItemEditorIntent) -> Unit,
     availableHeight: Dp,
 ) {
-    val label = state.type.name.lowercase()
     val event = state.schedule.details as? EventSchedule
     when (val dialog = state.dialog) {
         ItemEditorDialog.ConfirmDelete -> TaskBConfirmationDialog(
-            title = "Delete $label",
-            message = "Delete \"${state.normalizedName}\"?",
-            confirmText = "Delete",
+            title = stringResource(
+                resource = if (state.type == ItemType.Task) {
+                    Res.string.delete_item_task
+                } else {
+                    Res.string.delete_item_event
+                },
+            ),
+            message = stringResource(Res.string.confirm_delete_named_item, state.normalizedName),
+            confirmText = stringResource(resource = Res.string.delete),
             onConfirm = { onIntent(ItemEditorIntent.ConfirmDelete) },
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
         )
-        is ItemEditorDialog.Error -> TaskBMessageDialog(title = state.type.name, message = dialog.message) {
+        is ItemEditorDialog.Error -> TaskBMessageDialog(
+            title = stringResource(
+                resource = if (state.type == ItemType.Task) Res.string.type_task else Res.string.type_event,
+            ),
+            message = stringResource(resource = dialog.message),
+        ) {
             onIntent(ItemEditorIntent.DismissDialog)
         }
         ItemEditorDialog.DatePicker -> TaskBDatePicker(
@@ -54,29 +67,35 @@ internal fun ItemEditorDialogs(
             availableHeight = availableHeight,
         )
         ItemEditorDialog.StartTimePicker -> EventTimePickerDialog(
-            title = "Choose time",
+            title = stringResource(resource = Res.string.choose_time),
             initialTime = event?.startTime,
             availableHeight = availableHeight,
             onConfirm = { time -> onIntent(ItemEditorIntent.StartTimeChanged(time = time)) },
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
         )
         ItemEditorDialog.EndTimePicker -> EventTimePickerDialog(
-            title = "Choose end time",
+            title = stringResource(resource = Res.string.choose_end_time),
             initialTime = event?.endTime ?: event?.startTime,
             availableHeight = availableHeight,
             onConfirm = { time -> onIntent(ItemEditorIntent.EndTimeChanged(time = time)) },
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
         )
         ItemEditorDialog.DeleteOccurrence -> TaskBChoiceDialog(
-            title = "Delete repeating $label",
+            title = stringResource(
+                resource = if (state.type == ItemType.Task) {
+                    Res.string.delete_repeating_item_task
+                } else {
+                    Res.string.delete_repeating_item_event
+                },
+            ),
             message = if (event == null) {
-                "Choose which events to delete. Deleting the entire task also removes its completed history."
+                stringResource(resource = Res.string.delete_task_scope_message)
             } else {
-                "Choose which occurrences to delete."
+                stringResource(resource = Res.string.delete_event_scope_message)
             },
             choices = listOf(
                 TaskBDialogChoice(
-                    label = "Only this event",
+                    label = stringResource(resource = Res.string.only_this_event),
                     onClick = {
                         onIntent(
                             ItemEditorIntent.DeleteOccurrence(scope = ItemChangeScope.ThisOccurrence)
@@ -85,7 +104,7 @@ internal fun ItemEditorDialogs(
                     destructive = true,
                 ),
                 TaskBDialogChoice(
-                    label = "This and following events",
+                    label = stringResource(resource = Res.string.this_and_following_events),
                     onClick = {
                         onIntent(
                             ItemEditorIntent.DeleteOccurrence(scope = ItemChangeScope.ThisAndFollowing)
@@ -94,7 +113,13 @@ internal fun ItemEditorDialogs(
                     destructive = true,
                 ),
                 TaskBDialogChoice(
-                    label = if (event == null) "Entire task and all events" else "Entire event and all occurrences",
+                    label = stringResource(
+                        resource = if (event == null) {
+                            Res.string.entire_task_and_all_events
+                        } else {
+                            Res.string.entire_event_and_all_occurrences
+                        },
+                    ),
                     onClick = {
                         onIntent(ItemEditorIntent.DeleteOccurrence(scope = ItemChangeScope.EntireItem))
                     },
@@ -104,22 +129,27 @@ internal fun ItemEditorDialogs(
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
         )
         ItemEditorDialog.MoveOccurrence -> TaskBChoiceDialog(
-            title = "Move repeating $label",
+            title = stringResource(
+                resource = if (state.type == ItemType.Task) {
+                    Res.string.move_repeating_item_task
+                } else {
+                    Res.string.move_repeating_item_event
+                },
+            ),
             message = if (event == null) {
-                "Choose which events to move. Name and group changes apply to the entire task. " +
-                    "Completed history is preserved."
+                stringResource(resource = Res.string.move_task_scope_message)
             } else {
-                "Choose which occurrences to move. Name, description and group changes apply to the entire event."
+                stringResource(resource = Res.string.move_event_scope_message)
             },
             choices = listOf(
                 TaskBDialogChoice(
-                    label = "Only this event",
+                    label = stringResource(resource = Res.string.only_this_event),
                     onClick = {
                         onIntent(ItemEditorIntent.SaveOccurrence(scope = ItemChangeScope.ThisOccurrence))
                     },
                 ),
                 TaskBDialogChoice(
-                    label = "This and following events",
+                    label = stringResource(resource = Res.string.this_and_following_events),
                     onClick = {
                         onIntent(
                             ItemEditorIntent.SaveOccurrence(scope = ItemChangeScope.ThisAndFollowing)

@@ -17,14 +17,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.group.preview.previewGroups
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.screen.groups.GroupFilter
 import com.mkulikov.taskb.feature.group.screen.groups.GroupSort
 import com.mkulikov.taskb.feature.group.screen.groups.GroupsState
+import com.mkulikov.taskb.feature.group.screen.groups.filterLabels
+import com.mkulikov.taskb.feature.group.screen.groups.summary
 import com.mkulikov.taskb.ui.component.TaskBTextField
 import com.mkulikov.taskb.ui.component.TaskBTopAppBar
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupsPhoneScreen(
@@ -40,7 +44,7 @@ internal fun GroupsPhoneScreen(
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             TaskBTopAppBar(
-                title = "Groups",
+                title = stringResource(resource = Res.string.groups),
                 onBack = onBack,
                 titleSpacing = 4.dp,
                 subtitle = { GroupsSummary(summary = state.summary, colors = colors) },
@@ -48,7 +52,7 @@ internal fun GroupsPhoneScreen(
                 IconButton(onClick = onCreateGroup) {
                     Icon(
                         imageVector = TaskBIcons.Add,
-                        contentDescription = "Add group",
+                        contentDescription = stringResource(resource = Res.string.add_group),
                         tint = colors.accent,
                     )
                 }
@@ -57,8 +61,8 @@ internal fun GroupsPhoneScreen(
                 Column(modifier = Modifier.padding(horizontal = 24.dp)) {
                     TaskBTextField(
                         state = state.query,
-                        description = "Search groups",
-                        placeholder = "Search groups",
+                        description = stringResource(resource = Res.string.search_groups),
+                        placeholder = stringResource(resource = Res.string.search_groups),
                         search = true,
                         modifier = Modifier.fillMaxWidth(),
                     )

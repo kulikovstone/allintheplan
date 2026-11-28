@@ -14,19 +14,20 @@ import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.ui.button.TaskBSelectionButton
 import com.mkulikov.taskb.ui.component.TaskBTextField
 import com.mkulikov.taskb.ui.icon.TaskBIcons
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
-import kotlinx.datetime.format.MonthNames
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun DatePickerMonths(state: DatePickerState) {
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-        val names = if (maxWidth < 280.dp) MonthNames.ENGLISH_ABBREVIATED else MonthNames.ENGLISH_FULL
+        val names = if (maxWidth < 280.dp) TaskBTheme.dates.shortMonths else TaskBTheme.dates.months
         Column(
             modifier = Modifier.fillMaxWidth().heightIn(min = 276.dp),
             verticalArrangement = Arrangement.spacedBy(space = 12.dp),
         ) {
             Text(
-                text = "Choose a month in ${state.month.year}",
+                text = stringResource(Res.string.choose_month_in_year, state.month.year),
                 color = TaskBTheme.colors.muted,
                 style = TaskBTheme.typography.body,
             )
@@ -37,6 +38,11 @@ internal fun DatePickerMonths(state: DatePickerState) {
                 ) {
                     repeat(times = 3) { column ->
                         val index = row * 3 + column
+                        val description = stringResource(
+                            Res.string.choose_month_year,
+                            TaskBTheme.dates.months.names[index],
+                            state.month.year,
+                        )
                         TaskBSelectionButton(
                             label = names.names[index],
                             selected = index == state.month.month.ordinal,
@@ -45,7 +51,7 @@ internal fun DatePickerMonths(state: DatePickerState) {
                                 .weight(weight = 1f)
                                 .semantics {
                                     contentDescription =
-                                        "Choose ${MonthNames.ENGLISH_FULL.names[index]} ${state.month.year}"
+                                        description
                                 },
                         )
                     }
@@ -69,7 +75,7 @@ internal fun DatePickerYears(state: DatePickerState) {
         ) {
             TaskBTextField(
                 state = state.yearText,
-                description = "Year",
+                description = stringResource(resource = Res.string.year),
                 modifier = Modifier.weight(weight = 1f),
                 showClear = false,
                 keyboardType = KeyboardType.Number,
@@ -77,7 +83,7 @@ internal fun DatePickerYears(state: DatePickerState) {
                 inputTransformation = clearError,
             )
             TaskBSelectionButton(
-                label = "Go",
+                label = stringResource(resource = Res.string.go),
                 selected = false,
                 onClick = state::applyYear,
                 modifier = Modifier.width(width = 64.dp),
@@ -85,7 +91,7 @@ internal fun DatePickerYears(state: DatePickerState) {
         }
         if (state.yearError)
             Text(
-                text = "Enter a year between 1 and 9999.",
+                text = stringResource(resource = Res.string.year_out_of_range),
                 color = TaskBTheme.colors.danger,
                 style = TaskBTheme.typography.small,
             )
@@ -94,20 +100,20 @@ internal fun DatePickerYears(state: DatePickerState) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             DatePickerArrow(
-                description = "Previous 20 years",
+                description = stringResource(resource = Res.string.previous_20_years),
                 icon = TaskBIcons.ChevronLeft,
                 onClick = { state.moveYearRange(forward = false) },
                 enabled = state.canShowPreviousYears,
                 height = 40.dp,
             )
             Text(
-                text = "${state.firstVisibleYear}–${state.lastVisibleYear}",
+                text = stringResource(Res.string.year_range, state.firstVisibleYear, state.lastVisibleYear),
                 modifier = Modifier.weight(weight = 1f).wrapContentWidth(),
                 style = TaskBTheme.typography.section,
                 color = TaskBTheme.colors.text,
             )
             DatePickerArrow(
-                description = "Next 20 years",
+                description = stringResource(resource = Res.string.next_20_years),
                 icon = TaskBIcons.ChevronRight,
                 onClick = { state.moveYearRange(forward = true) },
                 enabled = state.canShowNextYears,
@@ -122,6 +128,7 @@ internal fun DatePickerYears(state: DatePickerState) {
                 ) {
                     repeat(times = 4) { column ->
                         val year = state.yearRangeStart + row * 4 + column
+                        val description = stringResource(Res.string.choose_year_value, year)
                         if (year in DatePickerState.FirstYear..DatePickerState.LastYear) {
                             TaskBSelectionButton(
                                 label = year.toString(),
@@ -130,7 +137,7 @@ internal fun DatePickerYears(state: DatePickerState) {
                                 modifier = Modifier
                                     .weight(weight = 1f)
                                     .semantics {
-                                        contentDescription = "Choose year $year"
+                                        contentDescription = description
                                     },
                             )
                         } else {

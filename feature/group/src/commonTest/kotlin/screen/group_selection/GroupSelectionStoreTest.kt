@@ -29,6 +29,7 @@ class GroupSelectionStoreTest {
         return runTest {
             val repository = FakeGroupRepository().apply { values.value = sample }
             GroupSelectionStore(
+                    noGroupLabel = { "No group" },
                     groupsByUsage = repository.groups,
                     selectedGroupId = 7,
                     dispatcher = StandardTestDispatcher(scheduler = testScheduler),
@@ -64,6 +65,7 @@ class GroupSelectionStoreTest {
     fun `filter mode can explicitly select no group even with no groups`(): TestResult {
         return runTest {
             GroupSelectionStore(
+                    noGroupLabel = { "Sans groupe" },
                     groupsByUsage = FakeGroupRepository().groups,
                     showNoGroup = true,
                     noGroupSelected = true,
@@ -76,7 +78,7 @@ class GroupSelectionStoreTest {
                     store.state.value.query.setTextAndPlaceCursorAtEnd(text = "missing")
                     advanceUntilIdle()
                     assertFalse(actual = store.state.value.isNoGroupVisible)
-                    store.state.value.query.setTextAndPlaceCursorAtEnd(text = "  NO GR ")
+                    store.state.value.query.setTextAndPlaceCursorAtEnd(text = "  SANS GR ")
                     advanceUntilIdle()
                     assertTrue(actual = store.state.value.isNoGroupVisible)
                     store.accept(intent = GroupSelectionIntent.Select(groupId = null))
@@ -91,6 +93,7 @@ class GroupSelectionStoreTest {
         return runTest {
             val repository = FakeGroupRepository().apply { failRead = true }
             GroupSelectionStore(
+                    noGroupLabel = { "No group" },
                     groupsByUsage = repository.groups,
                     dispatcher = StandardTestDispatcher(scheduler = testScheduler),
                 )

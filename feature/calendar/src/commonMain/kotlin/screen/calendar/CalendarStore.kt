@@ -2,6 +2,7 @@ package com.mkulikov.taskb.feature.calendar.screen.calendar
 
 import com.mkulikov.taskb.core.mvi.CoroutineStore
 import com.mkulikov.taskb.core.utils.time.currentDate
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.group.api.repository.IGroupRepository
 import com.mkulikov.taskb.feature.holiday.api.model.HolidayCalendar
 import com.mkulikov.taskb.feature.holiday.api.repository.IHolidayRepository
@@ -414,19 +415,21 @@ internal class CalendarStore(
                     if (updated) {
                         null
                     } else if (move.type == ItemType.Task && move.scope == ItemChangeScope.ThisAndFollowing) {
-                        ("This event changed, was deleted, or overlaps completed history. " +
-                            "Reopen it and try again.")
+                        Res.string.move_history_conflict
                     } else {
-                        ("This ${move.type.name.lowercase()} has changed or was " +
-                            "deleted. Please try again.")
+                        if (move.type == ItemType.Task) {
+                            Res.string.task_move_conflict
+                        } else {
+                            Res.string.event_move_conflict
+                        }
                     }
                 } catch (exception: CancellationException) {
                     throw exception
                 } catch (_: Exception) {
                     if (undoing) {
-                        "Couldn't undo the move. Please try again."
+                        Res.string.undo_move_error
                     } else {
-                        "Couldn't move this ${move.type.name.lowercase()}. Please try again."
+                        if (move.type == ItemType.Task) Res.string.task_move_error else Res.string.event_move_error
                     }
                 }
                 emit(value = CalendarMessage.Moved(move = move, undoing = undoing, error = error))

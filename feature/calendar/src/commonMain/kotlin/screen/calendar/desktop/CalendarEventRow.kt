@@ -39,14 +39,8 @@ import com.mkulikov.taskb.feature.item.api.model.startDateTime
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.format.MonthNames
-import kotlinx.datetime.format.Padding
-
-private val eventDateLabel = LocalDate.Format {
-    day(padding = Padding.NONE)
-    chars(value = " ")
-    monthName(names = MonthNames.ENGLISH_ABBREVIATED)
-}
+import kotlinx.datetime.format.DateTimeFormat
+import org.jetbrains.compose.resources.pluralStringResource
 
 internal val calendarEventMarkerWidth = 3.dp
 
@@ -136,6 +130,12 @@ internal fun CalendarEventRow(
                     Text(
                         text = calendarEventTimeRange(
                             task = event,
+                            dateFormat = TaskBTheme.dates.dayWithShortMonth,
+                            duration = calendarEventDuration(
+                                minutes = event.durationMinutes ?: Event.DEFAULT_DURATION_MINUTES,
+                            ) { unit, count ->
+                                pluralStringResource(unit, count, count)
+                            },
                             timeColor = timeColor,
                             onFilterByDate = if (enabled) onFilterByDate else null,
                         ),
@@ -176,6 +176,8 @@ internal fun CalendarEventRow(
 
 internal fun calendarEventTimeRange(
     task: Event,
+    dateFormat: DateTimeFormat<LocalDate>,
+    duration: String,
     timeColor: Color = Color.Unspecified,
     onFilterByDate: ((LocalDate) -> Unit)? = null,
 ): AnnotatedString = buildAnnotatedString {
@@ -185,7 +187,7 @@ internal fun calendarEventTimeRange(
 
     fun appendDate(date: LocalDate) {
         val from = length
-        append(text = eventDateLabel.format(value = date))
+        append(text = dateFormat.format(value = date))
         if (end != null && start.year != end.year) append(text = " ${date.year}")
         if (onFilterByDate != null) {
             addLink(
@@ -205,6 +207,5 @@ internal fun calendarEventTimeRange(
         if (showDates) appendDate(date = end.date)
         withStyle(style = clockStyle) { append(text = end.time.calendarTimeLabel()) }
     }
-    val duration = task.durationMinutes ?: Event.DEFAULT_DURATION_MINUTES
-    append(text = " (${calendarEventDuration(minutes = duration)})")
+    append(text = " ($duration)")
 }

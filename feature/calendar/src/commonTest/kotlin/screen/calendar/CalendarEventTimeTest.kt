@@ -13,9 +13,13 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.time.Instant
+import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.format.MonthNames
+import kotlinx.datetime.format.Padding
+import org.jetbrains.compose.resources.getPluralString
 
 class CalendarEventTimeTest {
     private val start = LocalDate(year = 2026, month = 11, day = 6)
@@ -124,42 +128,42 @@ class CalendarEventTimeTest {
     }
 
     @Test
-    fun `time ranges include duration and dates only when needed`() {
+    fun `time ranges include duration and dates only when needed`() = runTest {
         assertEquals(
             expected = "6 Nov, 18:00–9 Nov, 10:00 (2 days 16 hr)",
-            actual = calendarEventTimeRange(task = trip).text,
+            actual = formattedTimeRange(task = trip).text,
         )
         assertEquals(
             expected = "12:00–13:00 (1 hour)",
-            actual = calendarEventTimeRange(
+            actual = formattedTimeRange(
                 task = trip.copy(startTime = LocalTime(hour = 12, minute = 0), durationMinutes = 60)
             ).text,
         )
         assertEquals(
             expected = "15:00–15:30 (30 min)",
-            actual = calendarEventTimeRange(
+            actual = formattedTimeRange(
                 task = trip.copy(startTime = LocalTime(hour = 15, minute = 0), durationMinutes = 30)
             ).text,
         )
         assertEquals(
             expected = "18:00–19:00 (1 hour)",
-            actual = calendarEventTimeRange(task = trip.copy(durationMinutes = null)).text,
+            actual = formattedTimeRange(task = trip.copy(durationMinutes = null)).text,
         )
         assertEquals(
             expected = "31 Dec 2026, 18:00–1 Jan 2027, 18:00 (1 day)",
-            actual = calendarEventTimeRange(
+            actual = formattedTimeRange(
                 task = trip.copy(dueDate = LocalDate(year = 2026, month = 12, day = 31), durationMinutes = 1440)
             ).text,
         )
-        assertEquals(expected = "2 hr 5 min", actual = calendarEventDuration(minutes = 125))
+        assertEquals(expected = "2 hr 5 min", actual = durationLabel(minutes = 125))
     }
 
     @Test
-    fun `each date in an event range selects its own day across years`() {
+    fun `each date in an event range selects its own day across years`() = runTest {
         val departure = LocalDate(year = 2026, month = 12, day = 31)
         val arrival = LocalDate(year = 2027, month = 1, day = 1)
         val selected = mutableListOf<LocalDate>()
-        val range = calendarEventTimeRange(
+        val range = formattedTimeRange(
             task = trip.copy(dueDate = departure, durationMinutes = 1440),
             onFilterByDate = selected::add,
         )
@@ -298,4 +302,20 @@ class CalendarEventTimeTest {
             actual = calendarMonthEventText(task = event.copy(durationDays = 1), date = start),
         )
     }
+
+    private suspend fun durationLabel(minutes: Int): String = calendarEventDuration(minutes = minutes) { unit, count ->
+        getPluralString(unit, count, count)
+    }
+
+    private suspend fun formattedTimeRange(task: Event, onFilterByDate: ((LocalDate) -> Unit)? = null) =
+        calendarEventTimeRange(
+            task = task,
+            dateFormat = LocalDate.Format {
+                day(padding = Padding.NONE)
+                chars(value = " ")
+                monthName(names = MonthNames.ENGLISH_ABBREVIATED)
+            },
+            duration = durationLabel(minutes = task.durationMinutes ?: Event.DEFAULT_DURATION_MINUTES),
+            onFilterByDate = onFilterByDate,
+        )
 }

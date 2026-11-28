@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
 import com.mkulikov.taskb.feature.group.api.model.Group
 import com.mkulikov.taskb.ui.icon.TaskBIcons
@@ -37,6 +38,7 @@ import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.stringResource
 
 internal val calendarTaskPadding = 2.dp
 internal val calendarTaskCheckboxSize = 20.dp
@@ -138,6 +140,10 @@ internal fun CalendarTaskRow(
         )
         return
     }
+    val completionDescription = stringResource(
+        if (task.isCompleted) Res.string.mark_incomplete else Res.string.complete_task,
+        task.name,
+    )
     val colors = TaskBTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val lineHeightStyle = LineHeightStyle(
@@ -187,10 +193,7 @@ internal fun CalendarTaskRow(
                             role = Role.Checkbox,
                             onValueChange = { onToggle(task.id) },
                         )
-                        .semantics {
-                            contentDescription =
-                                if (task.isCompleted) "Mark ${task.name} incomplete" else "Complete ${task.name}"
-                        }
+                        .semantics { contentDescription = completionDescription }
                         .then(other = if (dense) Modifier else Modifier.padding(vertical = 6.dp)),
                 contentAlignment = Alignment.Center,
             ) {

@@ -17,10 +17,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.group.api.model.Group
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlinx.coroutines.flow.filterNot
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun Modifier.quickFilterClick(enabled: Boolean, onClickLabel: String, onClick: () -> Unit): Modifier {
@@ -50,7 +52,10 @@ internal fun CalendarGroupLabel(
     val modifier = if (onFilterByGroup == null) {
         Modifier
     } else {
-        Modifier.quickFilterClick(enabled = enabled, onClickLabel = "Filter by group") {
+        Modifier.quickFilterClick(
+            enabled = enabled,
+            onClickLabel = stringResource(resource = Res.string.filter_by_group),
+        ) {
             onFilterByGroup(group.id)
         }
     }

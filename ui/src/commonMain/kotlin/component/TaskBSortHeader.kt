@@ -21,7 +21,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.ui.icon.TaskBIcons
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TaskBSortHeader(
@@ -34,10 +36,11 @@ fun TaskBSortHeader(
     horizontalArrangement: Arrangement.Horizontal = Arrangement.Start,
 ) {
     val colors = TaskBTheme.colors
+    val sortDescription = stringResource(Res.string.sort_by, label)
     Row(
         modifier = modifier
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = "Sort by $label" }
+            .semantics { contentDescription = sortDescription }
             .padding(paddingValues = contentPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = horizontalArrangement,

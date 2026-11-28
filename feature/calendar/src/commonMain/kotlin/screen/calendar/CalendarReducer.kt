@@ -1,5 +1,6 @@
 package com.mkulikov.taskb.feature.calendar.screen.calendar
 
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.group.api.model.Group
 import com.mkulikov.taskb.feature.holiday.api.model.HolidayCalendar
 import com.mkulikov.taskb.feature.item.api.model.Event
@@ -12,6 +13,7 @@ import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
 import kotlinx.datetime.yearMonth
+import org.jetbrains.compose.resources.StringResource
 
 internal sealed interface CalendarMessage {
     data class TaskListLoaded(val tasks: List<Task>) : CalendarMessage
@@ -51,7 +53,7 @@ internal sealed interface CalendarMessage {
 
     data class Moving(val id: Int, val undoing: Boolean = false) : CalendarMessage
 
-    data class Moved(val move: CalendarMove, val undoing: Boolean, val error: String? = null) : CalendarMessage
+    data class Moved(val move: CalendarMove, val undoing: Boolean, val error: StringResource? = null) : CalendarMessage
 
     data class ExpireUndo(val token: Long) : CalendarMessage
 
@@ -73,7 +75,7 @@ internal fun reduceCalendar(state: CalendarState, message: CalendarMessage): Cal
         is CalendarMessage.TaskListLoaded -> state.copy(taskList = message.tasks, taskListLoadError = null)
         CalendarMessage.TaskListLoading -> state.copy(taskList = null, taskListLoadError = null)
         CalendarMessage.TaskListLoadFailed -> state.copy(
-            taskListLoadError = "Couldn't load tasks. Please try again.",
+            taskListLoadError = Res.string.tasks_load_error,
         )
         is CalendarMessage.Holidays -> if (
             message.month != state.month ||
@@ -88,7 +90,7 @@ internal fun reduceCalendar(state: CalendarState, message: CalendarMessage): Cal
         CalendarMessage.Loading -> state.copy(isLoading = true, loadError = null)
         CalendarMessage.LoadFailed -> state.copy(
             isLoading = false,
-            loadError = "Couldn't load the calendar. Please try again.",
+            loadError = Res.string.calendar_load_error,
         )
         CalendarMessage.DismissError -> state.copy(error = null)
         is CalendarMessage.Loaded -> state.copy(
@@ -161,13 +163,13 @@ internal fun reduceCalendar(state: CalendarState, message: CalendarMessage): Cal
         is CalendarMessage.UpdatingTask -> state.copy(pendingTaskUpdates = state.pendingTaskUpdates + message.id)
         is CalendarMessage.Completed -> state.copy(
             pendingTaskUpdates = state.pendingTaskUpdates - message.id,
-            error = if (message.failed) "Couldn't update this task. Please try again." else state.error,
+            error = if (message.failed) Res.string.task_update_error else state.error,
         )
         is CalendarMessage.QuickDeleteConfirmation -> state.copy(quickDeleteConfirmation = message.task)
         is CalendarMessage.QuickDeleteFinished -> {
             val pending = state.pendingTaskUpdates - message.id
             if (message.failed) {
-                state.copy(pendingTaskUpdates = pending, error = "Couldn't delete this occurrence. Please try again.")
+                state.copy(pendingTaskUpdates = pending, error = Res.string.occurrence_delete_error)
             } else {
                 val keepTask = { task: Task -> task.id != message.id || task.occurrenceId != message.occurrenceId }
                 state.copy(

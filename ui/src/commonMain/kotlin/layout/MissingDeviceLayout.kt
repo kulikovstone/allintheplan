@@ -11,7 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun MissingDeviceLayout() {
@@ -23,7 +25,7 @@ internal fun MissingDeviceLayout() {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = "This screen has no layout for this device.",
+            text = stringResource(resource = Res.string.missing_device_layout),
             color = TaskBTheme.colors.secondary,
             style = TaskBTheme.typography.body,
             textAlign = TextAlign.Center,

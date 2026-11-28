@@ -1,5 +1,6 @@
 package com.mkulikov.taskb.feature.calendar.screen.calendar
 
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.item.api.model.Event
 import com.mkulikov.taskb.feature.item.api.model.endDateTime
 import com.mkulikov.taskb.feature.item.api.model.startDateTime
@@ -10,6 +11,7 @@ import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.PluralStringResource
 
 internal fun LocalTime.calendarTimeLabel(): String {
     return hour.toString().padStart(length = 2, padChar = '0') +
@@ -61,14 +63,16 @@ internal fun calendarMonthEventText(task: Event, date: LocalDate?, endTimeFirst:
     return task.name
 }
 
-internal fun calendarEventDuration(minutes: Int): String {
+internal inline fun calendarEventDuration(minutes: Int, format: (PluralStringResource, Int) -> String): String {
     val days = minutes / 1440
     val hours = minutes % 1440 / 60
     val remainder = minutes % 60
     return buildList {
-            if (days > 0) add(element = "$days ${if (days == 1) "day" else "days"}")
-            if (hours > 0) add(element = if (days == 0 && hours == 1 && remainder == 0) "1 hour" else "$hours hr")
-            if (remainder > 0) add(element = "$remainder min")
+        if (days > 0) add(element = format(Res.plurals.duration_days, days))
+        if (hours > 0) {
+            val unit = if (minutes == 60) Res.plurals.duration_whole_hours else Res.plurals.duration_hours
+            add(element = format(unit, hours))
         }
-        .joinToString(separator = " ")
+        if (remainder > 0) add(element = format(Res.plurals.duration_minutes, remainder))
+    }.joinToString(separator = " ")
 }

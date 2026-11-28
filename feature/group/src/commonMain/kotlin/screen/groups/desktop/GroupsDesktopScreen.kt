@@ -23,14 +23,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.group.preview.previewGroups
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.screen.groups.GroupFilter
 import com.mkulikov.taskb.feature.group.screen.groups.GroupSort
 import com.mkulikov.taskb.feature.group.screen.groups.GroupsState
+import com.mkulikov.taskb.feature.group.screen.groups.filterLabels
+import com.mkulikov.taskb.feature.group.screen.groups.summary
 import com.mkulikov.taskb.ui.component.TaskBEditorButton
 import com.mkulikov.taskb.ui.component.TaskBTextField
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupsDesktopScreen(
@@ -57,11 +61,15 @@ internal fun GroupsDesktopScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(imageVector = TaskBIcons.Back, contentDescription = "Back", tint = colors.heading)
+                    Icon(
+                        imageVector = TaskBIcons.Back,
+                        contentDescription = stringResource(resource = Res.string.back),
+                        tint = colors.heading,
+                    )
                 }
                 Spacer(modifier = Modifier.width(width = 8.dp))
                 Text(
-                    text = "Groups",
+                    text = stringResource(resource = Res.string.groups),
                     modifier = Modifier.offset(y = (-2).dp),
                     style = TaskBTheme.typography.display,
                     color = colors.heading,
@@ -69,7 +77,11 @@ internal fun GroupsDesktopScreen(
                 Spacer(modifier = Modifier.width(width = 16.dp))
                 GroupsSummary(summary = state.summary, colors = colors)
                 Spacer(modifier = Modifier.weight(weight = 1f))
-                TaskBEditorButton(label = "New group", icon = TaskBIcons.Add, onClick = onCreateGroup)
+                TaskBEditorButton(
+                    label = stringResource(resource = Res.string.new_group),
+                    icon = TaskBIcons.Add,
+                    onClick = onCreateGroup,
+                )
             }
             Column(
                 modifier = Modifier
@@ -87,8 +99,8 @@ internal fun GroupsDesktopScreen(
                 ) {
                     TaskBTextField(
                         state = state.query,
-                        description = "Search groups",
-                        placeholder = "Search groups",
+                        description = stringResource(resource = Res.string.search_groups),
+                        placeholder = stringResource(resource = Res.string.search_groups),
                         search = true,
                         modifier = Modifier.width(width = 300.dp),
                     )

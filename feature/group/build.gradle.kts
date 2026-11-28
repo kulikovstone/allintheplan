@@ -5,6 +5,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            implementation(libs.compose.resources)
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.kotlinx.coroutines.core)
@@ -24,4 +25,8 @@ kotlin {
             implementation(project(":feature:item:api"))
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.mkulikov.taskb.feature.group.resources"
 }

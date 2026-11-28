@@ -11,12 +11,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorActions
 import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorState
 import com.mkulikov.taskb.ui.component.TaskBTopAppBar
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupEditorPhoneScreen(
@@ -28,7 +30,7 @@ internal fun GroupEditorPhoneScreen(
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             TaskBTopAppBar(
-                title = if (state.isNew) "New group" else "Edit group",
+                title = stringResource(resource = if (state.isNew) Res.string.new_group else Res.string.edit_group),
                 onBack = onBack,
                 backEnabled = !state.isWriting,
                 titleSpacing = 4.dp,
@@ -37,7 +39,7 @@ internal fun GroupEditorPhoneScreen(
                     IconButton(onClick = actions::requestDelete, enabled = state.canDelete) {
                         Icon(
                             imageVector = TaskBIcons.Delete,
-                            contentDescription = "Delete group",
+                            contentDescription = stringResource(resource = Res.string.delete_group),
                             tint = if (state.canDelete) colors.danger else colors.muted.copy(alpha = 0.5f),
                         )
                     }
@@ -45,7 +47,7 @@ internal fun GroupEditorPhoneScreen(
                 IconButton(onClick = actions::save, enabled = state.canSave) {
                     Icon(
                         imageVector = TaskBIcons.Done,
-                        contentDescription = "Save group",
+                        contentDescription = stringResource(resource = Res.string.save_group),
                         tint = if (state.canSave) colors.accent else colors.muted.copy(alpha = 0.5f),
                     )
                 }

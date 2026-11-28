@@ -5,6 +5,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            api(project(":core:utils"))
             api(libs.kotlinx.datetime)
             api(libs.compose.runtime)
             api(libs.compose.ui)

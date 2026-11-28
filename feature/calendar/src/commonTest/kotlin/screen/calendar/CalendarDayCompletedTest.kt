@@ -1,5 +1,6 @@
 package com.mkulikov.taskb.feature.calendar.screen.calendar
 
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.item.api.model.Event
 import com.mkulikov.taskb.feature.item.api.model.ItemOccurrenceId
 import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
@@ -50,7 +51,7 @@ class CalendarDayCompletedTest {
             )
         }
         assertFalse(actual = state.copy(isLoading = true).isSelectedDayCompleted)
-        assertFalse(actual = state.copy(loadError = "Couldn't load the calendar.").isSelectedDayCompleted)
+        assertFalse(actual = state.copy(loadError = Res.string.calendar_load_error).isSelectedDayCompleted)
     }
 
     @Test

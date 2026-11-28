@@ -23,7 +23,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mkulikov.taskb.ui.icon.TaskBIcons
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TaskBTopAppBar(
@@ -32,7 +34,7 @@ fun TaskBTopAppBar(
     modifier: Modifier = Modifier,
     backEnabled: Boolean = true,
     backIcon: ImageVector = TaskBIcons.Back,
-    backContentDescription: String = "Back",
+    backContentDescription: String = stringResource(resource = Res.string.back),
     titleSpacing: Dp? = null,
     subtitle: @Composable (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(horizontal = 4.dp),

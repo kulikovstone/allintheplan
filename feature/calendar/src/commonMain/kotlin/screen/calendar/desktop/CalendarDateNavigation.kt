@@ -9,9 +9,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CalendarDateNavigation(onIntent: (CalendarIntent) -> Unit) {
@@ -23,22 +25,22 @@ internal fun CalendarDateNavigation(onIntent: (CalendarIntent) -> Unit) {
         listOf(
             Triple(
                 first = TaskBIcons.DoubleChevronLeft,
-                second = "Previous year",
+                second = stringResource(resource = Res.string.previous_year),
                 third = CalendarIntent.PreviousYear,
             ),
             Triple(
                 first = TaskBIcons.ChevronLeft,
-                second = "Previous month",
+                second = stringResource(resource = Res.string.previous_month),
                 third = CalendarIntent.PreviousMonth,
             ),
             Triple(
                 first = TaskBIcons.ChevronRight,
-                second = "Next month",
+                second = stringResource(resource = Res.string.next_month),
                 third = CalendarIntent.NextMonth,
             ),
             Triple(
                 first = TaskBIcons.DoubleChevronRight,
-                second = "Next year",
+                second = stringResource(resource = Res.string.next_year),
                 third = CalendarIntent.NextYear,
             ),
         ).forEach { (icon, description, intent) ->
@@ -69,7 +71,11 @@ internal fun CalendarDateNavigation(onIntent: (CalendarIntent) -> Unit) {
             contentPadding = PaddingValues(all = 0.dp),
             colors = ButtonDefaults.outlinedButtonColors(backgroundColor = colors.surface),
         ) {
-            Text(text = "Today", style = TaskBTheme.typography.button, color = colors.accent)
+            Text(
+                text = stringResource(resource = Res.string.today),
+                style = TaskBTheme.typography.button,
+                color = colors.accent,
+            )
         }
     }
 }

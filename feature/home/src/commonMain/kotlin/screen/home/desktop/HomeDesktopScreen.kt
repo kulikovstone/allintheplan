@@ -14,8 +14,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.home.resources.*
 import com.mkulikov.taskb.ui.button.TaskBButton
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun HomeDesktopScreen(
@@ -30,12 +32,12 @@ internal fun HomeDesktopScreen(
             verticalArrangement = Arrangement.spacedBy(space = 30.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            TaskBButton(label = "Groups", onClick = onGroupsClick)
-            TaskBButton(label = "Calendar", onClick = onCalendarClick)
-            TaskBButton(label = "Settings", onClick = onSettingsClick)
+            TaskBButton(label = stringResource(resource = Res.string.groups), onClick = onGroupsClick)
+            TaskBButton(label = stringResource(resource = Res.string.calendar), onClick = onCalendarClick)
+            TaskBButton(label = stringResource(resource = Res.string.settings), onClick = onSettingsClick)
         }
         Text(
-            text = "Version $appVersion",
+            text = stringResource(Res.string.app_version, appVersion),
             modifier = Modifier.align(alignment = Alignment.BottomCenter).padding(all = 16.dp),
             style = MaterialTheme.typography.caption,
             color = TaskBTheme.colors.text.copy(alpha = ContentAlpha.medium),

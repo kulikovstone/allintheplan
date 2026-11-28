@@ -21,13 +21,15 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarWeekdayLabel
 import com.mkulikov.taskb.ui.component.TaskBVerticalScrollbar
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 
 private val calendarSidebarContentPadding = PaddingValues(horizontal = 24.dp)
 private val calendarSidebarTaskPadding = PaddingValues(start = 24.dp, end = 12.dp)
@@ -37,11 +39,12 @@ internal fun calendarSidebarItemPadding(item: CalendarItem): PaddingValues = whe
     else -> calendarSidebarContentPadding
 }
 
+@Composable
 internal fun calendarItemCount(taskCount: Int, eventCount: Int, holidayCount: Int = 0): String = buildList {
     if (taskCount > 0 || eventCount == 0 && holidayCount == 0)
-        add(element = "$taskCount ${if (taskCount == 1) "task" else "tasks"}")
-    if (eventCount > 0) add(element = "$eventCount ${if (eventCount == 1) "event" else "events"}")
-    if (holidayCount > 0) add(element = "$holidayCount ${if (holidayCount == 1) "holiday" else "holidays"}")
+        add(element = pluralStringResource(Res.plurals.task_count, taskCount, taskCount))
+    if (eventCount > 0) add(element = pluralStringResource(Res.plurals.event_count, eventCount, eventCount))
+    if (holidayCount > 0) add(element = pluralStringResource(Res.plurals.holiday_count, holidayCount, holidayCount))
 }.joinToString(separator = " · ")
 
 @Composable
@@ -55,12 +58,11 @@ internal fun CalendarDayContext(state: CalendarState, modifier: Modifier = Modif
     val context = if (date == null) {
         count
     } else {
-        buildString {
-            if (date == state.today) append("Today · ")
-            append(calendarWeekdayLabel.format(value = date))
-            append(" · ")
-            append(count)
-        }
+        stringResource(
+            if (date == state.today) Res.string.today_context else Res.string.day_context,
+            TaskBTheme.dates.weekday.format(value = date),
+            count,
+        )
     }
     Text(
         text = context,
@@ -110,7 +112,7 @@ internal fun CalendarDayList(
     Column(modifier = modifier) {
         if (tasks.isEmpty())
             Text(
-                text = "No tasks or events for this day.",
+                text = stringResource(resource = Res.string.day_empty),
                 modifier = Modifier.padding(paddingValues = calendarSidebarContentPadding),
                 color = colors.muted,
                 style = TaskBTheme.typography.body,
@@ -137,7 +139,7 @@ internal fun CalendarDayList(
                 if (recurring.isNotEmpty())
                     item(key = "recurring-heading") {
                         CalendarSidebarSectionHeader(
-                            title = "Recurring · ${recurring.size}",
+                            title = stringResource(Res.string.recurring_count, recurring.size),
                             expanded = recurringExpanded,
                             onToggle = { recurringExpanded = !recurringExpanded },
                             modifier = Modifier
@@ -152,7 +154,7 @@ internal fun CalendarDayList(
                     item(key = "events-heading") {
                         if (recurring.isNotEmpty()) Spacer(modifier = Modifier.height(height = sectionGap))
                         CalendarSidebarSectionHeader(
-                            title = "Events · ${events.size}",
+                            title = stringResource(Res.string.events_count, events.size),
                             expanded = eventsExpanded,
                             onToggle = { eventsExpanded = !eventsExpanded },
                             modifier = Modifier
@@ -172,7 +174,7 @@ internal fun CalendarDayList(
                             Spacer(modifier = Modifier.height(height = sectionGap))
                         }
                         CalendarSidebarSectionHeader(
-                            title = "Tasks · ${mainTasks.size}",
+                            title = stringResource(Res.string.tasks_count, mainTasks.size),
                             expanded = tasksExpanded,
                             onToggle = { tasksExpanded = !tasksExpanded },
                             modifier = Modifier
@@ -194,7 +196,7 @@ internal fun CalendarDayList(
                             Spacer(modifier = Modifier.height(height = sectionGap))
                         }
                         CalendarSidebarSectionHeader(
-                            title = "Completed · ${completed.size}",
+                            title = stringResource(Res.string.completed_count, completed.size),
                             expanded = completedExpanded,
                             onToggle = { completedExpanded = !completedExpanded },
                             modifier = Modifier
@@ -271,6 +273,7 @@ private fun CalendarSidebarSectionHeader(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val sectionState = stringResource(resource = if (expanded) Res.string.expanded else Res.string.collapsed)
     val interactionSource = remember { MutableInteractionSource() }
     Row(
         modifier = modifier
@@ -279,12 +282,12 @@ private fun CalendarSidebarSectionHeader(
                 interactionSource = interactionSource,
                 indication = null,
                 role = Role.Button,
-                onClickLabel = if (expanded) "Collapse" else "Expand",
+                onClickLabel = stringResource(resource = if (expanded) Res.string.collapse else Res.string.expand),
                 onClick = onToggle,
             )
             .semantics {
                 heading()
-                stateDescription = if (expanded) "Expanded" else "Collapsed"
+                stateDescription = sectionState
             },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(space = 4.dp),

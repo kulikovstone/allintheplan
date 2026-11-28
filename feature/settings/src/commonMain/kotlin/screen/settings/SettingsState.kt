@@ -2,6 +2,7 @@ package com.mkulikov.taskb.feature.settings.screen.settings
 
 import com.mkulikov.taskb.feature.settings.api.model.AppLocation
 import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
+import org.jetbrains.compose.resources.StringResource
 
 internal data class SettingsState(
     val location: AppLocation? = null,
@@ -17,5 +18,5 @@ internal data class SettingsState(
     val isSearching: Boolean = false,
     val hasSearched: Boolean = false,
     val isSaving: Boolean = false,
-    val error: String? = null,
+    val error: StringResource? = null,
 )

@@ -22,6 +22,7 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.yearMonth
+import org.jetbrains.compose.resources.StringResource
 
 internal data class CalendarState(
     val today: LocalDate,
@@ -31,8 +32,8 @@ internal data class CalendarState(
     val groups: List<Group> = emptyList(),
     val events: List<Event> = emptyList(),
     val isLoading: Boolean = true,
-    val loadError: String? = null,
-    val error: String? = null,
+    val loadError: StringResource? = null,
+    val error: StringResource? = null,
     val pendingMove: Int? = null,
     val pendingTaskUpdates: Set<Int> = emptySet(),
     val quickDeleteConfirmation: Task? = null,
@@ -42,7 +43,7 @@ internal data class CalendarState(
     val weather: WeatherForecast = WeatherForecast(),
     val holidayCalendar: HolidayCalendar = HolidayCalendar(),
     val taskList: List<Task>? = null,
-    val taskListLoadError: String? = null,
+    val taskListLoadError: StringResource? = null,
 ) {
     val isContentLoading: Boolean
         get() = isLoading || (taskList == null && taskListLoadError == null)

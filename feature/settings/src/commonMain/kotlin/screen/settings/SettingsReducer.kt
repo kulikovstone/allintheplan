@@ -2,6 +2,7 @@ package com.mkulikov.taskb.feature.settings.screen.settings
 
 import com.mkulikov.taskb.feature.settings.api.model.AppLocation
 import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
+import com.mkulikov.taskb.feature.settings.resources.*
 
 internal sealed interface SettingsMessage {
     data class Location(val value: AppLocation?) : SettingsMessage
@@ -42,7 +43,7 @@ internal fun reduceSettings(state: SettingsState, message: SettingsMessage): Set
         is SettingsMessage.ThemeChanged -> state.copy(themeMode = message.mode)
         SettingsMessage.SavingTheme -> state.copy(isSavingTheme = true, themeSaveFailed = false)
         is SettingsMessage.ThemeSaveFinished -> state.copy(isSavingTheme = false, themeSaveFailed = message.failed)
-        SettingsMessage.LoadFailed -> state.copy(isLoading = false, error = "Couldn't load settings. Please try again.")
+        SettingsMessage.LoadFailed -> state.copy(isLoading = false, error = Res.string.settings_load_error)
         is SettingsMessage.Query -> state.copy(
             query = message.value,
             results = emptyList(),
@@ -57,7 +58,7 @@ internal fun reduceSettings(state: SettingsState, message: SettingsMessage): Set
                 results = message.results,
                 isSearching = false,
                 hasSearched = !message.failed,
-                error = if (message.failed) "Couldn't search cities. Check your connection and try again." else null,
+                error = if (message.failed) Res.string.city_search_error else null,
             )
         }
         SettingsMessage.UpdatingGroupSetting -> state.copy(isUpdatingGroupSetting = true, groupSettingError = false)
@@ -68,7 +69,7 @@ internal fun reduceSettings(state: SettingsState, message: SettingsMessage): Set
         SettingsMessage.GroupSettingFailed -> state.copy(isUpdatingGroupSetting = false, groupSettingError = true)
         SettingsMessage.Saving -> state.copy(isSaving = true, error = null)
         is SettingsMessage.Saved -> if (message.failed) {
-            state.copy(isSaving = false, error = "Couldn't save the city. Please try again.")
+            state.copy(isSaving = false, error = Res.string.city_save_error)
         } else {
             state.copy(
                 isSaving = false,

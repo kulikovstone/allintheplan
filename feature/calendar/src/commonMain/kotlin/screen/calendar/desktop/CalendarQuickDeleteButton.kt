@@ -12,10 +12,12 @@ import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
 import com.mkulikov.taskb.feature.item.api.model.Task
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 private val quickDeleteButtonSize = 24.dp
 
@@ -48,7 +50,7 @@ internal fun CalendarQuickDeleteButton(
         ) {
             Icon(
                 imageVector = TaskBIcons.Delete,
-                contentDescription = "Delete occurrence of $taskName",
+                contentDescription = stringResource(Res.string.delete_occurrence, taskName),
                 tint = TaskBTheme.colors.danger,
                 modifier = Modifier.size(size = 20.dp),
             )

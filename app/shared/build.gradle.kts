@@ -68,6 +68,7 @@ kotlin {
             kotlin.srcDir(generateAppVersion)
         }
         commonMain.dependencies {
+            implementation(libs.compose.resources)
             implementation(project(":core:database"))
             implementation(project(":core:mvi"))
             implementation(project(":core:navigation"))
@@ -107,4 +108,8 @@ kotlin {
 
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
+}
+
+compose.resources {
+    packageOfResClass = "com.mkulikov.taskb.app.shared.resources"
 }

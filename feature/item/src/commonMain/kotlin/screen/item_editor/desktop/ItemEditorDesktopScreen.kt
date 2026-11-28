@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.item.api.model.ItemType
+import com.mkulikov.taskb.feature.item.resources.*
 import com.mkulikov.taskb.feature.item.screen.item_editor.EventSchedule
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorState
@@ -26,6 +27,7 @@ import com.mkulikov.taskb.ui.component.TaskBTextArea
 import com.mkulikov.taskb.ui.component.TaskBTextField
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ItemEditorDesktopScreen(
@@ -60,14 +62,14 @@ private fun ItemEditorContent(
     Column(modifier = Modifier.fillMaxSize().testTag(tag = if (editing) "item-editor" else "task-creation")) {
         Box {
             TaskBEditorTopAppBar(
-                title = if (editing) "Edit item" else "New item",
+                title = stringResource(resource = if (editing) Res.string.edit_item else Res.string.new_item),
                 onBack = onBack,
                 backEnabled = !state.isSaving,
                 height = 70.dp,
             ) {
                 if (editing) {
                     TaskBEditorButton(
-                        label = "Delete",
+                        label = stringResource(resource = Res.string.delete),
                         icon = TaskBIcons.Delete,
                         onClick = { onIntent(ItemEditorIntent.PrepareDelete) },
                         enabled = enabled,
@@ -76,7 +78,7 @@ private fun ItemEditorContent(
                     )
                 }
                 TaskBEditorButton(
-                    label = if (editing) "Save changes" else "Create item",
+                    label = stringResource(resource = if (editing) Res.string.save_changes else Res.string.create_item),
                     icon = if (editing) TaskBIcons.Done else TaskBIcons.Add,
                     onClick = { onIntent(ItemEditorIntent.Save) },
                     enabled = state.canSave,
@@ -96,7 +98,7 @@ private fun ItemEditorContent(
             when {
                 state.isLoading || state.isLoadingGroups -> TaskBLoading()
                 error != null -> TaskBLoadError(
-                    message = error,
+                    message = stringResource(resource = error),
                     onRetry = {
                         val retry = if (state.loadError != null) {
                             ItemEditorIntent.RetryLoad
@@ -116,12 +118,24 @@ private fun ItemEditorContent(
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(space = 24.dp)) {
                         Column(modifier = Modifier.weight(weight = 1f)) {
-                            val name = "${type.name} name"
+                            val name = stringResource(
+                                resource = if (type == ItemType.Task) {
+                                    Res.string.item_name_task
+                                } else {
+                                    Res.string.item_name_event
+                                },
+                            )
                             ItemEditorLabel(text = name)
                             TaskBTextField(
                                 state = state.name,
                                 description = name,
-                                placeholder = "Enter ${type.name.lowercase()} name",
+                                placeholder = stringResource(
+                                    resource = if (type == ItemType.Task) {
+                                        Res.string.enter_item_name_task
+                                    } else {
+                                        Res.string.enter_item_name_event
+                                    },
+                                ),
                                 enabled = enabled,
                                 autoFocus = true,
                                 onDone = { if (state.canSave) onIntent(ItemEditorIntent.Save) },
@@ -135,30 +149,42 @@ private fun ItemEditorContent(
                                 onClearGroup = group?.let { { onIntent(ItemEditorIntent.GroupChanged(id = null)) } },
                                 onChooseGroup = onChooseGroup,
                                 enabled = enabled,
-                                description = "Choose group",
-                                clearDescription = "Clear group",
+                                description = stringResource(resource = Res.string.choose_group),
+                                clearDescription = stringResource(resource = Res.string.clear_group),
                             )
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(space = 24.dp)) {
                         Column(modifier = Modifier.weight(weight = 1f)) {
-                            ItemEditorLabel(text = "Description")
+                            ItemEditorLabel(text = stringResource(resource = Res.string.description))
                             TaskBTextArea(
                                 state = state.description,
-                                description = "${type.name} description",
-                                placeholder = "Add a description",
+                                description = stringResource(
+                                    resource = if (type == ItemType.Task) {
+                                        Res.string.item_description_task
+                                    } else {
+                                        Res.string.item_description_event
+                                    },
+                                ),
+                                placeholder = stringResource(resource = Res.string.add_a_description),
                                 enabled = enabled,
                                 minLines = 2,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
                         Column(modifier = Modifier.weight(weight = 1f)) {
-                            ItemEditorLabel(text = "Type")
+                            ItemEditorLabel(text = stringResource(resource = Res.string.type))
                             Row(horizontalArrangement = Arrangement.spacedBy(space = 8.dp)) {
                                 val visibleTypes = if (editing) listOf(element = type) else ItemType.entries
                                 visibleTypes.forEach { option ->
                                     TaskBSelectionButton(
-                                        label = option.name,
+                                        label = stringResource(
+                                            resource = if (option == ItemType.Task) {
+                                                Res.string.type_task
+                                            } else {
+                                                Res.string.type_event
+                                            },
+                                        ),
                                         selected = type == option,
                                         enabled = enabled && state.isNew,
                                         modifier = Modifier.weight(weight = 1f),

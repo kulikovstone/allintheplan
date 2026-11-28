@@ -17,6 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.group.api.model.Group
 import com.mkulikov.taskb.feature.group.preview.previewGroups
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.screen.group_selection.GroupSelectionState
 import com.mkulikov.taskb.ui.component.TaskBLoadError
 import com.mkulikov.taskb.ui.component.TaskBLoading
@@ -27,6 +28,7 @@ import com.mkulikov.taskb.ui.component.TaskBVerticalScrollbar
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupSelectionPhoneScreen(
@@ -41,11 +43,15 @@ internal fun GroupSelectionPhoneScreen(
 ) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            TaskBTopAppBar(title = "Choose group", onBack = onBack, titleSpacing = 4.dp) {
+            TaskBTopAppBar(
+                title = stringResource(resource = Res.string.choose_group),
+                onBack = onBack,
+                titleSpacing = 4.dp,
+            ) {
                 IconButton(onClick = onCreateGroup) {
                     Icon(
                         imageVector = TaskBIcons.Add,
-                        contentDescription = "Add group",
+                        contentDescription = stringResource(resource = Res.string.add_group),
                         tint = colors.accent,
                     )
                 }
@@ -54,8 +60,8 @@ internal fun GroupSelectionPhoneScreen(
                 Column(modifier = Modifier.widthIn(max = 768.dp).fillMaxSize().padding(all = 24.dp)) {
                     TaskBTextField(
                         state = state.query,
-                        description = "Search groups",
-                        placeholder = "Search groups",
+                        description = stringResource(resource = Res.string.search_groups),
+                        placeholder = stringResource(resource = Res.string.search_groups),
                         search = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -64,7 +70,7 @@ internal fun GroupSelectionPhoneScreen(
                     when {
                         state.isLoading -> TaskBLoading(modifier = modifier)
                         state.loadError != null -> TaskBLoadError(
-                            message = state.loadError,
+                            message = stringResource(resource = state.loadError),
                             onRetry = onRetry,
                             modifier = modifier,
                         )
@@ -102,7 +108,7 @@ private fun GroupSelectionList(
             if (state.isNoGroupVisible)
                 item(key = "none") {
                     TaskBSelectionRow(
-                        label = "No group",
+                        label = state.noGroupLabel(),
                         selected = state.noGroupSelected,
                         onClick = { onSelectGroup(null) },
                         reserveGroupIconSpace = true,
@@ -139,8 +145,10 @@ private fun GroupSelectionList(
 @Preview(name = "Choose group – compact", widthDp = 400, heightDp = 720)
 @Composable
 private fun GroupSelectionPhonePreview() {
-    val state = remember {
+    val noGroupLabel = stringResource(resource = Res.string.no_group)
+    val state = remember(key1 = noGroupLabel) {
         GroupSelectionState(
+            noGroupLabel = { noGroupLabel },
             selectedGroupId = previewGroups.first().id,
             showNoGroup = true,
             groups = previewGroups,

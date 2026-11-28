@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.item.resources.*
 import com.mkulikov.taskb.feature.item.screen.item_editor.EventSchedule
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
 import com.mkulikov.taskb.ui.button.TaskBSelectionButton
@@ -34,6 +35,7 @@ import com.mkulikov.taskb.ui.dialog.TaskBDialog
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlinx.datetime.LocalTime
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun EventStartTimeField(
@@ -41,25 +43,34 @@ internal fun EventStartTimeField(
     onIntent: (ItemEditorIntent) -> Unit,
     enabled: Boolean,
 ) {
-    Text(text = "Start time", style = TaskBTheme.typography.label, color = TaskBTheme.colors.text)
+    Text(
+        text = stringResource(resource = Res.string.start_time),
+        style = TaskBTheme.typography.label,
+        color = TaskBTheme.colors.text,
+    )
     Spacer(modifier = Modifier.height(height = 8.dp))
     ItemSelectionField(
-        label = state.startTime?.let(block = ::eventTimeLabel) ?: "Choose time",
+        label = state.startTime?.let(block = ::eventTimeLabel) ?: stringResource(resource = Res.string.choose_time),
         icon = TaskBIcons.Schedule,
         tint = TaskBTheme.colors.muted,
         placeholder = state.startTime == null,
-        description = "Choose start time",
+        description = stringResource(resource = Res.string.choose_start_time),
         enabled = enabled,
         onClick = { onIntent(ItemEditorIntent.ChooseStartTime) },
         onClear = state.startTime?.let { { onIntent(ItemEditorIntent.StartTimeChanged(time = null)) } },
-        clearDescription = "Clear start time",
+        clearDescription = stringResource(resource = Res.string.clear_start_time),
     )
     if (state.startTime != null && state.endDate == state.dueDate) {
         Spacer(modifier = Modifier.height(height = 8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(space = 8.dp)) {
-            for ((minutes, label) in listOf(15 to "15 min", 30 to "30 min", 60 to "1 hour")) {
+            val durations = listOf(
+                15 to Res.string.duration_15_minutes,
+                30 to Res.string.duration_30_minutes,
+                60 to Res.string.duration_one_hour,
+            )
+            for ((minutes, label) in durations) {
                 TaskBSelectionButton(
-                    label = label,
+                    label = stringResource(resource = label),
                     selected = state.editedDurationMinutes == minutes,
                     onClick = { onIntent(ItemEditorIntent.DurationChanged(minutes = minutes)) },
                     modifier = Modifier.weight(weight = 1f),
@@ -72,14 +83,18 @@ internal fun EventStartTimeField(
 
 @Composable
 internal fun EventEndTimeField(state: EventSchedule, onIntent: (ItemEditorIntent) -> Unit, enabled: Boolean) {
-    Text(text = "End time", style = TaskBTheme.typography.label, color = TaskBTheme.colors.text)
+    Text(
+        text = stringResource(resource = Res.string.end_time),
+        style = TaskBTheme.typography.label,
+        color = TaskBTheme.colors.text,
+    )
     Spacer(modifier = Modifier.height(height = 8.dp))
     ItemSelectionField(
-        label = state.endTime?.let(block = ::eventTimeLabel) ?: "Choose end time",
+        label = state.endTime?.let(block = ::eventTimeLabel) ?: stringResource(resource = Res.string.choose_end_time),
         icon = TaskBIcons.Schedule,
         tint = TaskBTheme.colors.muted,
         placeholder = state.endTime == null,
-        description = "Choose end time",
+        description = stringResource(resource = Res.string.choose_end_time),
         enabled = enabled,
         onClick = { onIntent(ItemEditorIntent.ChooseEndTime) },
         onClear = null,
@@ -96,6 +111,7 @@ internal fun EventTimePickerDialog(
     onDismiss: () -> Unit,
 ) {
     val colors = TaskBTheme.colors
+    val applyDescription = stringResource(resource = Res.string.apply_time)
     val type = TaskBTheme.typography
     val picker = rememberTimePickerState(
         initialHour = initialTime?.hour ?: 9,
@@ -184,21 +200,31 @@ internal fun EventTimePickerDialog(
                             Icon(
                                 imageVector = if (keyboard) TaskBIcons.Schedule else TaskBIcons.Keyboard,
                                 contentDescription =
-                                    if (keyboard) "Switch to clock input" else "Switch to keyboard input",
+                                    stringResource(
+                                        resource = if (keyboard) {
+                                            Res.string.switch_to_clock_input
+                                        } else {
+                                            Res.string.switch_to_keyboard_input
+                                        },
+                                    ),
                                 tint = colors.muted,
                             )
                         }
                         Spacer(modifier = Modifier.weight(weight = 1f))
                         TextButton(onClick = onDismiss) {
-                            Text(text = "Cancel", color = colors.accent, style = type.button)
+                            Text(
+                                text = stringResource(resource = Res.string.cancel),
+                                color = colors.accent,
+                                style = type.button,
+                            )
                         }
                         TextButton(
                             onClick = { onConfirm(LocalTime(hour = picker.hour, minute = picker.minute)) },
                             enabled = !keyboard || picker.isInputValid,
-                            modifier = Modifier.semantics { contentDescription = "Apply time" },
+                            modifier = Modifier.semantics { contentDescription = applyDescription },
                         ) {
                             Text(
-                                text = "OK",
+                                text = stringResource(resource = Res.string.ok),
                                 color = if (!keyboard || picker.isInputValid) colors.accent else colors.muted,
                                 style = type.button,
                             )

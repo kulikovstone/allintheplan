@@ -27,13 +27,16 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.screen.calendar.countTasksByGroup
+import com.mkulikov.taskb.feature.calendar.screen.calendar.labelResource
 import com.mkulikov.taskb.feature.calendar.screen.calendar.noGroupFilterId
 import com.mkulikov.taskb.feature.group.api.model.Group
 import com.mkulikov.taskb.feature.item.api.model.TaskFilter
 import com.mkulikov.taskb.ui.dialog.TaskBDialog
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 private val mainFilters = listOf(
     TaskFilter.Scheduled,
@@ -95,29 +98,36 @@ private fun CalendarFiltersPanel(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Filters",
+                    text = stringResource(resource = Res.string.filters),
                     modifier = Modifier.weight(weight = 1f),
                     color = colors.heading,
                     style = TaskBTheme.typography.title,
                 )
                 IconButton(onClick = onDismiss, modifier = Modifier.size(size = 48.dp)) {
-                    Icon(imageVector = TaskBIcons.Clear, contentDescription = "Close filters", tint = colors.muted)
+                    Icon(
+                        imageVector = TaskBIcons.Clear,
+                        contentDescription = stringResource(resource = Res.string.close_filters),
+                        tint = colors.muted,
+                    )
                 }
             }
             Column(
                 modifier = Modifier.weight(weight = 1f, fill = false).verticalScroll(state = rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(space = 24.dp),
             ) {
-                FilterSection(title = "Main filters") {
+                FilterSection(title = stringResource(resource = Res.string.main_filters)) {
                     for (option in mainFilters) {
-                        FilterOption(label = option.label, selected = draftFilter == option) { selected ->
+                        FilterOption(
+                            label = stringResource(resource = option.labelResource),
+                            selected = draftFilter == option,
+                        ) { selected ->
                             draftFilter = option.takeIf { selected }
                         }
                     }
                 }
-                FilterSection(title = "Groups") {
+                FilterSection(title = stringResource(resource = Res.string.groups)) {
                     FilterOption(
-                        label = "No group",
+                        label = stringResource(resource = Res.string.no_group),
                         selected = draftGroup == noGroupFilterId,
                         groupTint = colors.muted,
                         count = groupCounts[null] ?: 0,
@@ -149,7 +159,7 @@ private fun CalendarFiltersPanel(
                     contentColor = colors.onAction,
                 ),
             ) {
-                Text(text = "Apply", style = TaskBTheme.typography.button)
+                Text(text = stringResource(resource = Res.string.apply), style = TaskBTheme.typography.button)
             }
         }
     }

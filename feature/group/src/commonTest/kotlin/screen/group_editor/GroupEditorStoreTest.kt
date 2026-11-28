@@ -4,6 +4,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import com.mkulikov.taskb.feature.group.api.model.GroupColor
 import com.mkulikov.taskb.feature.group.api.model.GroupTaskSummary
 import com.mkulikov.taskb.feature.group.api.repository.GroupWriteResult
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.testing.FakeGroupRepository
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -154,7 +155,7 @@ class GroupEditorStoreTest {
                 .use { missing ->
                     advanceUntilIdle()
                     assertFalse(actual = missing.state.value.canSave)
-                    assertEquals(expected = "This group no longer exists.", actual = missing.state.value.loadError)
+                    assertEquals(expected = Res.string.missing_group, actual = missing.state.value.loadError)
                 }
         }
     }

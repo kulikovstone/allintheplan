@@ -4,14 +4,14 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 
-enum class TaskFilter(val label: String) {
-    Scheduled(label = "Scheduled"),
-    Overdue(label = "Overdue"),
-    Today(label = "Today"),
-    Tomorrow(label = "Tomorrow"),
-    OtherDates(label = "Other dates"),
-    NoDate(label = "No date"),
-    Completed(label = "Completed"),
+enum class TaskFilter {
+    Scheduled,
+    Overdue,
+    Today,
+    Tomorrow,
+    OtherDates,
+    NoDate,
+    Completed,
     ;
 
     fun matches(task: Task, today: LocalDate): Boolean {

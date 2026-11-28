@@ -34,10 +34,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarMonthAbbreviation
 import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarMonthItemText
 import com.mkulikov.taskb.feature.weather.api.model.DailyWeather
 import com.mkulikov.taskb.ui.theme.TaskBTheme
@@ -45,6 +45,7 @@ import kotlin.math.ceil
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.yearMonth
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CalendarMonthGrid(
@@ -83,8 +84,7 @@ internal fun CalendarMonthGrid(
     ) {
         Box(modifier = Modifier.fillMaxWidth().height(height = 40.dp)) {
             Row(modifier = Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-                listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday").forEach { name
-                    ->
+                TaskBTheme.dates.weekdays.names.forEach { name ->
                     Text(
                         text = name,
                         modifier = Modifier.weight(weight = 1f).padding(horizontal = 12.dp),
@@ -138,6 +138,7 @@ private fun CalendarDayCell(
     val outsideMonth = date.yearMonth != state.month
     val isToday = date == state.today
     val hovered = drag.hoveredDay == date
+    val dayDescription = stringResource(Res.string.show_tasks_on_date, date)
     val isSelected = date == state.selectedDate
     DisposableEffect(key1 = drag, key2 = date) { onDispose { drag.targets.remove(key = date) } }
     Box(
@@ -155,7 +156,7 @@ private fun CalendarDayCell(
                 onIntent(CalendarIntent.SelectDay(date = date))
             }
             .semantics {
-                contentDescription = "Show tasks for $date"
+                contentDescription = dayDescription
                 selected = hovered || isSelected
             }
             .testTag(tag = "calendar-day-$date")
@@ -189,7 +190,7 @@ private fun CalendarDayCell(
                         .clickable(interactionSource = null, indication = null, role = Role.Button) {
                             onIntent(CalendarIntent.SelectDay(date = date))
                         }
-                        .semantics { contentDescription = "Show tasks for $date" }
+                        .semantics { contentDescription = dayDescription }
                         .testTag(tag = "calendar-day-number-$date"),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -203,7 +204,7 @@ private fun CalendarDayCell(
                     CalendarWeatherSummary(weather = weather, modifier = Modifier.weight(weight = 1f, fill = false))
                 if (outsideMonth)
                     Text(
-                        text = calendarMonthAbbreviation.format(value = date),
+                        text = TaskBTheme.dates.shortMonth.format(value = date),
                         color = colors.muted,
                         style = TaskBTheme.typography.button,
                         maxLines = 1,
@@ -249,6 +250,7 @@ private fun CalendarDayTasks(
 ) {
     val colors = TaskBTheme.colors
     val titleStyle = calendarTaskTitleStyle(dense = true)
+    val allItemsOverflowLabel = stringResource(Res.string.more_items, tasks.size)
     val moreStyle = TaskBTheme.typography.body.copy(
         lineHeight = 18.sp,
         lineHeightStyle = LineHeightStyle(
@@ -344,7 +346,7 @@ private fun CalendarDayTasks(
         }
         val moreHeight = textMeasurer
             .measure(
-                text = "+${tasks.size} more",
+                text = allItemsOverflowLabel,
                 style = moreStyle,
                 maxLines = 1,
                 constraints = Constraints(
@@ -364,7 +366,7 @@ private fun CalendarDayTasks(
         val more = if (tasks.size > visible) {
             subcompose(slotId = "more") {
                     Text(
-                        text = "+${tasks.size - visible} more",
+                        text = stringResource(Res.string.more_items, tasks.size - visible),
                         color = colors.accent,
                         style = moreStyle,
                         maxLines = 1,

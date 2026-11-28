@@ -5,6 +5,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            implementation(libs.compose.resources)
             implementation(libs.koin.core)
             implementation(libs.compose.material)
 
@@ -16,4 +17,8 @@ kotlin {
             implementation(project(":ui"))
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.mkulikov.taskb.feature.home.resources"
 }

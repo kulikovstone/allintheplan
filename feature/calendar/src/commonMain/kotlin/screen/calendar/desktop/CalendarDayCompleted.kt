@@ -17,10 +17,12 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.resources.Res
 import com.mkulikov.taskb.feature.calendar.resources.day_completed
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CalendarDayCompleted(modifier: Modifier = Modifier) {
@@ -38,7 +40,7 @@ internal fun CalendarDayCompleted(modifier: Modifier = Modifier) {
         )
         Spacer(modifier = Modifier.height(height = 16.dp))
         Text(
-            text = "All done for today",
+            text = stringResource(resource = Res.string.all_done_for_today),
             modifier = Modifier.fillMaxWidth().semantics { heading() },
             color = TaskBTheme.colors.heading,
             style = TaskBTheme.typography.section,
@@ -46,7 +48,7 @@ internal fun CalendarDayCompleted(modifier: Modifier = Modifier) {
         )
         Spacer(modifier = Modifier.height(height = 4.dp))
         Text(
-            text = "Enjoy your free time.",
+            text = stringResource(resource = Res.string.enjoy_your_free_time),
             modifier = Modifier.fillMaxWidth(),
             color = TaskBTheme.colors.muted,
             style = TaskBTheme.typography.body,

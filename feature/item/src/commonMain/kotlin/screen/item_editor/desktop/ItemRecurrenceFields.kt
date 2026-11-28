@@ -18,8 +18,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.core.utils.time.DateLabels
 import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
+import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence.Companion.MAX_INTERVAL
+import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence.Companion.MAX_OCCURRENCE_COUNT
 import com.mkulikov.taskb.feature.item.api.model.RecurrenceFrequency
+import com.mkulikov.taskb.feature.item.resources.*
 import com.mkulikov.taskb.feature.item.screen.item_editor.DEFAULT_REPEAT_COUNT
 import com.mkulikov.taskb.feature.item.screen.item_editor.ScheduleDraft
 import com.mkulikov.taskb.ui.button.TaskBSelectionButton
@@ -29,48 +33,60 @@ import com.mkulikov.taskb.ui.input.digitsOnlyInputTransformation
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.PluralStringResource
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 
-private val weekdayNames = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-private val monthNames = listOf(
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-)
-
-private fun ItemRecurrence.description(): String {
-    val period = when (frequency) {
-        RecurrenceFrequency.Daily -> "day"
-        RecurrenceFrequency.Weekly -> "week"
-        RecurrenceFrequency.Monthly -> "month"
-        RecurrenceFrequency.Yearly -> "year"
+private val RecurrenceFrequency.periodResource: PluralStringResource
+    get() = when (this) {
+        RecurrenceFrequency.Daily -> Res.plurals.repeat_period_day
+        RecurrenceFrequency.Weekly -> Res.plurals.repeat_period_week
+        RecurrenceFrequency.Monthly -> Res.plurals.repeat_period_month
+        RecurrenceFrequency.Yearly -> Res.plurals.repeat_period_year
     }
-    val every = if (interval == 1) "Every $period" else "Every $interval ${period}s"
-    return every +
-        when (frequency) {
-            RecurrenceFrequency.Daily -> ""
-            RecurrenceFrequency.Weekly -> {
-                val days = weekdays.sortedBy { weekday ->
-                    weekday.ordinal
-                }.map { weekday -> weekdayNames[weekday.ordinal] }
-                " on " +
-                    if (days.size <= 2) {
-                        days.joinToString(separator = " and ")
-                    } else {
-                        days.dropLast(n = 1).joinToString(separator = ", ") + " and " + days.last()
-                    }
+
+private val RecurrenceFrequency.everyResource: PluralStringResource
+    get() = when (this) {
+        RecurrenceFrequency.Daily -> Res.plurals.repeat_every_day
+        RecurrenceFrequency.Weekly -> Res.plurals.repeat_every_week
+        RecurrenceFrequency.Monthly -> Res.plurals.repeat_every_month
+        RecurrenceFrequency.Yearly -> Res.plurals.repeat_every_year
+    }
+
+private val RecurrenceFrequency.frequencyResource: StringResource
+    get() = when (this) {
+        RecurrenceFrequency.Daily -> Res.string.repeat_daily
+        RecurrenceFrequency.Weekly -> Res.string.repeat_weekly
+        RecurrenceFrequency.Monthly -> Res.string.repeat_monthly
+        RecurrenceFrequency.Yearly -> Res.string.repeat_yearly
+    }
+
+@Composable
+private fun ItemRecurrence.description(): String {
+    val every = pluralStringResource(frequency.everyResource, interval, interval)
+    val dates = TaskBTheme.dates
+    return when (frequency) {
+        RecurrenceFrequency.Daily -> every
+        RecurrenceFrequency.Weekly -> {
+            val days = weekdays.sortedBy(
+                selector = DayOfWeek::ordinal,
+            ).map { day -> dates.shortWeekdays.names[day.ordinal] }
+            val names = if (days.size < 2) {
+                days.joinToString()
+            } else {
+                stringResource(Res.string.repeat_days_and, days.dropLast(n = 1).joinToString(), days.last())
             }
-            RecurrenceFrequency.Monthly -> " on day $dayOfMonth"
-            RecurrenceFrequency.Yearly -> " on ${monthNames[month - 1]} $dayOfMonth"
+            stringResource(Res.string.repeat_week_summary, every, names)
         }
+        RecurrenceFrequency.Monthly -> stringResource(Res.string.repeat_month_summary, every, dayOfMonth)
+        RecurrenceFrequency.Yearly -> stringResource(
+            Res.string.repeat_year_summary,
+            every,
+            dates.months.names[month - 1],
+            dayOfMonth,
+        )
+    }
 }
 
 @Composable
@@ -84,22 +100,22 @@ internal fun ItemRepeatPattern(
     val rule = state.editedRecurrence
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "Repeat",
+            text = stringResource(resource = Res.string.repeat),
             modifier = Modifier.height(height = 18.dp),
             style = TaskBTheme.typography.label,
             color = TaskBTheme.colors.text,
         )
         Spacer(modifier = Modifier.height(height = 8.dp))
         ItemSelectionField(
-            label = rule?.description() ?: "Does not repeat",
+            label = rule?.description() ?: stringResource(resource = Res.string.does_not_repeat),
             icon = TaskBIcons.Repeat,
             tint = TaskBTheme.colors.muted,
             placeholder = rule == null,
-            description = "Choose repeat pattern",
+            description = stringResource(resource = Res.string.choose_repeat_pattern),
             enabled = enabled,
             onClick = { if (rule == null) onChange(ItemRecurrence.monthly(date = date)) },
             onClear = rule?.let { { onChange(null) } },
-            clearDescription = "Clear repeat pattern",
+            clearDescription = stringResource(resource = Res.string.clear_repeat_pattern),
         )
         if (rule != null) {
             Spacer(modifier = Modifier.height(height = 12.dp))
@@ -110,7 +126,7 @@ internal fun ItemRepeatPattern(
                 ) {
                     RecurrenceFrequency.entries.forEach { frequency ->
                         TaskBSelectionButton(
-                            label = frequency.name,
+                            label = stringResource(resource = frequency.frequencyResource),
                             selected = rule.frequency == frequency,
                             onClick = {
                                 onChange(
@@ -133,25 +149,19 @@ internal fun ItemRepeatPattern(
                     horizontalArrangement = Arrangement.spacedBy(space = 12.dp),
                 ) {
                     Text(
-                        text = "Every",
+                        text = stringResource(resource = Res.string.every),
                         modifier = Modifier.width(width = 46.dp),
                         style = TaskBTheme.typography.body,
                         color = TaskBTheme.colors.text,
                     )
                     RepeatNumber(
                         state = state.repeatInterval,
-                        description = "Repeat interval",
+                        description = stringResource(resource = Res.string.repeat_interval),
                         maxLength = 4,
                         enabled = enabled,
                     )
-                    val unit = when (rule.frequency) {
-                        RecurrenceFrequency.Daily -> "day"
-                        RecurrenceFrequency.Weekly -> "week"
-                        RecurrenceFrequency.Monthly -> "month"
-                        RecurrenceFrequency.Yearly -> "year"
-                    }
                     Text(
-                        text = unit + if (rule.interval == 1) "" else "s",
+                        text = pluralStringResource(resource = rule.frequency.periodResource, quantity = rule.interval),
                         style = TaskBTheme.typography.body,
                         color = TaskBTheme.colors.text,
                     )
@@ -176,7 +186,7 @@ internal fun ItemRepeatOn(
                 rule.frequency == RecurrenceFrequency.Yearly)
         ) {
             Text(
-                text = "Repeat on",
+                text = stringResource(resource = Res.string.repeat_on),
                 modifier = Modifier.height(height = 18.dp),
                 style = TaskBTheme.typography.label,
                 color = TaskBTheme.colors.text,
@@ -187,7 +197,7 @@ internal fun ItemRepeatOn(
             when (rule.frequency) {
                 RecurrenceFrequency.Weekly -> Column(verticalArrangement = Arrangement.spacedBy(space = 8.dp)) {
                     Text(
-                        text = "Repeat on",
+                        text = stringResource(resource = Res.string.repeat_on),
                         style = TaskBTheme.typography.label,
                         color = TaskBTheme.colors.text,
                     )
@@ -197,7 +207,7 @@ internal fun ItemRepeatOn(
                     ) {
                         DayOfWeek.entries.forEach { day ->
                             TaskBSelectionButton(
-                                label = weekdayNames[day.ordinal],
+                                label = TaskBTheme.dates.shortWeekdays.names[day.ordinal],
                                 selected = day in rule.weekdays,
                                 onClick = {
                                     val next = if (day in rule.weekdays) {
@@ -221,7 +231,7 @@ internal fun ItemRepeatOn(
                         horizontalArrangement = Arrangement.spacedBy(space = 12.dp),
                     ) {
                         Text(
-                            text = "On",
+                            text = stringResource(resource = Res.string.on),
                             modifier = Modifier.width(width = 46.dp),
                             style = TaskBTheme.typography.body,
                             color = TaskBTheme.colors.text,
@@ -236,20 +246,20 @@ internal fun ItemRepeatOn(
                             )
                         RepeatNumber(
                             state = state.repeatDay,
-                            description = "Repeat day",
+                            description = stringResource(resource = Res.string.repeat_day),
                             maxLength = 2,
                             enabled = enabled,
                         )
                         if (rule.frequency == RecurrenceFrequency.Monthly)
                             Text(
-                                text = "of the month",
+                                text = stringResource(resource = Res.string.of_the_month),
                                 style = TaskBTheme.typography.body,
                                 color = TaskBTheme.colors.text,
                             )
                     }
                     if (rule.dayOfMonth > 28)
                         Text(
-                            text = "If this date is missing, use the last day of the month.",
+                            text = stringResource(resource = Res.string.repeat_missing_date_hint),
                             style = TaskBTheme.typography.small,
                             color = TaskBTheme.colors.muted,
                         )
@@ -259,9 +269,12 @@ internal fun ItemRepeatOn(
             val dates = state.upcomingDates
             Text(
                 text = if (dates.isEmpty()) {
-                    "No occurrences match this schedule."
+                    stringResource(resource = Res.string.repeat_no_occurrences)
                 } else {
-                    "Upcoming: " + upcomingLabel(dates = dates, frequency = rule.frequency)
+                    stringResource(
+                        Res.string.upcoming,
+                        upcomingLabel(dates = dates, frequency = rule.frequency, labels = TaskBTheme.dates),
+                    )
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -273,7 +286,11 @@ internal fun ItemRepeatOn(
         }
         state.recurrenceError?.let { message ->
             Text(
-                text = message,
+                text = when (message) {
+                    Res.string.invalid_repeat_interval -> stringResource(message, MAX_INTERVAL)
+                    Res.string.invalid_repeat_count -> stringResource(message, MAX_OCCURRENCE_COUNT)
+                    else -> stringResource(resource = message)
+                },
                 style = TaskBTheme.typography.small,
                 color = TaskBTheme.colors.danger,
                 modifier = Modifier.padding(top = 8.dp),
@@ -294,27 +311,31 @@ internal fun ItemRepeatEnd(
     val date = state.dueDate ?: return
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "Repeat ends",
+            text = stringResource(resource = Res.string.repeat_ends),
             modifier = Modifier.height(height = 18.dp),
             style = TaskBTheme.typography.label,
             color = TaskBTheme.colors.text,
         )
         Spacer(modifier = Modifier.height(height = 8.dp))
         val end = when {
-            rule.endDate != null -> "On date"
-            rule.occurrenceCount != null -> "After"
-            else -> "Never"
+            rule.endDate != null -> Res.string.repeat_end_on_date
+            rule.occurrenceCount != null -> Res.string.repeat_end_after
+            else -> Res.string.repeat_end_never
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(space = 8.dp)) {
-            listOf("Never", "On date", "After").forEach { label ->
+            listOf(
+                Res.string.repeat_end_never,
+                Res.string.repeat_end_on_date,
+                Res.string.repeat_end_after,
+            ).forEach { label ->
                 TaskBSelectionButton(
-                    label = label,
+                    label = stringResource(resource = label),
                     selected = end == label,
                     onClick = {
                         onChange(
                             rule.copy(
-                                endDate = if (label == "On date") rule.endDate ?: date else null,
-                                occurrenceCount = if (label == "After") {
+                                endDate = if (label == Res.string.repeat_end_on_date) rule.endDate ?: date else null,
+                                occurrenceCount = if (label == Res.string.repeat_end_after) {
                                     rule.occurrenceCount ?: DEFAULT_REPEAT_COUNT
                                 } else {
                                     null
@@ -331,11 +352,11 @@ internal fun ItemRepeatEnd(
         if (endDate != null) {
             Spacer(modifier = Modifier.height(height = 8.dp))
             ItemSelectionField(
-                label = shortDate(date = endDate),
+                label = TaskBTheme.dates.dateWithYear.format(value = endDate),
                 icon = TaskBIcons.Calendar,
                 tint = TaskBTheme.colors.muted,
                 placeholder = false,
-                description = "Choose repeat end date",
+                description = stringResource(resource = Res.string.choose_repeat_end_date),
                 enabled = enabled,
                 onClick = onChooseEndDate,
                 onClear = null,
@@ -349,14 +370,18 @@ internal fun ItemRepeatEnd(
             ) {
                 RepeatNumber(
                     state = state.repeatCount,
-                    description = "Repeat occurrence count",
+                    description = stringResource(resource = Res.string.repeat_occurrence_count),
                     maxLength = 7,
                     enabled = enabled,
                 )
-                Text(text = "occurrences", style = TaskBTheme.typography.body, color = TaskBTheme.colors.text)
+                Text(
+                    text = stringResource(resource = Res.string.occurrences),
+                    style = TaskBTheme.typography.body,
+                    color = TaskBTheme.colors.text,
+                )
             }
             Text(
-                text = "Includes the first occurrence.",
+                text = stringResource(resource = Res.string.repeat_includes_first),
                 style = TaskBTheme.typography.small,
                 color = TaskBTheme.colors.muted,
                 modifier = Modifier.padding(top = 8.dp),
@@ -395,7 +420,7 @@ private fun RepeatMonth(month: Int, enabled: Boolean, onChoose: (Int) -> Unit, m
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = monthNames[month - 1],
+                text = TaskBTheme.dates.months.names[month - 1],
                 modifier = Modifier.weight(weight = 1f),
                 style = TaskBTheme.typography.body,
                 color = TaskBTheme.colors.text,
@@ -410,7 +435,7 @@ private fun RepeatMonth(month: Int, enabled: Boolean, onChoose: (Int) -> Unit, m
             )
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            monthNames.forEachIndexed { index, name ->
+            TaskBTheme.dates.months.names.forEachIndexed { index, name ->
                 DropdownMenuItem(
                     onClick = {
                         open = false
@@ -424,17 +449,15 @@ private fun RepeatMonth(month: Int, enabled: Boolean, onChoose: (Int) -> Unit, m
     }
 }
 
-private fun shortDate(date: LocalDate) = "${monthNames[date.month.ordinal].take(n = 3)} ${date.day}, ${date.year}"
-
-private fun upcomingLabel(dates: List<LocalDate>, frequency: RecurrenceFrequency): String {
+private fun upcomingLabel(dates: List<LocalDate>, frequency: RecurrenceFrequency, labels: DateLabels): String {
     if (frequency == RecurrenceFrequency.Yearly || dates.map(transform = LocalDate::year).distinct().size > 1)
-        return dates.joinToString(separator = " · ", transform = ::shortDate)
+        return dates.joinToString(separator = " · ", transform = labels.dateWithYear::format)
     return dates
         .mapIndexed { index, date ->
             if (index > 0 && dates[index - 1].month == date.month) {
                 date.day.toString()
             } else {
-                "${monthNames[date.month.ordinal].take(n = 3)} ${date.day}"
+                labels.shortDate.format(value = date)
             }
         }
         .joinToString(separator = ", ")

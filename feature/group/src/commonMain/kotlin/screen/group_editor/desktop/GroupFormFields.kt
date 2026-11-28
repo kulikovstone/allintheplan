@@ -28,10 +28,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.group.api.model.GroupColor
+import com.mkulikov.taskb.feature.group.resources.*
+import com.mkulikov.taskb.feature.group.screen.group_editor.labelResource
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.Palette
 import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupColorPicker(
@@ -45,9 +49,17 @@ internal fun GroupColorPicker(
         verticalArrangement = Arrangement.spacedBy(space = 8.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth().height(height = 18.dp)) {
-            Text(text = "Color", style = TaskBTheme.typography.label, color = colors.text)
+            Text(
+                text = stringResource(resource = Res.string.color),
+                style = TaskBTheme.typography.label,
+                color = colors.text,
+            )
             Spacer(modifier = Modifier.weight(weight = 1f))
-            Text(text = selected.label, style = TaskBTheme.typography.small, color = colors.muted)
+            Text(
+                text = stringResource(resource = selected.labelResource),
+                style = TaskBTheme.typography.small,
+                color = colors.muted,
+            )
         }
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -55,6 +67,7 @@ internal fun GroupColorPicker(
             verticalArrangement = Arrangement.spacedBy(space = 12.dp),
         ) {
             GroupColor.entries.forEach { color ->
+                val description = stringResource(resource = color.labelResource)
                 Box(
                     modifier = Modifier
                         .size(size = 24.dp)
@@ -67,7 +80,7 @@ internal fun GroupColorPicker(
                             role = Role.RadioButton,
                             onClick = { onSelect(color) },
                         )
-                        .semantics { contentDescription = color.label },
+                        .semantics { contentDescription = description },
                     contentAlignment = Alignment.Center,
                 ) {
                     if (selected == color)
@@ -84,7 +97,7 @@ internal fun GroupColorPicker(
 }
 
 @Composable
-internal fun GroupStatistics(statistics: List<Pair<String, Int>>, colors: TaskBColors) {
+internal fun GroupStatistics(statistics: List<Pair<StringResource, Int>>, colors: TaskBColors) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
@@ -100,7 +113,12 @@ internal fun GroupStatistics(statistics: List<Pair<String, Int>>, colors: TaskBC
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(space = 4.dp),
             ) {
-                Text(text = label, style = TaskBTheme.typography.small, color = colors.secondary, maxLines = 1)
+                Text(
+                    text = stringResource(resource = label),
+                    style = TaskBTheme.typography.small,
+                    color = colors.secondary,
+                    maxLines = 1,
+                )
                 Text(text = value.toString(), style = TaskBTheme.typography.number, color = colors.text)
             }
         }

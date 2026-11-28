@@ -2,6 +2,7 @@ package com.mkulikov.taskb.feature.group.screen.groups
 
 import androidx.compose.foundation.text.input.TextFieldState
 import com.mkulikov.taskb.feature.group.api.model.Group
+import org.jetbrains.compose.resources.StringResource
 
 internal data class GroupsState(
     val groups: List<Group> = emptyList(),
@@ -10,23 +11,13 @@ internal data class GroupsState(
     val sort: GroupSort = GroupSort.Name,
     val reverseSort: Boolean = false,
     val isLoading: Boolean = true,
-    val loadError: String? = null,
+    val loadError: StringResource? = null,
 ) {
     val withTasksCount: Int
         get() = groups.count { group -> group.tasks.planned > 0 }
 
     val emptyCount: Int
         get() = groups.size - withTasksCount
-
-    val filterLabels: List<Pair<GroupFilter, String>>
-        get() = listOf(
-            GroupFilter.All to "All",
-            GroupFilter.WithTasks to "With tasks  $withTasksCount",
-            GroupFilter.Empty to "Empty $emptyCount",
-        )
-
-    val emptyMessage: String
-        get() = if (groups.isEmpty()) "No groups yet." else "No groups match your search or filter."
 
     val visibleGroups: List<Group>
         get() {
@@ -47,12 +38,8 @@ internal data class GroupsState(
             return matching.sortedWith(comparator = if (reverseSort) comparator.reversed() else comparator)
         }
 
-    val summary: String
-        get() = if (query.text.isBlank() && filter == GroupFilter.All) {
-            "${groups.size} ${if (groups.size == 1) "group" else "groups"}"
-        } else {
-            "${visibleGroups.size} of ${groups.size} groups"
-        }
+    val filteredCount: Int?
+        get() = if (query.text.isBlank() && filter == GroupFilter.All) null else visibleGroups.size
 }
 
 internal enum class GroupFilter {

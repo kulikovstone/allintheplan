@@ -15,21 +15,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
-import kotlinx.datetime.format.MonthNames
-import kotlinx.datetime.format.Padding
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.onDay
-
-private val dateDescription = LocalDate.Format {
-    monthName(names = MonthNames.ENGLISH_FULL)
-    chars(value = " ")
-    day(padding = Padding.NONE)
-    chars(value = ", ")
-    year()
-}
+import org.jetbrains.compose.resources.stringArrayResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun DatePickerCalendar(
@@ -40,7 +33,7 @@ internal fun DatePickerCalendar(
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.fillMaxWidth().height(height = 24.dp)) {
-            listOf("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su").forEach { weekday ->
+            stringArrayResource(resource = Res.array.weekdays_narrow).forEach { weekday ->
                 Text(
                     text = weekday,
                     color = TaskBTheme.colors.muted,
@@ -61,6 +54,10 @@ internal fun DatePickerCalendar(
                         if (number in 1..month.numberOfDays) {
                             val value = month.onDay(day = number)
                             val chosen = value == date
+                            val description = stringResource(
+                                Res.string.choose_date_value,
+                                TaskBTheme.dates.fullDate.format(value = value),
+                            )
                             Box(
                                 modifier = Modifier
                                     .size(size = minOf(a = 36.dp, b = maxWidth))
@@ -86,7 +83,7 @@ internal fun DatePickerCalendar(
                                     .clickable(role = Role.Button) { onChoose(value) }
                                     .semantics {
                                         selected = chosen
-                                        contentDescription = "Choose ${dateDescription.format(value = value)}"
+                                        contentDescription = description
                                     },
                                 contentAlignment = Alignment.Center,
                             ) {

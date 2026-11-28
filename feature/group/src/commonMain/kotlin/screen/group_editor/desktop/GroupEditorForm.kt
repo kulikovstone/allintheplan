@@ -11,6 +11,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.group.resources.*
 import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorActions
 import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorState
 import com.mkulikov.taskb.ui.component.TaskBLoadError
@@ -18,6 +19,7 @@ import com.mkulikov.taskb.ui.component.TaskBLoading
 import com.mkulikov.taskb.ui.component.TaskBTextField
 import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupEditorForm(
@@ -29,7 +31,7 @@ internal fun GroupEditorForm(
     when {
         state.isLoading -> TaskBLoading(modifier = modifier)
         state.loadError != null -> TaskBLoadError(
-            message = state.loadError,
+            message = stringResource(resource = state.loadError),
             onRetry = actions::retryLoad,
             modifier = modifier,
         )
@@ -43,7 +45,7 @@ internal fun GroupEditorForm(
                 Spacer(modifier = Modifier.height(height = 24.dp))
             }
             Text(
-                text = "Group name",
+                text = stringResource(resource = Res.string.group_name),
                 modifier = Modifier.height(height = 18.dp),
                 style = TaskBTheme.typography.label,
                 color = colors.text,
@@ -51,8 +53,8 @@ internal fun GroupEditorForm(
             Spacer(modifier = Modifier.height(height = 8.dp))
             TaskBTextField(
                 state = state.name,
-                description = "Group name",
-                placeholder = "Enter group name",
+                description = stringResource(resource = Res.string.group_name),
+                placeholder = stringResource(resource = Res.string.enter_group_name),
                 enabled = state.canEdit,
                 modifier = Modifier.fillMaxWidth(),
                 autoFocus = true,
@@ -67,7 +69,7 @@ internal fun GroupEditorForm(
             )
             if (state.isWriting)
                 Text(
-                    text = if (state.isDeleting) "Deleting…" else "Saving…",
+                    text = stringResource(resource = if (state.isDeleting) Res.string.deleting else Res.string.saving),
                     style = TaskBTheme.typography.small,
                     color = colors.muted,
                 )

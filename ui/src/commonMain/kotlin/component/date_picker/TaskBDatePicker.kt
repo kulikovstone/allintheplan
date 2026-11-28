@@ -32,10 +32,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.ui.dialog.TaskBDialog
 import com.mkulikov.taskb.ui.icon.TaskBIcons
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.format.MonthNames
 import kotlinx.datetime.yearMonth
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TaskBDatePicker(
@@ -86,7 +87,7 @@ internal fun DatePickerContent(
             verticalArrangement = Arrangement.spacedBy(space = 16.dp),
         ) {
             Text(
-                text = "Choose date",
+                text = stringResource(resource = Res.string.choose_date),
                 modifier = Modifier.height(height = 28.dp),
                 style = TaskBTheme.typography.title,
                 color = TaskBTheme.colors.heading,
@@ -114,10 +115,18 @@ internal fun DatePickerContent(
                     onClick = { state.showToday(today = today.yearMonth) },
                     modifier = Modifier.width(width = 64.dp).fillMaxHeight(),
                 ) {
-                    Text(text = "Today", style = TaskBTheme.typography.button, color = TaskBTheme.colors.accent)
+                    Text(
+                        text = stringResource(resource = Res.string.today),
+                        style = TaskBTheme.typography.button,
+                        color = TaskBTheme.colors.accent,
+                    )
                 }
                 TextButton(onClick = onDismiss, modifier = Modifier.width(width = 72.dp).fillMaxHeight()) {
-                    Text(text = "Cancel", style = TaskBTheme.typography.button, color = TaskBTheme.colors.accent)
+                    Text(
+                        text = stringResource(resource = Res.string.cancel),
+                        style = TaskBTheme.typography.button,
+                        color = TaskBTheme.colors.accent,
+                    )
                 }
             }
         }
@@ -134,29 +143,29 @@ private fun DatePickerNavigation(state: DatePickerState) {
             horizontalArrangement = Arrangement.spacedBy(space = if (small) 4.dp else 8.dp),
         ) {
             DatePickerArrow(
-                description = "Previous month",
+                description = stringResource(resource = Res.string.previous_month),
                 icon = TaskBIcons.ChevronLeft,
                 onClick = { state.moveMonth(forward = false) },
                 enabled = state.canGoBack,
                 width = if (small) 32.dp else 40.dp,
             )
-            val monthNames = if (compact) MonthNames.ENGLISH_ABBREVIATED else MonthNames.ENGLISH_FULL
+            val monthNames = if (compact) TaskBTheme.dates.shortMonths else TaskBTheme.dates.months
             PeriodSelector(
                 label = monthNames.names[state.month.month.ordinal],
-                description = "Choose month",
+                description = stringResource(resource = Res.string.choose_month),
                 active = state.view == DatePickerState.View.Months,
                 onClick = state::toggleMonths,
                 modifier = Modifier.weight(weight = 1f),
             )
             PeriodSelector(
                 label = state.month.year.toString(),
-                description = "Choose year",
+                description = stringResource(resource = Res.string.choose_year),
                 active = state.view == DatePickerState.View.Years,
                 onClick = state::toggleYears,
                 modifier = Modifier.width(width = if (compact) 80.dp else 96.dp),
             )
             DatePickerArrow(
-                description = "Next month",
+                description = stringResource(resource = Res.string.next_month),
                 icon = TaskBIcons.ChevronRight,
                 onClick = { state.moveMonth(forward = true) },
                 enabled = state.canGoForward,

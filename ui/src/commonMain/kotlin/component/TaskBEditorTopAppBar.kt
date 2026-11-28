@@ -11,7 +11,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.ui.icon.TaskBIcons
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TaskBEditorTopAppBar(
@@ -26,7 +28,11 @@ fun TaskBEditorTopAppBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack, enabled = backEnabled) {
-            Icon(imageVector = TaskBIcons.Back, contentDescription = "Back", tint = TaskBTheme.colors.heading)
+            Icon(
+                imageVector = TaskBIcons.Back,
+                contentDescription = stringResource(resource = Res.string.back),
+                tint = TaskBTheme.colors.heading,
+            )
         }
         Spacer(modifier = Modifier.width(width = 8.dp))
         Text(

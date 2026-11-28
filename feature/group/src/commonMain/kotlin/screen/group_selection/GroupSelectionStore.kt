@@ -13,12 +13,14 @@ import kotlinx.coroutines.flow.map
 
 internal class GroupSelectionStore(
     private val groupsByUsage: Flow<List<Group>>,
+    noGroupLabel: () -> String,
     selectedGroupId: Int? = null,
     showNoGroup: Boolean = false,
     noGroupSelected: Boolean = false,
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : CoroutineStore<GroupSelectionIntent, GroupSelectionState, GroupSelectionMessage>(
     initialState = GroupSelectionState(
+        noGroupLabel = noGroupLabel,
         selectedGroupId = selectedGroupId,
         showNoGroup = showNoGroup,
         noGroupSelected = noGroupSelected,

@@ -5,10 +5,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
+import com.mkulikov.taskb.feature.item.resources.*
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
 import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorState
 import com.mkulikov.taskb.feature.item.screen.item_editor.TaskSchedule
 import com.mkulikov.taskb.ui.component.TaskBOptionSwitch
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun TaskItemEditorSchedule(
@@ -49,10 +51,10 @@ internal fun TaskItemEditorSchedule(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(space = 24.dp)) {
                 Column(modifier = Modifier.weight(weight = 1f)) {
-                    ItemEditorLabel(text = "Options")
+                    ItemEditorLabel(text = stringResource(resource = Res.string.options))
                     Spacer(modifier = Modifier.height(height = 6.dp))
                     TaskBOptionSwitch(
-                        label = "Show in calendar",
+                        label = stringResource(resource = Res.string.show_in_calendar),
                         checked = details.showInCalendar,
                         enabled = enabled,
                         minHeight = 36.dp,
@@ -61,7 +63,7 @@ internal fun TaskItemEditorSchedule(
                         },
                     )
                     TaskBOptionSwitch(
-                        label = "Quick delete",
+                        label = stringResource(resource = Res.string.quick_delete),
                         checked = details.quickDelete,
                         enabled = enabled,
                         minHeight = 36.dp,

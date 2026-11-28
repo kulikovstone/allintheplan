@@ -31,7 +31,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.ui.icon.TaskBIcons
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TaskBTextField(
@@ -151,7 +153,7 @@ private fun TaskBTextFieldContainer(
             ) {
                 Icon(
                     imageVector = TaskBIcons.Cancel,
-                    contentDescription = "Clear ${description.lowercase()}",
+                    contentDescription = stringResource(Res.string.clear_field, description.lowercase()),
                     tint = colors.clearIcon,
                     modifier = Modifier.size(size = 24.dp),
                 )

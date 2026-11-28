@@ -34,8 +34,10 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.ui.resources.*
 import com.mkulikov.taskb.ui.theme.Palette
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TaskBEditorButton(
@@ -106,6 +108,6 @@ fun TaskBLoadError(message: String, onRetry: () -> Unit, modifier: Modifier = Mo
         verticalArrangement = Arrangement.spacedBy(space = 12.dp),
     ) {
         Text(text = message, color = TaskBTheme.colors.muted, style = TaskBTheme.typography.body)
-        TextButton(onClick = onRetry) { Text(text = "Retry") }
+        TextButton(onClick = onRetry) { Text(text = stringResource(resource = Res.string.retry)) }
     }
 }

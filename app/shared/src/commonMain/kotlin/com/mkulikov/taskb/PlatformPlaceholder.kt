@@ -12,7 +12,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.app.shared.resources.*
 import com.mkulikov.taskb.ui.theme.TaskBTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Preview(name = "Platform placeholder", widthDp = 400, heightDp = 700)
 @Composable
@@ -24,8 +26,8 @@ internal fun PlatformPlaceholder() {
                 verticalArrangement = Arrangement.spacedBy(space = 16.dp, alignment = Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(text = "TaskB", style = TaskBTheme.typography.display, color = TaskBTheme.colors.heading)
-                Text(text = "Support for this platform is planned.", color = TaskBTheme.colors.muted)
+                Text(text = appName, style = TaskBTheme.typography.display, color = TaskBTheme.colors.heading)
+                Text(text = stringResource(resource = Res.string.platform_planned), color = TaskBTheme.colors.muted)
             }
         }
     }

@@ -7,6 +7,8 @@ import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.ui.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TaskBMessageDialog(title: String, message: String, onDismiss: () -> Unit) {
@@ -15,7 +17,7 @@ fun TaskBMessageDialog(title: String, message: String, onDismiss: () -> Unit) {
         title = { Text(text = title, style = MaterialTheme.typography.subtitle1) },
         text = { Text(text = message) },
         shape = RoundedCornerShape(size = 28.dp),
-        confirmButton = { TextButton(onClick = onDismiss) { Text(text = "OK") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(text = stringResource(resource = Res.string.ok)) } },
     )
 }
 
@@ -32,7 +34,7 @@ fun TaskBConfirmationDialog(
         message = message,
         onDismiss = onDismiss,
         actions = {
-            TaskBDialogAction(label = "Cancel", onClick = onDismiss)
+            TaskBDialogAction(label = stringResource(resource = Res.string.cancel), onClick = onDismiss)
             TaskBDialogAction(label = confirmText, onClick = onConfirm)
         },
     )

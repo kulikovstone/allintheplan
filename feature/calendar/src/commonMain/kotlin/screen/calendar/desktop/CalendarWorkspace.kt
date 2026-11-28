@@ -24,15 +24,16 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarDateLabel
 import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
 import com.mkulikov.taskb.feature.item.api.model.ItemType
 import com.mkulikov.taskb.ui.dialog.TaskBChoiceDialog
 import com.mkulikov.taskb.ui.dialog.TaskBDialogChoice
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CalendarWorkspace(
@@ -83,13 +84,13 @@ internal fun CalendarWorkspace(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = state.error,
+                            text = stringResource(resource = state.error),
                             color = TaskBTheme.colors.danger,
                             style = TaskBTheme.typography.body,
                             modifier = Modifier.weight(weight = 1f, fill = false),
                         )
                         TextButton(onClick = { onIntent(CalendarIntent.DismissError) }) {
-                            Text(text = "Dismiss", color = TaskBTheme.colors.danger)
+                            Text(text = stringResource(resource = Res.string.dismiss), color = TaskBTheme.colors.danger)
                         }
                     }
                 }
@@ -110,9 +111,10 @@ internal fun CalendarWorkspace(
                             horizontalArrangement = Arrangement.spacedBy(space = 24.dp),
                         ) {
                             Text(
-                                text =
-                                    ("${move.type.name} moved to " +
-                                        calendarDateLabel.format(value = move.date)),
+                                text = stringResource(
+                                    if (move.type == ItemType.Event) Res.string.event_moved else Res.string.task_moved,
+                                    TaskBTheme.dates.monthWithDay.format(value = move.date),
+                                ),
                                 color = TaskBTheme.colors.onInverseSurface,
                                 style = TaskBTheme.typography.body,
                             )
@@ -121,7 +123,7 @@ internal fun CalendarWorkspace(
                                 enabled = state.canUndo(move = move),
                             ) {
                                 Text(
-                                    text = "Undo",
+                                    text = stringResource(resource = Res.string.undo),
                                     color = TaskBTheme.colors.inverseAccent,
                                     style = TaskBTheme.typography.button,
                                 )
@@ -183,16 +185,28 @@ internal fun CalendarWorkspace(
     }
     state.moveChoice?.let { move ->
         TaskBChoiceDialog(
-            title = "Move repeating ${move.type.name.lowercase()}",
-            message = "Move only this event, or start the remaining schedule on ${move.date}?" +
-                if (move.type == ItemType.Event) "" else " Completed events keep their dates.",
+            title = stringResource(
+                resource = if (move.type == ItemType.Event) {
+                    Res.string.move_repeating_event
+                } else {
+                    Res.string.move_repeating_task
+                },
+            ),
+            message = stringResource(
+                if (move.type == ItemType.Event) {
+                    Res.string.choose_event_move_scope
+                } else {
+                    Res.string.choose_task_move_scope
+                },
+                move.date.toString(),
+            ),
             choices = listOf(
                 TaskBDialogChoice(
-                    label = "Only this event",
+                    label = stringResource(resource = Res.string.only_this_event),
                     onClick = { onIntent(CalendarIntent.ConfirmMove(scope = ItemChangeScope.ThisOccurrence)) },
                 ),
                 TaskBDialogChoice(
-                    label = "This and following events",
+                    label = stringResource(resource = Res.string.this_and_following_events),
                     onClick = {
                         onIntent(CalendarIntent.ConfirmMove(scope = ItemChangeScope.ThisAndFollowing))
                     },

@@ -3,6 +3,8 @@ package com.mkulikov.taskb.feature.group.screen.group_editor
 import androidx.compose.foundation.text.input.TextFieldState
 import com.mkulikov.taskb.feature.group.api.model.Group
 import com.mkulikov.taskb.feature.group.api.model.GroupColor
+import com.mkulikov.taskb.feature.group.resources.*
+import org.jetbrains.compose.resources.StringResource
 
 internal data class GroupEditorState(
     val isNew: Boolean,
@@ -14,7 +16,7 @@ internal data class GroupEditorState(
     val isSaving: Boolean = false,
     val isDeleting: Boolean = false,
     val isFinished: Boolean = false,
-    val loadError: String? = null,
+    val loadError: StringResource? = null,
     val dialog: GroupEditorDialog? = null,
 ) {
     val isWriting: Boolean
@@ -29,12 +31,12 @@ internal data class GroupEditorState(
     val canDelete: Boolean
         get() = canEdit && original != null
 
-    val statistics: List<Pair<String, Int>>
+    val statistics: List<Pair<StringResource, Int>>
         get() = original?.let { group ->
             listOf(
-                "Events" to group.eventCount,
-                "Planned" to group.tasks.planned,
-                "Completed" to group.tasks.completed,
+                Res.string.events to group.eventCount,
+                Res.string.planned to group.tasks.planned,
+                Res.string.completed to group.tasks.completed,
             )
         }.orEmpty()
 
@@ -52,5 +54,5 @@ internal sealed interface GroupEditorDialog {
 
     data object ConfirmDelete : GroupEditorDialog
 
-    data class Error(val message: String) : GroupEditorDialog
+    data class Error(val message: StringResource) : GroupEditorDialog
 }

@@ -17,11 +17,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
 import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarMonthLabel
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarSidebarDateLabel
 import com.mkulikov.taskb.feature.calendar.screen.calendar.countTasksByGroup
 import com.mkulikov.taskb.feature.calendar.screen.calendar.directoryTasks
 import com.mkulikov.taskb.feature.calendar.screen.calendar.noGroupFilterId
@@ -33,6 +32,7 @@ import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.plus
+import org.jetbrains.compose.resources.stringResource
 
 private const val CALENDAR_SIDEBAR_WIDTH_DP = 340
 
@@ -115,7 +115,7 @@ internal fun CalendarDesktopScreen(
             ) {
                 if (state.loadError != null) {
                     TaskBLoadError(
-                        message = state.loadError,
+                        message = stringResource(resource = state.loadError),
                         onRetry = { onIntent(CalendarIntent.RetryLoad) },
                     )
                 } else {
@@ -148,11 +148,11 @@ internal fun CalendarDesktopScreen(
         val task = state.quickDeleteConfirmation
         val date = task?.dueDate
         if (task != null && date != null) {
-            val dateLabel = calendarSidebarDateLabel.format(value = date)
+            val dateLabel = TaskBTheme.dates.dateWithYear.format(value = date)
             TaskBConfirmationDialog(
-                title = "Delete task occurrence?",
-                message = "Only the occurrence of “${task.name}” on $dateLabel will be deleted.",
-                confirmText = "Delete",
+                title = stringResource(resource = Res.string.delete_task_occurrence),
+                message = stringResource(Res.string.delete_occurrence_message, task.name, dateLabel),
+                confirmText = stringResource(resource = Res.string.delete),
                 onConfirm = { onIntent(CalendarIntent.ConfirmQuickDelete) },
                 onDismiss = { onIntent(CalendarIntent.DismissQuickDelete) },
             )
@@ -205,7 +205,7 @@ private fun CalendarTopBar(
                 horizontalArrangement = Arrangement.spacedBy(space = 24.dp),
             ) {
                 Text(
-                    text = calendarMonthLabel.format(value = state.month),
+                    text = TaskBTheme.dates.monthWithYear.format(value = state.month),
                     modifier = Modifier.weight(weight = 1f, fill = false).padding(bottom = 4.dp),
                     style = TaskBTheme.typography.display,
                     color = colors.heading,
@@ -215,10 +215,18 @@ private fun CalendarTopBar(
                 CalendarDateNavigation(onIntent = onIntent)
             }
             IconButton(onClick = onOpenGroups, modifier = Modifier.size(size = 48.dp)) {
-                Icon(imageVector = TaskBIcons.Folder, contentDescription = "Groups", tint = colors.accent)
+                Icon(
+                    imageVector = TaskBIcons.Folder,
+                    contentDescription = stringResource(resource = Res.string.groups),
+                    tint = colors.accent,
+                )
             }
             IconButton(onClick = onOpenSettings, modifier = Modifier.size(size = 48.dp)) {
-                Icon(imageVector = TaskBIcons.Settings, contentDescription = "Settings", tint = colors.accent)
+                Icon(
+                    imageVector = TaskBIcons.Settings,
+                    contentDescription = stringResource(resource = Res.string.settings),
+                    tint = colors.accent,
+                )
             }
         }
     }

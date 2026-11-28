@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.ui.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TaskBChoiceDialog(title: String, message: String, choices: List<TaskBDialogChoice>, onDismiss: () -> Unit) {
@@ -14,7 +16,7 @@ fun TaskBChoiceDialog(title: String, message: String, choices: List<TaskBDialogC
         message = message,
         onDismiss = onDismiss,
         actionSpacing = 0.dp,
-        actions = { TaskBDialogAction(label = "Cancel", onClick = onDismiss) },
+        actions = { TaskBDialogAction(label = stringResource(resource = Res.string.cancel), onClick = onDismiss) },
     ) {
         if (choices.isNotEmpty()) {
             Spacer(modifier = Modifier.height(height = 12.dp))

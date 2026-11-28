@@ -8,11 +8,13 @@ import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence.Companion.MAX_OC
 import com.mkulikov.taskb.feature.item.api.model.ItemType
 import com.mkulikov.taskb.feature.item.api.model.eventEndDateTime
 import com.mkulikov.taskb.feature.item.api.recurrence.nextRecurrenceDates
+import com.mkulikov.taskb.feature.item.resources.*
 import com.mkulikov.taskb.ui.input.withTextIfChanged
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.plus
+import org.jetbrains.compose.resources.StringResource
 
 internal const val DEFAULT_REPEAT_COUNT = 10
 
@@ -76,11 +78,11 @@ internal data class EventSchedule(
         )
     }
 
-    val timingError: String?
+    val timingError: StringResource?
         get() = when {
-            endDate < dueDate -> "The end date must not be before the start date."
-            startTime != null && editedDurationMinutes == null -> "The end date and time must be after the start."
-            editedDurationDays == null -> "The date range is too long."
+            endDate < dueDate -> Res.string.invalid_end_date
+            startTime != null && editedDurationMinutes == null -> Res.string.invalid_end_time
+            editedDurationDays == null -> Res.string.date_range_too_long
             else -> null
         }
 }
@@ -116,19 +118,19 @@ internal data class ScheduleDraft(
         )
     }
 
-    val recurrenceError: String?
+    val recurrenceError: StringResource?
         get() = recurrence?.let { rule ->
             val start = dueDate
             val interval = repeatInterval.text.toString().toIntOrNull()
             val day = repeatDay.text.toString().toIntOrNull()
             val count = repeatCount.text.toString().toIntOrNull()
             when {
-                interval == null || interval !in 1..MAX_INTERVAL -> "Enter an interval between 1 and $MAX_INTERVAL."
-                day == null || day !in 1..31 -> "Enter a day between 1 and 31."
+                interval == null || interval !in 1..MAX_INTERVAL -> Res.string.invalid_repeat_interval
+                day == null || day !in 1..31 -> Res.string.invalid_repeat_day
                 rule.occurrenceCount != null && (count == null || count !in 1..MAX_OCCURRENCE_COUNT) ->
-                    "Enter between 1 and $MAX_OCCURRENCE_COUNT occurrences."
-                start == null -> "Choose a start date."
-                rule.endDate?.let { end -> end < start } == true -> "The end date must not be before the start date."
+                    Res.string.invalid_repeat_count
+                start == null -> Res.string.missing_start_date
+                rule.endDate?.let { end -> end < start } == true -> Res.string.invalid_end_date
                 else -> null
             }
         }

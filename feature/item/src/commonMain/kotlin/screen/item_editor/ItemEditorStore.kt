@@ -13,6 +13,7 @@ import com.mkulikov.taskb.feature.item.api.model.Task
 import com.mkulikov.taskb.feature.item.api.model.eventEndDateTime
 import com.mkulikov.taskb.feature.item.api.repository.IEventRepository
 import com.mkulikov.taskb.feature.item.api.repository.ITaskRepository
+import com.mkulikov.taskb.feature.item.resources.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.StringResource
 
 internal class ItemEditorStore(
     private val tasks: ITaskRepository,
@@ -231,23 +233,25 @@ internal class ItemEditorStore(
 
     private fun delete(scope: ItemChangeScope?) {
         val id = route.itemId ?: return
-        val label = route.type.name.lowercase()
-        write(error = "Couldn't delete this $label. Please try again.") {
+        write(
+            error = if (route.type == ItemType.Task) Res.string.task_delete_error else Res.string.event_delete_error,
+        ) {
             if (scope == null) {
                 existingItems.delete(id = id)
                 ItemEditorMessage.Finished
             } else if (existingItems.deleteOccurrence(id = id, occurrence = route.occurrenceId, scope = scope)) {
                 ItemEditorMessage.Finished
             } else {
-                ItemEditorMessage.Failed(message = "This $label no longer exists.")
+                ItemEditorMessage.Failed(
+                    message = if (route.type == ItemType.Task) Res.string.task_missing else Res.string.event_missing,
+                )
             }
         }
     }
 
     private fun save(current: ItemEditorState, scope: ItemChangeScope) {
         val item = current.editedItem()
-        val label = item.type.name.lowercase()
-        write(error = "Couldn't save this $label. Please try again.") {
+        write(error = if (item.type == ItemType.Task) Res.string.task_save_error else Res.string.event_save_error) {
             val saved = when (item) {
                 is Task -> tasks.saveOccurrence(task = item, scope = scope)
                 is Event -> events.saveOccurrence(event = item, scope = scope)
@@ -256,13 +260,17 @@ internal class ItemEditorStore(
                 ItemEditorMessage.Finished
             } else {
                 ItemEditorMessage.Failed(
-                    message = "This $label has changed or no longer exists. Reopen it and try again."
+                    message = if (item.type == ItemType.Task) {
+                        Res.string.task_edit_conflict
+                    } else {
+                        Res.string.event_edit_conflict
+                    }
                 )
             }
         }
     }
 
-    private fun write(error: String, block: suspend () -> ItemEditorMessage) {
+    private fun write(error: StringResource, block: suspend () -> ItemEditorMessage) {
         reduce(message = ItemEditorMessage.Saving)
         launchEffect {
             try {

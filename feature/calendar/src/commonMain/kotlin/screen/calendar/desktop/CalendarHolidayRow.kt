@@ -10,10 +10,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mkulikov.taskb.feature.calendar.resources.*
 import com.mkulikov.taskb.feature.holiday.api.model.PublicHoliday
 import com.mkulikov.taskb.ui.theme.Palette
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.stringResource
 
 internal val calendarHolidayMarkerWidth = 5.dp
 
@@ -27,11 +29,12 @@ internal fun CalendarHolidayRow(
     today: LocalDate,
 ) {
     val colors = TaskBTheme.colors
+    val description = stringResource(Res.string.holiday_description, holiday.name)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(intrinsicSize = IntrinsicSize.Min)
-            .semantics { contentDescription = "Public holiday: ${holiday.name}" }
+            .semantics { contentDescription = description }
             .padding(paddingValues = contentPadding)
             .padding(top = 4.dp, bottom = 4.dp, end = if (dense) 0.dp else 8.dp),
         horizontalArrangement = Arrangement.spacedBy(space = if (dense) 4.dp else 10.dp),

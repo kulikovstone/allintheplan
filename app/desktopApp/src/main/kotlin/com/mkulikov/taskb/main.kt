@@ -71,7 +71,7 @@ fun main() {
                 preferences.flush()
                 exitApplication()
             },
-            title = "TaskB",
+            title = appName,
             icon = appIcon,
             state = state,
         ) {

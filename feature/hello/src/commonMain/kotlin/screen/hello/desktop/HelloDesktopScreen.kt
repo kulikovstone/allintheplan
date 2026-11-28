@@ -39,9 +39,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mkulikov.taskb.feature.hello.resources.Res
 import com.mkulikov.taskb.feature.hello.resources.welcome_birds
+import com.mkulikov.taskb.feature.hello.resources.welcome_description
+import com.mkulikov.taskb.feature.hello.resources.welcome_get_started
+import com.mkulikov.taskb.feature.hello.resources.welcome_title
 import com.mkulikov.taskb.ui.button.TaskBButton
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun HelloDesktopScreen(error: String? = null, onContinue: () -> Unit) {
@@ -103,7 +107,7 @@ private fun WelcomeContent(error: String?, onContinue: () -> Unit, modifier: Mod
             verticalArrangement = Arrangement.spacedBy(space = 8.dp),
         ) {
             Text(
-                text = "Welcome to TaskB",
+                text = stringResource(resource = Res.string.welcome_title),
                 modifier = Modifier
                     .heightIn(min = 44.dp)
                     .wrapContentHeight(align = Alignment.CenterVertically)
@@ -113,7 +117,7 @@ private fun WelcomeContent(error: String?, onContinue: () -> Unit, modifier: Mod
                 textAlign = TextAlign.Center,
             )
             Text(
-                text = "Plan your day with all your tasks\nand events in one place.",
+                text = stringResource(resource = Res.string.welcome_description),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .wrapContentHeight(align = Alignment.CenterVertically),
@@ -126,7 +130,7 @@ private fun WelcomeContent(error: String?, onContinue: () -> Unit, modifier: Mod
         // The button has room around it for Compose's expanded touch target.
         CompositionLocalProvider(value = LocalMinimumInteractiveComponentEnforcement provides false) {
             TaskBButton(
-                label = "Get started",
+                label = stringResource(resource = Res.string.welcome_get_started),
                 onClick = onContinue,
                 modifier = Modifier.sizeIn(minWidth = 136.dp, minHeight = 44.dp),
             )
