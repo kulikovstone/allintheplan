@@ -30,11 +30,11 @@ internal class GroupEditorStore(
         if (current.isFinished) return
         when (intent) {
             is GroupEditorIntent.ColorChanged ->
-                if (!current.isBusy && current.loadError == null && current.dialog == null) {
+                if (current.canEdit) {
                     reduce(message = GroupEditorMessage.ColorChanged(color = intent.color))
                 }
             GroupEditorIntent.Save -> {
-                if (!current.canSave || current.dialog != null) return
+                if (!current.canSave) return
                 reduce(message = GroupEditorMessage.Saving)
                 launchEffect {
                     recover(failure = GroupEditorMessage.SaveFailed) {
@@ -51,7 +51,7 @@ internal class GroupEditorStore(
                 }
             }
             GroupEditorIntent.PrepareDelete ->
-                if (current.original != null && !current.isBusy && current.dialog == null) {
+                if (current.canDelete) {
                     reduce(message = GroupEditorMessage.AskDelete)
                 }
             GroupEditorIntent.ConfirmDelete -> {

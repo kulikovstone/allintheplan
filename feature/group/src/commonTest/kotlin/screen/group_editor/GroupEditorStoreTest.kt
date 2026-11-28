@@ -59,10 +59,18 @@ class GroupEditorStoreTest {
                     advanceUntilIdle()
                     assertFalse(actual = store.state.value.canSave)
                     store.state.value.name.setTextAndPlaceCursorAtEnd(text = "Personal")
+                    assertTrue(actual = store.state.value.canSave)
+                    assertTrue(actual = store.state.value.canDelete)
                     repository.result = GroupWriteResult.NameConflict
                     store.accept(intent = GroupEditorIntent.Save)
                     advanceUntilIdle()
                     assertEquals(expected = GroupEditorDialog.NameConflict, actual = store.state.value.dialog)
+                    assertFalse(actual = store.state.value.canEdit)
+                    assertFalse(actual = store.state.value.canSave)
+                    assertFalse(actual = store.state.value.canDelete)
+                    store.accept(intent = GroupEditorIntent.Save)
+                    advanceUntilIdle()
+                    assertEquals(expected = 1, actual = repository.writes)
                     store.accept(intent = GroupEditorIntent.DismissDialog)
                     repository.onWrite = { error(message = "Disk full") }
                     store.accept(intent = GroupEditorIntent.Save)

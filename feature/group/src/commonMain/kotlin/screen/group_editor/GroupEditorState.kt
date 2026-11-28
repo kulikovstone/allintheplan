@@ -17,16 +17,32 @@ internal data class GroupEditorState(
     val loadError: String? = null,
     val dialog: GroupEditorDialog? = null,
 ) {
+    val isWriting: Boolean
+        get() = isSaving || isDeleting
+
     val isBusy: Boolean
-        get() = isLoading || isSaving || isDeleting
+        get() = isLoading || isWriting
+
+    val canEdit: Boolean
+        get() = !isBusy && !isFinished && dialog == null && loadError == null
+
+    val canDelete: Boolean
+        get() = canEdit && original != null
+
+    val statistics: List<Pair<String, Int>>
+        get() = original?.let { group ->
+            listOf(
+                "Events" to group.eventCount,
+                "Planned" to group.tasks.planned,
+                "Completed" to group.tasks.completed,
+            )
+        }.orEmpty()
 
     val normalizedName: String
         get() = name.text.toString().trim()
 
     val canSave: Boolean
-        get() = !isBusy &&
-            !isFinished &&
-            loadError == null &&
+        get() = canEdit &&
             normalizedName.isNotEmpty() &&
             (isNew || original?.let { group -> group.name != normalizedName || group.color != color } == true)
 }

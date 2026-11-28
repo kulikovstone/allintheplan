@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.groups
+package com.mkulikov.taskb.feature.group.screen.groups.phone
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,11 +33,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mkulikov.taskb.feature.group.api.model.Group
+import com.mkulikov.taskb.feature.group.screen.groups.GroupFilter
+import com.mkulikov.taskb.feature.group.screen.groups.GroupSort
+import com.mkulikov.taskb.feature.group.screen.groups.GroupsState
 import com.mkulikov.taskb.ui.component.TaskBLoadError
 import com.mkulikov.taskb.ui.component.TaskBLoading
 import com.mkulikov.taskb.ui.component.TaskBSortHeader
 import com.mkulikov.taskb.ui.component.TaskBVerticalScrollbar
 import com.mkulikov.taskb.ui.icon.TaskBIcons
+import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 
 private const val GroupNameWeight = 0.6f
@@ -48,59 +52,59 @@ private val GroupNamePadding = 12.dp
 private val GroupCountPadding = 8.dp
 
 @Composable
-internal fun GroupsFilters(state: GroupsState, onIntent: (GroupsIntent) -> Unit) {
-    val colors = TaskBTheme.colors
+internal fun GroupsFilters(
+    filters: List<Pair<GroupFilter, String>>,
+    selectedFilter: GroupFilter,
+    colors: TaskBColors,
+    onFilter: (GroupFilter) -> Unit,
+) {
     Row(
         modifier = Modifier.horizontalScroll(state = rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(space = 4.dp),
     ) {
-        listOf(
-                GroupFilter.All to "All",
-                GroupFilter.WithTasks to "With tasks  ${state.withTasksCount}",
-                GroupFilter.Empty to "Empty ${state.emptyCount}",
-            )
-            .forEach { (filter, label) ->
-                val selected = state.filter == filter
-                Column(
-                    modifier = Modifier
-                        .width(intrinsicSize = IntrinsicSize.Max)
-                        .height(height = 40.dp)
-                        .selectable(
-                            selected = selected,
-                            role = Role.Tab,
-                            onClick = { onIntent(GroupsIntent.Filter(filter = filter)) },
-                        )
+        filters.forEach { (filter, label) ->
+            val selected = selectedFilter == filter
+            Column(
+                modifier = Modifier
+                    .width(intrinsicSize = IntrinsicSize.Max)
+                    .height(height = 40.dp)
+                    .selectable(
+                        selected = selected,
+                        role = Role.Tab,
+                        onClick = { onFilter(filter) },
+                    )
+            ) {
+                Box(
+                    modifier = Modifier.weight(weight = 1f).padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Box(
-                        modifier = Modifier.weight(weight = 1f).padding(horizontal = 12.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = label,
-                            color = if (selected) colors.accent else colors.secondary,
-                            style = TaskBTheme.typography.label,
-                            maxLines = 1,
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(height = 2.dp)
-                            .background(color = if (selected) colors.accent else colors.surface)
+                    Text(
+                        text = label,
+                        color = if (selected) colors.accent else colors.secondary,
+                        style = TaskBTheme.typography.label,
+                        maxLines = 1,
                     )
                 }
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(height = 2.dp)
+                        .background(color = if (selected) colors.accent else colors.surface)
+                )
             }
+        }
     }
 }
 
 @Composable
 internal fun GroupsDirectory(
     state: GroupsState,
-    onIntent: (GroupsIntent) -> Unit,
+    colors: TaskBColors,
+    onSort: (GroupSort) -> Unit,
+    onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenGroup: (Int) -> Unit,
 ) {
-    val colors = TaskBTheme.colors
     val groups = state.visibleGroups
     Column(modifier = modifier) {
         Row(
@@ -111,7 +115,7 @@ internal fun GroupsDirectory(
                 label = "Name",
                 sort = GroupSort.Name,
                 state = state,
-                onIntent = onIntent,
+                onSort = onSort,
                 modifier = Modifier
                     .weight(weight = GroupNameWeight)
                     .padding(start = GroupRowStartPadding + GroupIconSize + GroupNamePadding),
@@ -120,7 +124,7 @@ internal fun GroupsDirectory(
                 label = "Tasks",
                 sort = GroupSort.Tasks,
                 state = state,
-                onIntent = onIntent,
+                onSort = onSort,
                 modifier = Modifier
                     .weight(weight = GroupCountWeight)
                     .padding(start = GroupCountPadding),
@@ -129,7 +133,7 @@ internal fun GroupsDirectory(
                 label = "Events",
                 sort = GroupSort.Events,
                 state = state,
-                onIntent = onIntent,
+                onSort = onSort,
                 modifier = Modifier
                     .weight(weight = GroupCountWeight)
                     .padding(start = GroupCountPadding),
@@ -140,18 +144,14 @@ internal fun GroupsDirectory(
             state.isLoading -> TaskBLoading(modifier = Modifier.weight(weight = 1f))
             state.loadError != null -> TaskBLoadError(
                 message = state.loadError,
-                onRetry = { onIntent(GroupsIntent.RetryLoad) },
+                onRetry = onRetry,
             )
             groups.isEmpty() -> Box(
                 modifier = Modifier.fillMaxSize().padding(all = 24.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = if (state.groups.isEmpty()) {
-                        "No groups yet."
-                    } else {
-                        "No groups match your search or filter."
-                    },
+                    text = state.emptyMessage,
                     style = TaskBTheme.typography.body,
                     color = colors.muted,
                 )
@@ -161,7 +161,7 @@ internal fun GroupsDirectory(
                 Box(modifier = Modifier.weight(weight = 1f).fillMaxWidth()) {
                     LazyColumn(state = scroll, modifier = Modifier.fillMaxSize()) {
                         items(items = groups, key = Group::id) { group ->
-                            GroupRow(group = group, onClick = { onOpenGroup(group.id) })
+                            GroupRow(group = group, colors = colors, onClick = { onOpenGroup(group.id) })
                         }
                     }
                     if (scroll.canScrollForward || scroll.canScrollBackward) {
@@ -184,21 +184,20 @@ private fun GroupColumnHeading(
     label: String,
     sort: GroupSort,
     state: GroupsState,
-    onIntent: (GroupsIntent) -> Unit,
+    onSort: (GroupSort) -> Unit,
     modifier: Modifier,
 ) {
     TaskBSortHeader(
         label = label,
         isActive = state.sort == sort,
         reverseSort = state.reverseSort,
-        onClick = { onIntent(GroupsIntent.Sort(sort = sort)) },
+        onClick = { onSort(sort) },
         modifier = modifier.fillMaxHeight(),
     )
 }
 
 @Composable
-private fun GroupRow(group: Group, onClick: () -> Unit) {
-    val colors = TaskBTheme.colors
+private fun GroupRow(group: Group, colors: TaskBColors, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

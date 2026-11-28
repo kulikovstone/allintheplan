@@ -18,6 +18,16 @@ internal data class GroupsState(
     val emptyCount: Int
         get() = groups.size - withTasksCount
 
+    val filterLabels: List<Pair<GroupFilter, String>>
+        get() = listOf(
+            GroupFilter.All to "All",
+            GroupFilter.WithTasks to "With tasks  $withTasksCount",
+            GroupFilter.Empty to "Empty $emptyCount",
+        )
+
+    val emptyMessage: String
+        get() = if (groups.isEmpty()) "No groups yet." else "No groups match your search or filter."
+
     val visibleGroups: List<Group>
         get() {
             val matching = groups.filter { group ->

@@ -1,7 +1,6 @@
-package com.mkulikov.taskb.feature.group.screen.group_editor
+package com.mkulikov.taskb.feature.group.screen.group_editor.phone
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,37 +11,35 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.component.GroupColorPicker
-import com.mkulikov.taskb.feature.group.component.GroupStatistics
+import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorActions
+import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorState
 import com.mkulikov.taskb.ui.component.TaskBLoadError
 import com.mkulikov.taskb.ui.component.TaskBLoading
 import com.mkulikov.taskb.ui.component.TaskBTextField
+import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 
 @Composable
 internal fun GroupEditorForm(
     state: GroupEditorState,
-    onIntent: (GroupEditorIntent) -> Unit,
+    colors: TaskBColors,
+    actions: GroupEditorActions,
     modifier: Modifier,
-    autoFocusName: Boolean = false,
-    contentPadding: PaddingValues = PaddingValues(top = 24.dp),
 ) {
     when {
         state.isLoading -> TaskBLoading(modifier = modifier)
         state.loadError != null -> TaskBLoadError(
             message = state.loadError,
-            onRetry = { onIntent(GroupEditorIntent.RetryLoad) },
+            onRetry = actions::retryLoad,
             modifier = modifier,
         )
         else -> Column(
             modifier = modifier
                 .verticalScroll(state = rememberScrollState())
-                .padding(paddingValues = contentPadding)
+                .padding(top = 24.dp)
         ) {
-            val enabled = !state.isBusy && !state.isFinished && state.dialog == null
-            val colors = TaskBTheme.colors
             if (!state.isNew) {
-                GroupStatistics(group = requireNotNull(value = state.original))
+                GroupStatistics(statistics = state.statistics, colors = colors)
                 Spacer(modifier = Modifier.height(height = 24.dp))
             }
             Text(
@@ -56,18 +53,19 @@ internal fun GroupEditorForm(
                 state = state.name,
                 description = "Group name",
                 placeholder = "Enter group name",
-                enabled = enabled,
+                enabled = state.canEdit,
                 modifier = Modifier.fillMaxWidth(),
-                autoFocus = autoFocusName,
-                onDone = { onIntent(GroupEditorIntent.Save) },
+                autoFocus = state.isNew,
+                onDone = actions::save,
             )
             Spacer(modifier = Modifier.height(height = 24.dp))
             GroupColorPicker(
                 selected = state.color,
-                onSelect = { color -> onIntent(GroupEditorIntent.ColorChanged(color = color)) },
-                enabled = enabled,
+                colors = colors,
+                onSelect = actions::changeColor,
+                enabled = state.canEdit,
             )
-            if (state.isSaving || state.isDeleting)
+            if (state.isWriting)
                 Text(
                     text = if (state.isDeleting) "Deleting…" else "Saving…",
                     style = TaskBTheme.typography.small,

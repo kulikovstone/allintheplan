@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.component
+package com.mkulikov.taskb.feature.group.screen.group_editor.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,15 +27,19 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.api.model.Group
 import com.mkulikov.taskb.feature.group.api.model.GroupColor
 import com.mkulikov.taskb.ui.icon.TaskBIcons
 import com.mkulikov.taskb.ui.theme.Palette
+import com.mkulikov.taskb.ui.theme.TaskBColors
 import com.mkulikov.taskb.ui.theme.TaskBTheme
 
 @Composable
-internal fun GroupColorPicker(selected: GroupColor, onSelect: (GroupColor) -> Unit, enabled: Boolean) {
-    val colors = TaskBTheme.colors
+internal fun GroupColorPicker(
+    selected: GroupColor,
+    colors: TaskBColors,
+    onSelect: (GroupColor) -> Unit,
+    enabled: Boolean,
+) {
     Column(
         modifier = Modifier.fillMaxWidth().selectableGroup(),
         verticalArrangement = Arrangement.spacedBy(space = 8.dp),
@@ -80,13 +84,7 @@ internal fun GroupColorPicker(selected: GroupColor, onSelect: (GroupColor) -> Un
 }
 
 @Composable
-internal fun GroupStatistics(group: Group) {
-    val colors = TaskBTheme.colors
-    val statistics = listOf(
-        "Events" to group.eventCount,
-        "Planned" to group.tasks.planned,
-        "Completed" to group.tasks.completed,
-    )
+internal fun GroupStatistics(statistics: List<Pair<String, Int>>, colors: TaskBColors) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
