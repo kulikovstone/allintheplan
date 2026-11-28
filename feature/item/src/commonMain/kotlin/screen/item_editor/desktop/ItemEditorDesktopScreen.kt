@@ -3,7 +3,6 @@ package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Divider
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -60,32 +59,29 @@ private fun ItemEditorContent(
     val enabled = state.enabled
     val type = state.type
     Column(modifier = Modifier.fillMaxSize().testTag(tag = if (editing) "item-editor" else "task-creation")) {
-        Box {
-            TaskBEditorTopAppBar(
-                title = stringResource(resource = if (editing) Res.string.edit_item else Res.string.new_item),
-                onBack = onBack,
-                backEnabled = !state.isSaving,
-                height = 70.dp,
-            ) {
-                if (editing) {
-                    TaskBEditorButton(
-                        label = stringResource(resource = Res.string.delete),
-                        icon = TaskBIcons.Delete,
-                        onClick = { onIntent(ItemEditorIntent.PrepareDelete) },
-                        enabled = enabled,
-                        destructive = true,
-                        modifier = Modifier.widthIn(min = 96.dp),
-                    )
-                }
+        TaskBEditorTopAppBar(
+            title = stringResource(resource = if (editing) Res.string.edit_item else Res.string.new_item),
+            onBack = onBack,
+            backEnabled = !state.isSaving,
+            height = 70.dp,
+        ) {
+            if (editing) {
                 TaskBEditorButton(
-                    label = stringResource(resource = if (editing) Res.string.save_changes else Res.string.create_item),
-                    icon = if (editing) TaskBIcons.Done else TaskBIcons.Add,
-                    onClick = { onIntent(ItemEditorIntent.Save) },
-                    enabled = state.canSave,
-                    modifier = Modifier.widthIn(min = if (editing) 150.dp else 135.dp),
+                    label = stringResource(resource = Res.string.delete),
+                    icon = TaskBIcons.Delete,
+                    onClick = { onIntent(ItemEditorIntent.PrepareDelete) },
+                    enabled = enabled,
+                    destructive = true,
+                    modifier = Modifier.widthIn(min = 96.dp),
                 )
             }
-            Divider(modifier = Modifier.align(alignment = Alignment.BottomCenter), color = TaskBTheme.colors.border)
+            TaskBEditorButton(
+                label = stringResource(resource = if (editing) Res.string.save_changes else Res.string.create_item),
+                icon = if (editing) TaskBIcons.Done else TaskBIcons.Add,
+                onClick = { onIntent(ItemEditorIntent.Save) },
+                enabled = state.canSave,
+                modifier = Modifier.widthIn(min = if (editing) 150.dp else 135.dp),
+            )
         }
         Box(
             modifier = Modifier
