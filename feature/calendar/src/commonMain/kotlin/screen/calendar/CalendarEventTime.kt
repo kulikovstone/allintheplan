@@ -1,11 +1,5 @@
 package com.mkulikov.taskb.feature.calendar.screen.calendar
 
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import com.mkulikov.taskb.feature.item.api.model.Event
 import com.mkulikov.taskb.feature.item.api.model.endDateTime
 import com.mkulikov.taskb.feature.item.api.model.startDateTime
@@ -14,16 +8,8 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.format.MonthNames
-import kotlinx.datetime.format.Padding
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
-
-private val eventDateLabel = LocalDate.Format {
-    day(padding = Padding.NONE)
-    chars(value = " ")
-    monthName(names = MonthNames.ENGLISH_ABBREVIATED)
-}
 
 internal fun LocalTime.calendarTimeLabel(): String {
     return hour.toString().padStart(length = 2, padChar = '0') +
@@ -73,41 +59,6 @@ internal fun calendarMonthEventText(task: Event, date: LocalDate?, endTimeFirst:
         return if (endTimeFirst) "$time ${task.name}" else "${task.name} $time"
     }
     return task.name
-}
-
-internal fun calendarEventTimeRange(
-    task: Event,
-    timeColor: Color = Color.Unspecified,
-    onFilterByDate: ((LocalDate) -> Unit)? = null,
-): AnnotatedString = buildAnnotatedString {
-    val start = task.startDateTime ?: return@buildAnnotatedString
-    val end = task.endDateTime
-    val showDates = end != null && start.date != end.date
-
-    fun appendDate(date: LocalDate) {
-        val from = length
-        append(text = eventDateLabel.format(value = date))
-        if (end != null && start.year != end.year) append(text = " ${date.year}")
-        if (onFilterByDate != null) {
-            addLink(
-                clickable = LinkAnnotation.Clickable(tag = date.toString()) { _ -> onFilterByDate(date) },
-                start = from,
-                end = length,
-            )
-        }
-        append(text = ", ")
-    }
-
-    val clockStyle = SpanStyle(color = timeColor)
-    if (showDates) appendDate(date = start.date)
-    withStyle(style = clockStyle) { append(text = start.time.calendarTimeLabel()) }
-    if (end != null) {
-        append(text = "–")
-        if (showDates) appendDate(date = end.date)
-        withStyle(style = clockStyle) { append(text = end.time.calendarTimeLabel()) }
-    }
-    val duration = task.durationMinutes ?: Event.DEFAULT_DURATION_MINUTES
-    append(text = " (${calendarEventDuration(minutes = duration)})")
 }
 
 internal fun calendarEventDuration(minutes: Int): String {
