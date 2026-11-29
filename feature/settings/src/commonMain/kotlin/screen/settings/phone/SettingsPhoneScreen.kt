@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.settings.screen.settings.phone
+package com.allintheplan.feature.settings.screen.settings.phone
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,25 +15,25 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
-import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
-import com.mkulikov.taskb.feature.settings.resources.*
-import com.mkulikov.taskb.feature.settings.screen.settings.SettingsIntent
-import com.mkulikov.taskb.feature.settings.screen.settings.SettingsState
-import com.mkulikov.taskb.feature.settings.screen.settings.labelResource
-import com.mkulikov.taskb.ui.button.TaskBSelectionButton
-import com.mkulikov.taskb.ui.component.TaskBOptionSwitch
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.component.TaskBTopAppBar
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.model.ThemeMode
+import com.allintheplan.feature.settings.resources.*
+import com.allintheplan.feature.settings.screen.settings.SettingsIntent
+import com.allintheplan.feature.settings.screen.settings.SettingsState
+import com.allintheplan.feature.settings.screen.settings.labelResource
+import com.allintheplan.ui.button.AppSelectionButton
+import com.allintheplan.ui.component.AppOptionSwitch
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.component.AppTopAppBar
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun SettingsPhoneScreen(
     state: SettingsState,
     query: TextFieldState,
-    colors: TaskBColors,
+    colors: AppColors,
     onIntent: (SettingsIntent) -> Unit,
     onOpenUri: (String) -> Unit,
     onBack: () -> Unit,
@@ -43,7 +43,7 @@ internal fun SettingsPhoneScreen(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            TaskBTopAppBar(title = stringResource(resource = Res.string.settings), onBack = onBack)
+            AppTopAppBar(title = stringResource(resource = Res.string.settings), onBack = onBack)
             Column(
                 modifier = Modifier
                     .widthIn(max = 640.dp)
@@ -54,12 +54,12 @@ internal fun SettingsPhoneScreen(
             ) {
                 Text(
                     text = stringResource(resource = Res.string.location),
-                    style = TaskBTheme.typography.title,
+                    style = AppTheme.typography.title,
                     color = colors.heading,
                 )
                 Text(
                     text = stringResource(resource = Res.string.location_description),
-                    style = TaskBTheme.typography.body,
+                    style = AppTheme.typography.body,
                     color = colors.secondary,
                 )
                 if (state.isLoading) {
@@ -68,7 +68,7 @@ internal fun SettingsPhoneScreen(
                     Text(
                         text = state.location?.name
                             ?: stringResource(resource = Res.string.location_missing),
-                        style = TaskBTheme.typography.button,
+                        style = AppTheme.typography.button,
                         color = colors.text,
                         modifier = Modifier.testTag(tag = "settings-app-location"),
                     )
@@ -84,11 +84,11 @@ internal fun SettingsPhoneScreen(
                     Text(
                         text =
                             (stringResource(resource = Res.string.location_country_hint)),
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         color = colors.muted,
                     )
                 }
-                TaskBTextField(
+                AppTextField(
                     state = query,
                     description = stringResource(resource = Res.string.search_city),
                     placeholder = stringResource(resource = Res.string.city_name),
@@ -102,7 +102,7 @@ internal fun SettingsPhoneScreen(
                     Text(
                         text = stringResource(resource = message),
                         color = colors.danger,
-                        style = TaskBTheme.typography.body,
+                        style = AppTheme.typography.body,
                     )
                     TextButton(
                         onClick = {
@@ -127,10 +127,10 @@ internal fun SettingsPhoneScreen(
                             }
                             .padding(vertical = 12.dp)
                     ) {
-                        Text(text = location.name, style = TaskBTheme.typography.body, color = colors.text)
+                        Text(text = location.name, style = AppTheme.typography.body, color = colors.text)
                         Text(
                             text = location.timeZone,
-                            style = TaskBTheme.typography.small,
+                            style = AppTheme.typography.small,
                             color = colors.muted,
                         )
                     }
@@ -139,13 +139,13 @@ internal fun SettingsPhoneScreen(
                 Text(
                     text =
                         (stringResource(resource = Res.string.location_forecast_hint)),
-                    style = TaskBTheme.typography.small,
+                    style = AppTheme.typography.small,
                     color = colors.muted,
                 )
                 Spacer(modifier = Modifier.height(height = 8.dp))
                 Text(
                     text = stringResource(resource = Res.string.theme),
-                    style = TaskBTheme.typography.section,
+                    style = AppTheme.typography.section,
                     color = colors.heading,
                 )
                 Row(
@@ -153,7 +153,7 @@ internal fun SettingsPhoneScreen(
                     horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
                 ) {
                     ThemeMode.entries.forEach { mode ->
-                        TaskBSelectionButton(
+                        AppSelectionButton(
                             label = stringResource(resource = mode.labelResource),
                             selected = state.themeMode == mode,
                             onClick = { onIntent(SettingsIntent.SetThemeMode(mode = mode)) },
@@ -166,17 +166,17 @@ internal fun SettingsPhoneScreen(
                     Text(
                         text = stringResource(resource = Res.string.theme_save_error),
                         color = colors.danger,
-                        style = TaskBTheme.typography.body,
+                        style = AppTheme.typography.body,
                     )
                 }
                 Spacer(modifier = Modifier.height(height = 8.dp))
                 Text(
                     text = stringResource(resource = Res.string.miscellaneous),
-                    style = TaskBTheme.typography.section,
+                    style = AppTheme.typography.section,
                     color = colors.heading,
                 )
                 if (state.rememberLastGroup != null) {
-                    TaskBOptionSwitch(
+                    AppOptionSwitch(
                         label = stringResource(resource = Res.string.remember_last_selected_group),
                         checked = state.rememberLastGroup,
                         enabled = !state.isUpdatingGroupSetting,
@@ -194,7 +194,7 @@ internal fun SettingsPhoneScreen(
                     } else {
                         stringResource(resource = Res.string.setting_save_error)
                     }
-                    Text(text = message, color = colors.danger, style = TaskBTheme.typography.body)
+                    Text(text = message, color = colors.danger, style = AppTheme.typography.body)
                     if (state.rememberLastGroup == null) {
                         TextButton(onClick = { onIntent(SettingsIntent.LoadGroupSetting) }) {
                             Text(text = stringResource(resource = Res.string.try_again), color = colors.accent)
@@ -204,13 +204,13 @@ internal fun SettingsPhoneScreen(
                 Spacer(modifier = Modifier.height(height = 8.dp))
                 Text(
                     text = stringResource(resource = Res.string.data_sources),
-                    style = TaskBTheme.typography.section,
+                    style = AppTheme.typography.section,
                     color = colors.heading,
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(space = 6.dp)) {
                     Text(
                         text = stringResource(resource = Res.string.weather_and_location_data_by_open_meteo),
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         color = colors.accent,
                         modifier = Modifier
                             .clickable(role = Role.Button) {
@@ -219,7 +219,7 @@ internal fun SettingsPhoneScreen(
                     )
                     Text(
                         text = stringResource(resource = Res.string.creative_commons_license),
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         color = colors.accent,
                         modifier = Modifier
                             .clickable(role = Role.Button) {
@@ -228,7 +228,7 @@ internal fun SettingsPhoneScreen(
                     )
                     Text(
                         text = stringResource(resource = Res.string.public_holidays_by_enrico),
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         color = colors.accent,
                         modifier = Modifier
                             .clickable(role = Role.Button) {
@@ -274,11 +274,11 @@ private fun SettingsSearchResultsPreview() {
         rememberLastGroup = true,
         themeMode = ThemeMode.Dark,
     )
-    TaskBTheme(darkTheme = true) {
+    AppTheme(darkTheme = true) {
         SettingsPhoneScreen(
             state = state,
             query = rememberTextFieldState(initialText = state.query),
-            colors = TaskBTheme.colors,
+            colors = AppTheme.colors,
             onIntent = {},
             onOpenUri = {},
             onBack = {},

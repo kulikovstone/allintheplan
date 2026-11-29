@@ -1,12 +1,12 @@
-package com.mkulikov.taskb.feature.item.di
+package com.allintheplan.feature.item.di
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.feature.item.api.repository.IEventRepository
-import com.mkulikov.taskb.feature.item.api.repository.ITaskRepository
-import com.mkulikov.taskb.feature.item.navigation.ItemNavEntry
-import com.mkulikov.taskb.feature.item.repository.EventRepository
-import com.mkulikov.taskb.feature.item.repository.TaskRepository
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.feature.item.api.repository.IEventRepository
+import com.allintheplan.feature.item.api.repository.ITaskRepository
+import com.allintheplan.feature.item.navigation.ItemNavEntry
+import com.allintheplan.feature.item.repository.EventRepository
+import com.allintheplan.feature.item.repository.TaskRepository
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module

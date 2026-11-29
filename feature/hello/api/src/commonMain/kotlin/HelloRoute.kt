@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.hello.api
+package com.allintheplan.feature.hello.api
 
 import androidx.navigation3.runtime.NavKey
 

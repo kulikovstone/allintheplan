@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.hello.screen.hello.desktop
+package com.allintheplan.feature.hello.screen.hello.desktop
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -37,13 +37,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mkulikov.taskb.feature.hello.resources.Res
-import com.mkulikov.taskb.feature.hello.resources.welcome_birds
-import com.mkulikov.taskb.feature.hello.resources.welcome_description
-import com.mkulikov.taskb.feature.hello.resources.welcome_get_started
-import com.mkulikov.taskb.feature.hello.resources.welcome_title
-import com.mkulikov.taskb.ui.button.TaskBButton
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.hello.resources.Res
+import com.allintheplan.feature.hello.resources.welcome_birds
+import com.allintheplan.feature.hello.resources.welcome_description
+import com.allintheplan.feature.hello.resources.welcome_get_started
+import com.allintheplan.feature.hello.resources.welcome_title
+import com.allintheplan.ui.button.AppButton
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -52,7 +52,7 @@ internal fun HelloDesktopScreen(error: String? = null, onContinue: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = TaskBTheme.colors.surface),
+            .background(color = AppTheme.colors.surface),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         WelcomeIllustration(
@@ -99,8 +99,8 @@ private fun WelcomeIllustration(modifier: Modifier) {
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
 private fun WelcomeContent(error: String?, onContinue: () -> Unit, modifier: Modifier) {
-    val colors = TaskBTheme.colors
-    val typography = TaskBTheme.typography
+    val colors = AppTheme.colors
+    val typography = AppTheme.typography
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -129,7 +129,7 @@ private fun WelcomeContent(error: String?, onContinue: () -> Unit, modifier: Mod
         Spacer(modifier = Modifier.height(height = 24.dp))
         // The button has room around it for Compose's expanded touch target.
         CompositionLocalProvider(value = LocalMinimumInteractiveComponentEnforcement provides false) {
-            TaskBButton(
+            AppButton(
                 label = stringResource(resource = Res.string.welcome_get_started),
                 onClick = onContinue,
                 modifier = Modifier.sizeIn(minWidth = 136.dp, minHeight = 44.dp),
@@ -146,7 +146,7 @@ private fun WelcomeContent(error: String?, onContinue: () -> Unit, modifier: Mod
 @Preview(name = "Welcome – compact", widthDp = 400, heightDp = 900)
 @Composable
 private fun HelloScreenPreview() {
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         HelloDesktopScreen(onContinue = {})
     }
 }
@@ -154,7 +154,7 @@ private fun HelloScreenPreview() {
 @Preview(name = "Welcome with error", widthDp = 400, heightDp = 720)
 @Composable
 private fun HelloScreenErrorPreview() {
-    TaskBTheme(darkTheme = true) {
+    AppTheme(darkTheme = true) {
         HelloDesktopScreen(error = "Couldn't read settings.", onContinue = {})
     }
 }

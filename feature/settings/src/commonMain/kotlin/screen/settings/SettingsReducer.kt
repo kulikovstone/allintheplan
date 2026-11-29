@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.settings.screen.settings
+package com.allintheplan.feature.settings.screen.settings
 
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
-import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
-import com.mkulikov.taskb.feature.settings.resources.*
+import com.allintheplan.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.model.ThemeMode
+import com.allintheplan.feature.settings.resources.*
 
 internal sealed interface SettingsMessage {
     data class Location(val value: AppLocation?) : SettingsMessage

@@ -1,4 +1,4 @@
-Проект Kotlin Multiplatform для Android, iOS, Web, настольных приложений (JVM) и сервера.
+All in the Plan — проект Kotlin Multiplatform для Android, iOS, Web, настольных приложений (JVM) и сервера.
 
 Основная разработка сейчас ведётся для Desktop; следующая платформа — Android.
 Модули и целевые платформы iOS и Web сохранены как каркас на будущее.
@@ -28,7 +28,7 @@
 | `:core:navigation` | Инфраструктура навигации и навигационный контейнер Compose. |
 | `:core:database` | Настройка локальной базы данных и доступ к ней. |
 | `:core:utils` | Универсальные утилиты проекта, включая получение текущей даты. |
-| `:ui` | Тема TaskB, палитра, иконки и переиспользуемые компоненты интерфейса. |
+| `:ui` | Тема All in the Plan, палитра, иконки и переиспользуемые компоненты интерфейса. |
 | `:feature:calendar` / `:feature:calendar:api` | Месячный календарь для широкого экрана, перенос задач с отменой и публичные маршруты. |
 | `:feature:hello` / `:feature:hello:api` | Реализация экрана приветствия и публичные контракты. |
 | `:feature:home` / `:feature:home:api` | Реализация главного экрана и публичные контракты. |
@@ -42,7 +42,7 @@
 Каталог `core` объединяет самостоятельные модули `:core:mvi`, `:core:navigation`,
 `:core:database` и `:core:utils`; отдельной библиотеки `:core` нет.
 Универсальные утилиты хранятся в `:core:utils` и доступны другим модулям через явную
-зависимость. `currentDate()` находится в пакете `com.mkulikov.taskb.core.utils.time`.
+зависимость. `currentDate()` находится в пакете `com.allintheplan.core.utils.time`.
 Зависимости между модулями повторяют структуру настольного проекта: фичи обращаются к другим
 фичам через их модули `api`, а `:core:database` зависит от API-модулей групп, элементов календаря, праздников и настроек.
 Календарь и редактор элементов получают группы через `IGroupRepository` из `:feature:group:api`;
@@ -52,7 +52,7 @@
 приложения. Подключены Coroutines, Koin, Compose Material и Material Symbols.
 Экраны приветствия, главного меню, календаря, групп и редакторы находятся в `commonMain`
 вместе со Store, состояниями, Intent, reducer и репозиториями. Desktop и Android используют
-эти реализации через `:app:shared`. Интерфейс TaskB поддерживает светлую и тёмную темы.
+эти реализации через `:app:shared`. Интерфейс All in the Plan поддерживает светлую и тёмную темы.
 Desktop использует макет `desktop` при любой ширине окна. Android выбирает `tablet`, если меньшая сторона
 максимально развёрнутого окна составляет 600 dp или больше. Для меньших размеров используется `phone`.
 Если для устройства ещё нет макета экрана, приложение показывает сообщение «This screen has no layout for this device.».
@@ -109,7 +109,7 @@ showNoGroup, noGroupSelected)` из `:feature:group:api`. Редактор эл�
 
 Для погоды используется согласованный живописный набор из десяти цветных PNG.
 Оптимизированные ресурсы 96×96 с прозрачностью находятся в
-`ui/src/commonMain/composeResources/drawable/weather_*.png` и доступны через `TaskBIcons`.
+`ui/src/commonMain/composeResources/drawable/weather_*.png` и доступны через `AppIcons`.
 Календарь отображает их размером 20dp без цветового тонирования. У мороси, дождя
 и сильного дождя отдельные значки. Исходники высокого разрешения и промпты хранятся
 локально в `~/TaskB/weather-icons-painterly-v2`. Ресурс можно экспортировать через ImageMagick.
@@ -267,18 +267,18 @@ End date по умолчанию совпадает с Date. Кнопок очи
 `kotlinx-datetime`; в базе по-прежнему хранится число дней от 1970-01-01, поэтому
 существующие сроки задач остаются совместимыми. Новые тексты интерфейса — на английском.
 На Desktop сохранён системный шрифт Noto Sans, на остальных платформах используется
-системный sans-serif. Цвета и иконки задаются через `Palette`, `TaskBTheme` и `TaskBIcons`.
+системный sans-serif. Цвета и иконки задаются через `Palette`, `AppTheme` и `AppIcons`.
 
-Исходники используют единый базовый пакет `com.mkulikov.taskb`. Имя класса базы данных
+Исходники используют единый базовый пакет `com.allintheplan`. Имя класса базы данных
 сохранено, чтобы использовать прежнюю историю схем Room.
 
 Общие настройки сборки вынесены в Gradle convention plugins в [/build-logic](./build-logic):
 
-* `taskb.multiplatform.library` настраивает целевые платформы Android, JVM, iOS ARM64,
+* `allintheplan.multiplatform.library` настраивает целевые платформы Android, JVM, iOS ARM64,
   iOS Simulator ARM64, браузерные JS и Wasm, а также `kotlin-test` в `commonTest` и тесты
   Android, выполняемые на JVM. Байт-код библиотек для Android и JVM рассчитан на Java 11,
   как и в Android-приложении.
-* `taskb.compose.library` дополнительно включает Compose, компилятор Compose, ресурсы Android
+* `allintheplan.compose.library` дополнительно включает Compose, компилятор Compose, ресурсы Android
   и зависимости для Compose Preview: аннотацию в `commonMain` и tooling в `androidRuntimeClasspath`.
 
 Версии плагинов и Android SDK берутся из `gradle/libs.versions.toml`.
@@ -312,16 +312,20 @@ Room KSP генерирует реализацию базы и её констр
 
 | Платформа | Хранение | Драйвер |
 | --- | --- | --- |
-| Android | `taskb.db` в каталоге баз данных приложения | BundledSQLiteDriver |
+| Android | `allintheplan.db` в каталоге баз данных приложения | BundledSQLiteDriver |
 | Desktop | Прежний путь TaskB с учётом ОС: XDG data, LocalAppData или Application Support | BundledSQLiteDriver |
 | iOS | Пока не реализовано | — |
 | Web, JS и Wasm | Пока не реализовано | — |
+
+Android использует идентификатор приложения `com.allintheplan`. При установке рядом с прежним приложением
+Android создаёт отдельное хранилище. На Desktop приложение открывает существующий файл `taskb.db`
+и использует прежние настройки окна.
 
 `appModule` объединяет модули базы данных, настроек, навигации и всех перенесённых фич. Реализации `App()` для
 Desktop и Android передают фабрику базы общему приложению. Koin создаёт базу при первом обращении
 и закрывает её при закрытии контейнера. Жизненным циклом контейнера управляет Compose.
 
-Для iOS и Web оставлен минимальный экран-заглушка TaskB без инициализации базы и DI-контейнера.
+Для iOS и Web оставлен минимальный экран-заглушка All in the Plan без инициализации базы и DI-контейнера.
 Общие исходники и объявления targets сохраняются, а платформенное хранение и запуск
 инфраструктуры будут добавлены, когда начнётся разработка этих версий.
 
@@ -354,7 +358,7 @@ Android `versionCode` равен общему числу коммитов осн
 Для расчёта версии нужен установленный Git и полная история репозитория; в CI используйте
 `fetch-depth: 0`, для shallow clone выполните `git fetch --unshallow`.
 
-Реализация находится в convention plugin `taskb.versioning` в `build-logic`.
+Реализация находится в convention plugin `allintheplan.versioning` в `build-logic`.
 Перенесённые тесты проверяют смену базы, merges, повторные сборки, detached HEAD и ошибки
 неполной истории. Интеграционный тест проверяет обновление версии после коммита с включённым
 configuration cache и наследование версии модулями:
@@ -380,7 +384,7 @@ configuration cache и наследование версии модулями:
 ### Сборка Desktop для распространения
 
 Настройки находятся в [app/desktopApp/build.gradle.kts](./app/desktopApp/build.gradle.kts).
-Из прежнего Desktop-проекта перенесены имя пакета `TaskB`, иконки для Linux, Windows и macOS,
+Пакет называется `All in the Plan`. Из прежнего Desktop-проекта перенесены иконки для Linux, Windows и macOS,
 настройка JDK 21 и [compose-desktop.pro](./app/desktopApp/compose-desktop.pro) с правилами
 для Room и SQLite. В релизной сборке ProGuard обфусцирует код.
 Версия пакетов автоматически рассчитывается из `version-major.txt` и истории Git.
@@ -391,11 +395,11 @@ configuration cache и наследование версии модулями:
 ./gradlew :app:desktopApp:createReleaseDistributable
 ```
 
-На Linux результат находится в `app/desktopApp/build/compose/binaries/main/app/TaskB`.
-Запуск: `app/desktopApp/build/compose/binaries/main/app/TaskB/bin/TaskB`.
+На Linux результат находится в `app/desktopApp/build/compose/binaries/main/app/All in the Plan`.
+Запуск: `"app/desktopApp/build/compose/binaries/main/app/All in the Plan/bin/All in the Plan"`.
 На других платформах релизное приложение находится в `app/desktopApp/build/compose/binaries/main-release/app`.
 Для локальной разработки подходят `run` и `hotRun`. На Linux задача `createDistributable`
-собирает приложение без обфускации в `app/desktopApp/build/compose/binaries/main-dev/app/TaskB`.
+собирает приложение без обфускации в `app/desktopApp/build/compose/binaries/main-dev/app/All in the Plan`.
 
 Обфусцированные установщики собираются на соответствующей ОС:
 
@@ -415,10 +419,11 @@ configuration cache и наследование версии модулями:
 ./gradlew :app:desktopApp:installLinuxDesktopEntry
 ```
 
-Задача записывает `applications/com.mkulikov.taskb.desktop` в `$XDG_DATA_HOME`, а если
+Задача записывает `applications/com.allintheplan.desktop` в `$XDG_DATA_HOME`, а если
 переменная не задана — в `~/.local/share`. Ярлык указывает на приложение в каталоге `build`;
-после очистки сборки выполните задачу повторно. Путь к приложению и идентификатор ярлыка
-те же, поэтому уже закреплённый ярлык запускает новую сборку.
+после очистки сборки выполните задачу повторно.
+Если ранее был установлен ярлык TaskB, задача обновит его под прежним идентификатором,
+чтобы сохранённое закрепление вело к All in the Plan.
 
 ### Запуск тестов
 

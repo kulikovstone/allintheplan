@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.groups
+package com.allintheplan.feature.group.screen.groups
 
 internal sealed interface GroupsIntent {
     data class Filter(val filter: GroupFilter) : GroupsIntent

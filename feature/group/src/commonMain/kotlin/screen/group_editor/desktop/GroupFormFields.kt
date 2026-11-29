@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.group_editor.desktop
+package com.allintheplan.feature.group.screen.group_editor.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,20 +27,20 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.group_editor.labelResource
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.Palette
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.api.model.GroupColor
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.group_editor.labelResource
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.Palette
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupColorPicker(
     selected: GroupColor,
-    colors: TaskBColors,
+    colors: AppColors,
     onSelect: (GroupColor) -> Unit,
     enabled: Boolean,
 ) {
@@ -51,13 +51,13 @@ internal fun GroupColorPicker(
         Row(modifier = Modifier.fillMaxWidth().height(height = 18.dp)) {
             Text(
                 text = stringResource(resource = Res.string.color),
-                style = TaskBTheme.typography.label,
+                style = AppTheme.typography.label,
                 color = colors.text,
             )
             Spacer(modifier = Modifier.weight(weight = 1f))
             Text(
                 text = stringResource(resource = selected.labelResource),
-                style = TaskBTheme.typography.small,
+                style = AppTheme.typography.small,
                 color = colors.muted,
             )
         }
@@ -85,7 +85,7 @@ internal fun GroupColorPicker(
                 ) {
                     if (selected == color)
                         Icon(
-                            imageVector = TaskBIcons.Done,
+                            imageVector = AppIcons.Done,
                             contentDescription = null,
                             tint = Palette.Black,
                             modifier = Modifier.size(size = 16.dp),
@@ -97,7 +97,7 @@ internal fun GroupColorPicker(
 }
 
 @Composable
-internal fun GroupStatistics(statistics: List<Pair<StringResource, Int>>, colors: TaskBColors) {
+internal fun GroupStatistics(statistics: List<Pair<StringResource, Int>>, colors: AppColors) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
@@ -115,11 +115,11 @@ internal fun GroupStatistics(statistics: List<Pair<StringResource, Int>>, colors
             ) {
                 Text(
                     text = stringResource(resource = label),
-                    style = TaskBTheme.typography.small,
+                    style = AppTheme.typography.small,
                     color = colors.secondary,
                     maxLines = 1,
                 )
-                Text(text = value.toString(), style = TaskBTheme.typography.number, color = colors.text)
+                Text(text = value.toString(), style = AppTheme.typography.number, color = colors.text)
             }
         }
     }

@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.core.database
+package com.allintheplan.core.database
 
 import androidx.sqlite.SQLiteException
-import com.mkulikov.taskb.feature.holiday.api.database.HolidayEntity
-import com.mkulikov.taskb.feature.holiday.api.database.HolidayMonthEntity
+import com.allintheplan.feature.holiday.api.database.HolidayEntity
+import com.allintheplan.feature.holiday.api.database.HolidayMonthEntity
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

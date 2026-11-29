@@ -1,12 +1,12 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor
+package com.allintheplan.feature.item.screen.item_editor
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import com.mkulikov.taskb.feature.item.api.ItemEditorRoute
-import com.mkulikov.taskb.feature.item.api.model.*
-import com.mkulikov.taskb.feature.item.api.model.ItemType
-import com.mkulikov.taskb.feature.item.testing.FakeEventRepository
-import com.mkulikov.taskb.feature.item.testing.FakeGroupRepository
-import com.mkulikov.taskb.feature.item.testing.FakeTaskRepository
+import com.allintheplan.feature.item.api.ItemEditorRoute
+import com.allintheplan.feature.item.api.model.*
+import com.allintheplan.feature.item.api.model.ItemType
+import com.allintheplan.feature.item.testing.FakeEventRepository
+import com.allintheplan.feature.item.testing.FakeGroupRepository
+import com.allintheplan.feature.item.testing.FakeTaskRepository
 import kotlin.test.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.*

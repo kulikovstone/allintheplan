@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.group.api.model
+package com.allintheplan.feature.group.api.model
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import com.mkulikov.taskb.ui.theme.Palette
+import com.allintheplan.ui.theme.Palette
 
 enum class GroupColor(val color: Color) {
     Red(color = Palette.Red.s400),

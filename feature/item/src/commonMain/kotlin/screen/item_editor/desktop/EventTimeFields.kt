@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
+package com.allintheplan.feature.item.screen.item_editor.desktop
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -27,13 +27,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.item.resources.*
-import com.mkulikov.taskb.feature.item.screen.item_editor.EventSchedule
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
-import com.mkulikov.taskb.ui.button.TaskBSelectionButton
-import com.mkulikov.taskb.ui.dialog.TaskBDialog
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.item.resources.*
+import com.allintheplan.feature.item.screen.item_editor.EventSchedule
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorIntent
+import com.allintheplan.ui.button.AppSelectionButton
+import com.allintheplan.ui.dialog.AppDialog
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import kotlinx.datetime.LocalTime
 import org.jetbrains.compose.resources.stringResource
 
@@ -45,14 +45,14 @@ internal fun EventStartTimeField(
 ) {
     Text(
         text = stringResource(resource = Res.string.start_time),
-        style = TaskBTheme.typography.label,
-        color = TaskBTheme.colors.text,
+        style = AppTheme.typography.label,
+        color = AppTheme.colors.text,
     )
     Spacer(modifier = Modifier.height(height = 8.dp))
     ItemSelectionField(
         label = state.startTime?.let(block = ::eventTimeLabel) ?: stringResource(resource = Res.string.choose_time),
-        icon = TaskBIcons.Schedule,
-        tint = TaskBTheme.colors.muted,
+        icon = AppIcons.Schedule,
+        tint = AppTheme.colors.muted,
         placeholder = state.startTime == null,
         description = stringResource(resource = Res.string.choose_start_time),
         enabled = enabled,
@@ -69,7 +69,7 @@ internal fun EventStartTimeField(
                 60 to Res.string.duration_one_hour,
             )
             for ((minutes, label) in durations) {
-                TaskBSelectionButton(
+                AppSelectionButton(
                     label = stringResource(resource = label),
                     selected = state.editedDurationMinutes == minutes,
                     onClick = { onIntent(ItemEditorIntent.DurationChanged(minutes = minutes)) },
@@ -85,14 +85,14 @@ internal fun EventStartTimeField(
 internal fun EventEndTimeField(state: EventSchedule, onIntent: (ItemEditorIntent) -> Unit, enabled: Boolean) {
     Text(
         text = stringResource(resource = Res.string.end_time),
-        style = TaskBTheme.typography.label,
-        color = TaskBTheme.colors.text,
+        style = AppTheme.typography.label,
+        color = AppTheme.colors.text,
     )
     Spacer(modifier = Modifier.height(height = 8.dp))
     ItemSelectionField(
         label = state.endTime?.let(block = ::eventTimeLabel) ?: stringResource(resource = Res.string.choose_end_time),
-        icon = TaskBIcons.Schedule,
-        tint = TaskBTheme.colors.muted,
+        icon = AppIcons.Schedule,
+        tint = AppTheme.colors.muted,
         placeholder = state.endTime == null,
         description = stringResource(resource = Res.string.choose_end_time),
         enabled = enabled,
@@ -110,9 +110,9 @@ internal fun EventTimePickerDialog(
     onConfirm: (LocalTime) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val applyDescription = stringResource(resource = Res.string.apply_time)
-    val type = TaskBTheme.typography
+    val type = AppTheme.typography
     val picker = rememberTimePickerState(
         initialHour = initialTime?.hour ?: 9,
         initialMinute = initialTime?.minute ?: 0,
@@ -139,7 +139,7 @@ internal fun EventTimePickerDialog(
             labelSmall = base.labelSmall.copy(fontFamily = family),
         )
     }
-    TaskBDialog(onDismissRequest = onDismiss) {
+    AppDialog(onDismissRequest = onDismiss) {
         MaterialTheme(
             colorScheme = lightColorScheme(
                 primary = colors.accent,
@@ -198,7 +198,7 @@ internal fun EventTimePickerDialog(
                     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { keyboard = !keyboard }) {
                             Icon(
-                                imageVector = if (keyboard) TaskBIcons.Schedule else TaskBIcons.Keyboard,
+                                imageVector = if (keyboard) AppIcons.Schedule else AppIcons.Keyboard,
                                 contentDescription =
                                     stringResource(
                                         resource = if (keyboard) {

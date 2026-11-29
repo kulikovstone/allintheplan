@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.settings.api.database
+package com.allintheplan.feature.settings.api.database
 
 const val REMEMBER_LAST_GROUP = "rememberLastGroup"
 const val LAST_SELECTED_GROUP_ID = "lastSelectedGroupId"

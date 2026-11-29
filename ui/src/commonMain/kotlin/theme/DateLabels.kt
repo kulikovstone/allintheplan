@@ -1,16 +1,16 @@
-package com.mkulikov.taskb.ui.theme
+package com.allintheplan.ui.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mkulikov.taskb.core.utils.time.DateLabels
-import com.mkulikov.taskb.ui.resources.*
+import com.allintheplan.core.utils.time.DateLabels
+import com.allintheplan.ui.resources.*
 import kotlinx.datetime.format.DayOfWeekNames
 import kotlinx.datetime.format.MonthNames
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 
-internal val LocalDateLabels = staticCompositionLocalOf<DateLabels> { error(message = "TaskBTheme is not present") }
+internal val LocalDateLabels = staticCompositionLocalOf<DateLabels> { error(message = "AppTheme is not present") }
 
 @Composable
 internal fun rememberDateLabels(): DateLabels? {

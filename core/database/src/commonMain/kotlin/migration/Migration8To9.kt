@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.database.migration
+package com.allintheplan.core.database.migration
 
 import androidx.room3.migration.Migration
 import androidx.sqlite.SQLiteConnection
@@ -77,7 +77,7 @@ internal class Migration8To9 : Migration(startVersion = 8, endVersion = 9) {
         }
     }
 
-    private fun copySchedule(connection: SQLiteConnection, scheduleId: Long, eventId: Long) {
+    private suspend fun copySchedule(connection: SQLiteConnection, scheduleId: Long, eventId: Long) {
         // Let SQLite allocate IDs so existing events and their schedules can never be overwritten.
         connection
             .prepare(
@@ -120,7 +120,7 @@ internal class Migration8To9 : Migration(startVersion = 8, endVersion = 9) {
             }
     }
 
-    private fun insertedId(connection: SQLiteConnection): Long {
+    private suspend fun insertedId(connection: SQLiteConnection): Long {
         return connection.prepare(
             sql = "SELECT last_insert_rowid()",
         ).use { statement ->

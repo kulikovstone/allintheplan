@@ -1,13 +1,13 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor
+package com.allintheplan.feature.item.screen.item_editor
 
 import androidx.compose.foundation.text.input.TextFieldState
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.Item
-import com.mkulikov.taskb.feature.item.api.model.ItemType
-import com.mkulikov.taskb.feature.item.api.model.Task
-import com.mkulikov.taskb.feature.item.api.model.endDateTime
-import com.mkulikov.taskb.feature.item.resources.*
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.Item
+import com.allintheplan.feature.item.api.model.ItemType
+import com.allintheplan.feature.item.api.model.Task
+import com.allintheplan.feature.item.api.model.endDateTime
+import com.allintheplan.feature.item.resources.*
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.StringResource
 

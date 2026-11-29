@@ -1,14 +1,14 @@
-package com.mkulikov.taskb.feature.item.repository
+package com.allintheplan.feature.item.repository
 
-import com.mkulikov.taskb.feature.item.api.database.EventOccurrenceEntity
-import com.mkulikov.taskb.feature.item.api.database.EventRecord
-import com.mkulikov.taskb.feature.item.api.database.EventScheduleEntity
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.ItemOccurrenceId
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.RecurrenceFrequency
-import com.mkulikov.taskb.feature.item.api.model.overlapsDates
-import com.mkulikov.taskb.feature.item.api.recurrence.recurrenceDates
+import com.allintheplan.feature.item.api.database.EventOccurrenceEntity
+import com.allintheplan.feature.item.api.database.EventRecord
+import com.allintheplan.feature.item.api.database.EventScheduleEntity
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.ItemOccurrenceId
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.RecurrenceFrequency
+import com.allintheplan.feature.item.api.model.overlapsDates
+import com.allintheplan.feature.item.api.recurrence.recurrenceDates
 import kotlin.time.Instant
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
@@ -31,7 +31,7 @@ internal fun LocalTime.minuteOfDay() = hour * 60 + minute
 internal fun Int.localTime() = LocalTime(hour = this / 60, minute = this % 60)
 
 internal fun storedEventDuration(startTimeMinutes: Int?, durationMinutes: Int?): Int? {
-    // A missing duration in a stored timed event represents one hour in older versions of TaskB.
+    // A missing duration in a stored timed event represents one hour in older versions of the app.
     return if (startTimeMinutes == null) null else durationMinutes ?: 60
 }
 

@@ -1,15 +1,15 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
+package com.allintheplan.feature.item.screen.item_editor.desktop
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.resources.*
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorState
-import com.mkulikov.taskb.feature.item.screen.item_editor.TaskSchedule
-import com.mkulikov.taskb.ui.component.TaskBOptionSwitch
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.resources.*
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorIntent
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorState
+import com.allintheplan.feature.item.screen.item_editor.TaskSchedule
+import com.allintheplan.ui.component.AppOptionSwitch
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -53,7 +53,7 @@ internal fun TaskItemEditorSchedule(
                 Column(modifier = Modifier.weight(weight = 1f)) {
                     ItemEditorLabel(text = stringResource(resource = Res.string.options))
                     Spacer(modifier = Modifier.height(height = 6.dp))
-                    TaskBOptionSwitch(
+                    AppOptionSwitch(
                         label = stringResource(resource = Res.string.show_in_calendar),
                         checked = details.showInCalendar,
                         enabled = enabled,
@@ -62,7 +62,7 @@ internal fun TaskItemEditorSchedule(
                             onIntent(ItemEditorIntent.CalendarVisibilityChanged(showInCalendar = checked))
                         },
                     )
-                    TaskBOptionSwitch(
+                    AppOptionSwitch(
                         label = stringResource(resource = Res.string.quick_delete),
                         checked = details.quickDelete,
                         enabled = enabled,

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.groups.desktop
+package com.allintheplan.feature.group.screen.groups.desktop
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,24 +22,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.preview.previewGroups
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.groups.GroupFilter
-import com.mkulikov.taskb.feature.group.screen.groups.GroupSort
-import com.mkulikov.taskb.feature.group.screen.groups.GroupsState
-import com.mkulikov.taskb.feature.group.screen.groups.filterLabels
-import com.mkulikov.taskb.feature.group.screen.groups.summary
-import com.mkulikov.taskb.ui.component.TaskBEditorButton
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.preview.previewGroups
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.groups.GroupFilter
+import com.allintheplan.feature.group.screen.groups.GroupSort
+import com.allintheplan.feature.group.screen.groups.GroupsState
+import com.allintheplan.feature.group.screen.groups.filterLabels
+import com.allintheplan.feature.group.screen.groups.summary
+import com.allintheplan.ui.component.AppEditorButton
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupsDesktopScreen(
     state: GroupsState,
-    colors: TaskBColors,
+    colors: AppColors,
     onFilter: (GroupFilter) -> Unit,
     onSort: (GroupSort) -> Unit,
     onRetry: () -> Unit,
@@ -62,7 +62,7 @@ internal fun GroupsDesktopScreen(
             ) {
                 IconButton(onClick = onBack) {
                     Icon(
-                        imageVector = TaskBIcons.Back,
+                        imageVector = AppIcons.Back,
                         contentDescription = stringResource(resource = Res.string.back),
                         tint = colors.heading,
                     )
@@ -71,15 +71,15 @@ internal fun GroupsDesktopScreen(
                 Text(
                     text = stringResource(resource = Res.string.groups),
                     modifier = Modifier.offset(y = (-2).dp),
-                    style = TaskBTheme.typography.display,
+                    style = AppTheme.typography.display,
                     color = colors.heading,
                 )
                 Spacer(modifier = Modifier.width(width = 16.dp))
                 GroupsSummary(summary = state.summary, colors = colors)
                 Spacer(modifier = Modifier.weight(weight = 1f))
-                TaskBEditorButton(
+                AppEditorButton(
                     label = stringResource(resource = Res.string.new_group),
-                    icon = TaskBIcons.Add,
+                    icon = AppIcons.Add,
                     onClick = onCreateGroup,
                 )
             }
@@ -97,7 +97,7 @@ internal fun GroupsDesktopScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(space = 24.dp),
                 ) {
-                    TaskBTextField(
+                    AppTextField(
                         state = state.query,
                         description = stringResource(resource = Res.string.search_groups),
                         placeholder = stringResource(resource = Res.string.search_groups),
@@ -126,11 +126,11 @@ internal fun GroupsDesktopScreen(
 }
 
 @Composable
-private fun GroupsSummary(summary: String, colors: TaskBColors) {
+private fun GroupsSummary(summary: String, colors: AppColors) {
     Text(
         text = summary,
         color = colors.muted,
-        style = TaskBTheme.typography.body,
+        style = AppTheme.typography.body,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -147,10 +147,10 @@ private fun GroupsDesktopPreview() {
             sort = GroupSort.Tasks,
         )
     }
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         GroupsDesktopScreen(
             state = state,
-            colors = TaskBTheme.colors,
+            colors = AppTheme.colors,
             onFilter = {},
             onSort = {},
             onRetry = {},

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.ui.component.date_picker
+package com.allintheplan.ui.component.date_picker
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd

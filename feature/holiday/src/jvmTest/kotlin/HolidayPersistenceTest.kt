@@ -1,10 +1,10 @@
-package com.mkulikov.taskb.feature.holiday
+package com.allintheplan.feature.holiday
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.feature.holiday.network.EnricoApi
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
-import com.mkulikov.taskb.feature.settings.api.repository.IAppLocationRepository
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.feature.holiday.network.EnricoApi
+import com.allintheplan.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.repository.IAppLocationRepository
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -23,8 +23,8 @@ class HolidayPersistenceTest {
     @Test
     fun `a fetched month and an empty month are reused after closing the database without HTTP`() {
         runBlocking {
-            val directory = Files.createTempDirectory("taskb-holiday-cache")
-            val file = directory.resolve("taskb.db")
+            val directory = Files.createTempDirectory("allintheplan-holiday-cache")
+            val file = directory.resolve("allintheplan.db")
             val city = AppLocation(
                 name = "Yekaterinburg",
                 latitude = 56.84,

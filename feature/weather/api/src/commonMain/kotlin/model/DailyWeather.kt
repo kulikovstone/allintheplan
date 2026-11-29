@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.weather.api.model
+package com.allintheplan.feature.weather.api.model
 
 import kotlinx.datetime.LocalDate
 

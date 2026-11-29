@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.ui.component.date_picker
+package com.allintheplan.ui.component.date_picker
 
 import androidx.compose.runtime.saveable.SaverScope
 import androidx.compose.ui.text.TextRange

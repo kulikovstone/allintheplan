@@ -1,11 +1,11 @@
-package com.mkulikov.taskb.feature.holiday
+package com.allintheplan.feature.holiday
 
-import com.mkulikov.taskb.feature.holiday.api.database.*
-import com.mkulikov.taskb.feature.holiday.api.model.HolidayCalendar
-import com.mkulikov.taskb.feature.holiday.api.model.PublicHoliday
-import com.mkulikov.taskb.feature.holiday.network.*
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
-import com.mkulikov.taskb.feature.settings.api.repository.IAppLocationRepository
+import com.allintheplan.feature.holiday.api.database.*
+import com.allintheplan.feature.holiday.api.model.HolidayCalendar
+import com.allintheplan.feature.holiday.api.model.PublicHoliday
+import com.allintheplan.feature.holiday.network.*
+import com.allintheplan.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.repository.IAppLocationRepository
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope

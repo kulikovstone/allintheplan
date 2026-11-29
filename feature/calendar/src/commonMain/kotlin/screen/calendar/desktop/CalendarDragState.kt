@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -20,7 +20,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntSize
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
+import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus

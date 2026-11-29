@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
+package com.allintheplan.feature.item.screen.item_editor.desktop
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -11,21 +11,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.item.api.model.ItemType
-import com.mkulikov.taskb.feature.item.resources.*
-import com.mkulikov.taskb.feature.item.screen.item_editor.EventSchedule
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorState
-import com.mkulikov.taskb.feature.item.screen.item_editor.TaskSchedule
-import com.mkulikov.taskb.ui.button.TaskBSelectionButton
-import com.mkulikov.taskb.ui.component.TaskBEditorButton
-import com.mkulikov.taskb.ui.component.TaskBEditorTopAppBar
-import com.mkulikov.taskb.ui.component.TaskBLoadError
-import com.mkulikov.taskb.ui.component.TaskBLoading
-import com.mkulikov.taskb.ui.component.TaskBTextArea
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.item.api.model.ItemType
+import com.allintheplan.feature.item.resources.*
+import com.allintheplan.feature.item.screen.item_editor.EventSchedule
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorIntent
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorState
+import com.allintheplan.feature.item.screen.item_editor.TaskSchedule
+import com.allintheplan.ui.button.AppSelectionButton
+import com.allintheplan.ui.component.AppEditorButton
+import com.allintheplan.ui.component.AppEditorTopAppBar
+import com.allintheplan.ui.component.AppLoadError
+import com.allintheplan.ui.component.AppLoading
+import com.allintheplan.ui.component.AppTextArea
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -35,7 +35,7 @@ internal fun ItemEditorDesktopScreen(
     onBack: () -> Unit,
     onChooseGroup: () -> Unit,
 ) {
-    Surface(modifier = Modifier.fillMaxSize(), color = TaskBTheme.colors.surface) {
+    Surface(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
         BoxWithConstraints {
             ItemEditorContent(
                 state = state,
@@ -59,25 +59,25 @@ private fun ItemEditorContent(
     val enabled = state.enabled
     val type = state.type
     Column(modifier = Modifier.fillMaxSize().testTag(tag = if (editing) "item-editor" else "task-creation")) {
-        TaskBEditorTopAppBar(
+        AppEditorTopAppBar(
             title = stringResource(resource = if (editing) Res.string.edit_item else Res.string.new_item),
             onBack = onBack,
             backEnabled = !state.isSaving,
             height = 70.dp,
         ) {
             if (editing) {
-                TaskBEditorButton(
+                AppEditorButton(
                     label = stringResource(resource = Res.string.delete),
-                    icon = TaskBIcons.Delete,
+                    icon = AppIcons.Delete,
                     onClick = { onIntent(ItemEditorIntent.PrepareDelete) },
                     enabled = enabled,
                     destructive = true,
                     modifier = Modifier.widthIn(min = 96.dp),
                 )
             }
-            TaskBEditorButton(
+            AppEditorButton(
                 label = stringResource(resource = if (editing) Res.string.save_changes else Res.string.create_item),
-                icon = if (editing) TaskBIcons.Done else TaskBIcons.Add,
+                icon = if (editing) AppIcons.Done else AppIcons.Add,
                 onClick = { onIntent(ItemEditorIntent.Save) },
                 enabled = state.canSave,
                 modifier = Modifier.widthIn(min = if (editing) 150.dp else 135.dp),
@@ -92,8 +92,8 @@ private fun ItemEditorContent(
         ) {
             val error = state.loadError ?: state.groupsLoadError
             when {
-                state.isLoading || state.isLoadingGroups -> TaskBLoading()
-                error != null -> TaskBLoadError(
+                state.isLoading || state.isLoadingGroups -> AppLoading()
+                error != null -> AppLoadError(
                     message = stringResource(resource = error),
                     onRetry = {
                         val retry = if (state.loadError != null) {
@@ -122,7 +122,7 @@ private fun ItemEditorContent(
                                 },
                             )
                             ItemEditorLabel(text = name)
-                            TaskBTextField(
+                            AppTextField(
                                 state = state.name,
                                 description = name,
                                 placeholder = stringResource(
@@ -153,7 +153,7 @@ private fun ItemEditorContent(
                     Row(horizontalArrangement = Arrangement.spacedBy(space = 24.dp)) {
                         Column(modifier = Modifier.weight(weight = 1f)) {
                             ItemEditorLabel(text = stringResource(resource = Res.string.description))
-                            TaskBTextArea(
+                            AppTextArea(
                                 state = state.description,
                                 description = stringResource(
                                     resource = if (type == ItemType.Task) {
@@ -173,7 +173,7 @@ private fun ItemEditorContent(
                             Row(horizontalArrangement = Arrangement.spacedBy(space = 8.dp)) {
                                 val visibleTypes = if (editing) listOf(element = type) else ItemType.entries
                                 visibleTypes.forEach { option ->
-                                    TaskBSelectionButton(
+                                    AppSelectionButton(
                                         label = stringResource(
                                             resource = if (option == ItemType.Task) {
                                                 Res.string.type_task
@@ -208,8 +208,8 @@ private fun ItemEditorContent(
 internal fun ItemEditorLabel(text: String) {
     Text(
         text = text,
-        style = TaskBTheme.typography.label,
-        color = TaskBTheme.colors.text,
+        style = AppTheme.typography.label,
+        color = AppTheme.colors.text,
         modifier = Modifier.height(height = 18.dp),
     )
     Spacer(modifier = Modifier.height(height = 8.dp))
@@ -218,7 +218,7 @@ internal fun ItemEditorLabel(text: String) {
 @Preview(name = "Task creation", widthDp = 1900, heightDp = 1180)
 @Composable
 private fun TaskCreationPreview() {
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         ItemEditorContent(
             state = ItemEditorState(isLoadingGroups = false),
             onIntent = {},

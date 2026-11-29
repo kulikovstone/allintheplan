@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.groups.phone
+package com.allintheplan.feature.group.screen.groups.phone
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,19 +32,19 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.groups.GroupFilter
-import com.mkulikov.taskb.feature.group.screen.groups.GroupSort
-import com.mkulikov.taskb.feature.group.screen.groups.GroupsState
-import com.mkulikov.taskb.feature.group.screen.groups.emptyMessage
-import com.mkulikov.taskb.ui.component.TaskBLoadError
-import com.mkulikov.taskb.ui.component.TaskBLoading
-import com.mkulikov.taskb.ui.component.TaskBSortHeader
-import com.mkulikov.taskb.ui.component.TaskBVerticalScrollbar
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.groups.GroupFilter
+import com.allintheplan.feature.group.screen.groups.GroupSort
+import com.allintheplan.feature.group.screen.groups.GroupsState
+import com.allintheplan.feature.group.screen.groups.emptyMessage
+import com.allintheplan.ui.component.AppLoadError
+import com.allintheplan.ui.component.AppLoading
+import com.allintheplan.ui.component.AppSortHeader
+import com.allintheplan.ui.component.AppVerticalScrollbar
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 private const val GroupNameWeight = 0.6f
@@ -58,7 +58,7 @@ private val GroupCountPadding = 8.dp
 internal fun GroupsFilters(
     filters: List<Pair<GroupFilter, String>>,
     selectedFilter: GroupFilter,
-    colors: TaskBColors,
+    colors: AppColors,
     onFilter: (GroupFilter) -> Unit,
 ) {
     Row(
@@ -84,7 +84,7 @@ internal fun GroupsFilters(
                     Text(
                         text = label,
                         color = if (selected) colors.accent else colors.secondary,
-                        style = TaskBTheme.typography.label,
+                        style = AppTheme.typography.label,
                         maxLines = 1,
                     )
                 }
@@ -102,7 +102,7 @@ internal fun GroupsFilters(
 @Composable
 internal fun GroupsDirectory(
     state: GroupsState,
-    colors: TaskBColors,
+    colors: AppColors,
     onSort: (GroupSort) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
@@ -144,8 +144,8 @@ internal fun GroupsDirectory(
         }
         Divider(color = colors.border)
         when {
-            state.isLoading -> TaskBLoading(modifier = Modifier.weight(weight = 1f))
-            state.loadError != null -> TaskBLoadError(
+            state.isLoading -> AppLoading(modifier = Modifier.weight(weight = 1f))
+            state.loadError != null -> AppLoadError(
                 message = stringResource(resource = state.loadError),
                 onRetry = onRetry,
             )
@@ -155,7 +155,7 @@ internal fun GroupsDirectory(
             ) {
                 Text(
                     text = state.emptyMessage,
-                    style = TaskBTheme.typography.body,
+                    style = AppTheme.typography.body,
                     color = colors.muted,
                 )
             }
@@ -168,7 +168,7 @@ internal fun GroupsDirectory(
                         }
                     }
                     if (scroll.canScrollForward || scroll.canScrollBackward) {
-                        TaskBVerticalScrollbar(
+                        AppVerticalScrollbar(
                             state = scroll,
                             modifier = Modifier
                                 .align(alignment = Alignment.CenterEnd)
@@ -190,7 +190,7 @@ private fun GroupColumnHeading(
     onSort: (GroupSort) -> Unit,
     modifier: Modifier,
 ) {
-    TaskBSortHeader(
+    AppSortHeader(
         label = label,
         isActive = state.sort == sort,
         reverseSort = state.reverseSort,
@@ -200,7 +200,7 @@ private fun GroupColumnHeading(
 }
 
 @Composable
-private fun GroupRow(group: Group, colors: TaskBColors, onClick: () -> Unit) {
+private fun GroupRow(group: Group, colors: AppColors, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -217,7 +217,7 @@ private fun GroupRow(group: Group, colors: TaskBColors, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(space = GroupNamePadding),
         ) {
             Icon(
-                imageVector = TaskBIcons.FolderFilled,
+                imageVector = AppIcons.FolderFilled,
                 contentDescription = null,
                 tint = group.color.color,
                 modifier = Modifier.size(size = GroupIconSize),
@@ -225,7 +225,7 @@ private fun GroupRow(group: Group, colors: TaskBColors, onClick: () -> Unit) {
             Text(
                 text = group.name,
                 color = colors.text,
-                style = TaskBTheme.typography.body,
+                style = AppTheme.typography.body,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -236,7 +236,7 @@ private fun GroupRow(group: Group, colors: TaskBColors, onClick: () -> Unit) {
                 .weight(weight = GroupCountWeight)
                 .padding(start = GroupCountPadding),
             color = colors.muted,
-            style = TaskBTheme.typography.body,
+            style = AppTheme.typography.body,
             textAlign = TextAlign.Start,
         )
         Text(
@@ -245,7 +245,7 @@ private fun GroupRow(group: Group, colors: TaskBColors, onClick: () -> Unit) {
                 .weight(weight = GroupCountWeight)
                 .padding(start = GroupCountPadding),
             color = colors.muted,
-            style = TaskBTheme.typography.body,
+            style = AppTheme.typography.body,
             textAlign = TextAlign.Start,
         )
     }

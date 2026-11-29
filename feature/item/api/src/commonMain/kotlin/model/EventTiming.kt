@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.item.api.model
+package com.allintheplan.feature.item.api.model
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -19,7 +19,7 @@ val Event.endDateTime: LocalDateTime?
 
 /** Computes an event's end in local civil minutes without creating an event or reading the clock. */
 fun eventEndDateTime(date: LocalDate, time: LocalTime, durationMinutes: Int): LocalDateTime {
-    return com.mkulikov.taskb.core.utils.time.endDateTime(
+    return com.allintheplan.core.utils.time.endDateTime(
         date = date,
         time = time,
         durationMinutes = durationMinutes,

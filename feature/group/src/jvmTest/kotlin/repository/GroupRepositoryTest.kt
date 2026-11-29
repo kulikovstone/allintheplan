@@ -1,15 +1,15 @@
-package com.mkulikov.taskb.feature.group.repository
+package com.allintheplan.feature.group.repository
 
 import androidx.compose.ui.graphics.toArgb
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.feature.group.api.database.GroupEntity
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
-import com.mkulikov.taskb.feature.group.api.model.GroupTaskSummary
-import com.mkulikov.taskb.feature.group.api.repository.GroupWriteResult
-import com.mkulikov.taskb.feature.item.api.database.EventEntity
-import com.mkulikov.taskb.feature.item.api.database.TaskEntity
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.feature.group.api.database.GroupEntity
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.model.GroupColor
+import com.allintheplan.feature.group.api.model.GroupTaskSummary
+import com.allintheplan.feature.group.api.repository.GroupWriteResult
+import com.allintheplan.feature.item.api.database.EventEntity
+import com.allintheplan.feature.item.api.database.TaskEntity
 import java.nio.file.Path
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.database
+package com.allintheplan.core.database
 
 import androidx.room3.useReaderConnection
 import androidx.room3.useWriterConnection
@@ -7,10 +7,10 @@ import androidx.sqlite.SQLiteException
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
-import com.mkulikov.taskb.core.database.migration.Migration4To5
-import com.mkulikov.taskb.core.database.migration.Migration5To6
-import com.mkulikov.taskb.feature.group.api.database.GroupEntity
-import com.mkulikov.taskb.feature.settings.api.database.ApplicationSetting
+import com.allintheplan.core.database.migration.Migration4To5
+import com.allintheplan.core.database.migration.Migration5To6
+import com.allintheplan.feature.group.api.database.GroupEntity
+import com.allintheplan.feature.settings.api.database.ApplicationSetting
 import java.nio.file.Path
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -29,7 +29,7 @@ class AppDatabaseTest {
 
     @BeforeTest
     fun createTemporaryDirectory() {
-        temporaryDirectory = java.nio.file.Files.createTempDirectory("taskb-database-test")
+        temporaryDirectory = java.nio.file.Files.createTempDirectory("allintheplan-database-test")
     }
 
     @AfterTest
@@ -42,7 +42,7 @@ class AppDatabaseTest {
     @Test
     fun `schema is initialized once and data survives reopening`() {
         runBlocking {
-            val file = temporaryDirectory.resolve("taskb.db")
+            val file = temporaryDirectory.resolve("allintheplan.db")
             AppDatabase.open(file = file).useDatabase { database ->
                 database.settingsDao().upsert(setting = ApplicationSetting(key = "example", value = "saved"))
             }
@@ -394,7 +394,7 @@ class AppDatabaseTest {
     @Test
     fun `foreign keys protect relationships on every new connection`() {
         runBlocking {
-            val file = temporaryDirectory.resolve("taskb.db")
+            val file = temporaryDirectory.resolve("allintheplan.db")
             AppDatabase.open(file = file).useDatabase { database ->
                 database.useWriterConnection { connection ->
                     connection
@@ -428,7 +428,7 @@ class AppDatabaseTest {
     @Test
     fun `failed transaction leaves no partial changes`() {
         runBlocking {
-            AppDatabase.open(file = temporaryDirectory.resolve("taskb.db")).useDatabase { database ->
+            AppDatabase.open(file = temporaryDirectory.resolve("allintheplan.db")).useDatabase { database ->
                 assertFailsWith<IllegalStateException> {
                     database.withWriteTransaction {
                         database
@@ -591,7 +591,7 @@ class AppDatabaseTest {
                 val id = database
                     .eventDao()
                     .insert(
-                        event = com.mkulikov.taskb.feature.item.api.database.EventEntity(
+                        event = com.allintheplan.feature.item.api.database.EventEntity(
                             name = "Independent event",
                             groupId = 7,
                         )

@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.calendar.di
+package com.allintheplan.feature.calendar.di
 
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.feature.calendar.navigation.CalendarNavEntry
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.feature.calendar.navigation.CalendarNavEntry
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -9,37 +9,37 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CalendarDateNavigation(onIntent: (CalendarIntent) -> Unit) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     Row(
         horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         listOf(
             Triple(
-                first = TaskBIcons.DoubleChevronLeft,
+                first = AppIcons.DoubleChevronLeft,
                 second = stringResource(resource = Res.string.previous_year),
                 third = CalendarIntent.PreviousYear,
             ),
             Triple(
-                first = TaskBIcons.ChevronLeft,
+                first = AppIcons.ChevronLeft,
                 second = stringResource(resource = Res.string.previous_month),
                 third = CalendarIntent.PreviousMonth,
             ),
             Triple(
-                first = TaskBIcons.ChevronRight,
+                first = AppIcons.ChevronRight,
                 second = stringResource(resource = Res.string.next_month),
                 third = CalendarIntent.NextMonth,
             ),
             Triple(
-                first = TaskBIcons.DoubleChevronRight,
+                first = AppIcons.DoubleChevronRight,
                 second = stringResource(resource = Res.string.next_year),
                 third = CalendarIntent.NextYear,
             ),
@@ -73,7 +73,7 @@ internal fun CalendarDateNavigation(onIntent: (CalendarIntent) -> Unit) {
         ) {
             Text(
                 text = stringResource(resource = Res.string.today),
-                style = TaskBTheme.typography.button,
+                style = AppTheme.typography.button,
                 color = colors.accent,
             )
         }

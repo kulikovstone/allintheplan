@@ -1,10 +1,10 @@
-package com.mkulikov.taskb.feature.settings
+package com.allintheplan.feature.settings
 
 import androidx.room3.withWriteTransaction
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.feature.settings.api.IAppSettings
-import com.mkulikov.taskb.feature.settings.api.database.ApplicationSetting
-import com.mkulikov.taskb.feature.settings.api.database.IAppSettingsDao
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.feature.settings.api.IAppSettings
+import com.allintheplan.feature.settings.api.database.ApplicationSetting
+import com.allintheplan.feature.settings.api.database.IAppSettingsDao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

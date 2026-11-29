@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.api.repository
+package com.allintheplan.feature.group.api.repository
 
 enum class GroupWriteResult {
     Saved,

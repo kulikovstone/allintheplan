@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.groups.phone
+package com.allintheplan.feature.group.screen.groups.phone
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -16,24 +16,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.preview.previewGroups
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.groups.GroupFilter
-import com.mkulikov.taskb.feature.group.screen.groups.GroupSort
-import com.mkulikov.taskb.feature.group.screen.groups.GroupsState
-import com.mkulikov.taskb.feature.group.screen.groups.filterLabels
-import com.mkulikov.taskb.feature.group.screen.groups.summary
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.component.TaskBTopAppBar
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.preview.previewGroups
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.groups.GroupFilter
+import com.allintheplan.feature.group.screen.groups.GroupSort
+import com.allintheplan.feature.group.screen.groups.GroupsState
+import com.allintheplan.feature.group.screen.groups.filterLabels
+import com.allintheplan.feature.group.screen.groups.summary
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.component.AppTopAppBar
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupsPhoneScreen(
     state: GroupsState,
-    colors: TaskBColors,
+    colors: AppColors,
     onFilter: (GroupFilter) -> Unit,
     onSort: (GroupSort) -> Unit,
     onRetry: () -> Unit,
@@ -43,7 +43,7 @@ internal fun GroupsPhoneScreen(
 ) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            TaskBTopAppBar(
+            AppTopAppBar(
                 title = stringResource(resource = Res.string.groups),
                 onBack = onBack,
                 titleSpacing = 4.dp,
@@ -51,7 +51,7 @@ internal fun GroupsPhoneScreen(
             ) {
                 IconButton(onClick = onCreateGroup) {
                     Icon(
-                        imageVector = TaskBIcons.Add,
+                        imageVector = AppIcons.Add,
                         contentDescription = stringResource(resource = Res.string.add_group),
                         tint = colors.accent,
                     )
@@ -59,7 +59,7 @@ internal fun GroupsPhoneScreen(
             }
             Column(modifier = Modifier.weight(weight = 1f).padding(top = 12.dp)) {
                 Column(modifier = Modifier.padding(horizontal = 24.dp)) {
-                    TaskBTextField(
+                    AppTextField(
                         state = state.query,
                         description = stringResource(resource = Res.string.search_groups),
                         placeholder = stringResource(resource = Res.string.search_groups),
@@ -89,11 +89,11 @@ internal fun GroupsPhoneScreen(
 }
 
 @Composable
-private fun GroupsSummary(summary: String, colors: TaskBColors) {
+private fun GroupsSummary(summary: String, colors: AppColors) {
     Text(
         text = summary,
         color = colors.muted,
-        style = TaskBTheme.typography.small,
+        style = AppTheme.typography.small,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -110,10 +110,10 @@ private fun GroupsPhonePreview() {
             sort = GroupSort.Name,
         )
     }
-    TaskBTheme(darkTheme = true) {
+    AppTheme(darkTheme = true) {
         GroupsPhoneScreen(
             state = state,
-            colors = TaskBTheme.colors,
+            colors = AppTheme.colors,
             onFilter = {},
             onSort = {},
             onRetry = {},

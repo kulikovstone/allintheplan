@@ -1,0 +1,41 @@
+package com.allintheplan.ui.dialog
+
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.AlertDialog
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Text
+import androidx.compose.material.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import com.allintheplan.ui.resources.*
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+fun AppMessageDialog(title: String, message: String, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = title, style = MaterialTheme.typography.subtitle1) },
+        text = { Text(text = message) },
+        shape = RoundedCornerShape(size = 28.dp),
+        confirmButton = { TextButton(onClick = onDismiss) { Text(text = stringResource(resource = Res.string.ok)) } },
+    )
+}
+
+@Composable
+fun AppConfirmationDialog(
+    title: String,
+    message: String,
+    confirmText: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AppDialogPanel(
+        title = title,
+        message = message,
+        onDismiss = onDismiss,
+        actions = {
+            AppDialogAction(label = stringResource(resource = Res.string.cancel), onClick = onDismiss)
+            AppDialogAction(label = confirmText, onClick = onConfirm)
+        },
+    )
+}

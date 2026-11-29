@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.weather.api.repository
+package com.allintheplan.feature.weather.api.repository
 
-import com.mkulikov.taskb.feature.weather.api.model.WeatherForecast
+import com.allintheplan.feature.weather.api.model.WeatherForecast
 import kotlinx.coroutines.flow.Flow
 
 interface IWeatherRepository {

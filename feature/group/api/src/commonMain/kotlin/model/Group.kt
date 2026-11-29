@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.api.model
+package com.allintheplan.feature.group.api.model
 
 data class Group(
     val id: Int,

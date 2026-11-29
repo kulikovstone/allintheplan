@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.item.api
+package com.allintheplan.feature.item.api
 
 import androidx.navigation3.runtime.NavKey
-import com.mkulikov.taskb.feature.item.api.model.ItemOccurrenceId
-import com.mkulikov.taskb.feature.item.api.model.ItemType
+import com.allintheplan.feature.item.api.model.ItemOccurrenceId
+import com.allintheplan.feature.item.api.model.ItemType
 import kotlinx.datetime.LocalDate
 
 data class ItemEditorRoute(

@@ -1,15 +1,15 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
+package com.allintheplan.feature.item.screen.item_editor.desktop
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.screen.item_editor.EventSchedule
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorState
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.screen.item_editor.EventSchedule
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorIntent
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorState
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -58,8 +58,8 @@ internal fun EventItemEditorSchedule(
                 Spacer(modifier = Modifier.height(height = 8.dp))
                 Text(
                     text = stringResource(resource = error),
-                    style = TaskBTheme.typography.small,
-                    color = TaskBTheme.colors.danger,
+                    style = AppTheme.typography.small,
+                    color = AppTheme.colors.danger,
                 )
             }
         }

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,8 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.SubcomposeLayoutState
 import androidx.compose.ui.platform.LocalInspectionMode
-import com.mkulikov.taskb.ui.component.TaskBLoading
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.ui.component.AppLoading
+import com.allintheplan.ui.theme.AppTheme
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
@@ -75,7 +75,7 @@ internal fun CalendarLoadingLayout(
             calendarPlaceables
         } else {
             subcompose(slotId = CalendarSlot.Loading) {
-                TaskBLoading(modifier = Modifier.background(color = TaskBTheme.colors.surface), fastRotation = true)
+                AppLoading(modifier = Modifier.background(color = AppTheme.colors.surface), fastRotation = true)
             }.map { child -> child.measure(constraints = constraints) }
         }
         layout(width = constraints.maxWidth, height = constraints.maxHeight) {

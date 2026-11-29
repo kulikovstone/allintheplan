@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.navigation
+package com.allintheplan.core.navigation
 
 import androidx.navigation3.runtime.NavKey
 import kotlin.test.Test

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.hello.navigation
+package com.allintheplan.feature.hello.navigation
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -7,12 +7,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.mkulikov.taskb.core.navigation.IAppNavigator
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.feature.calendar.api.CalendarRoute
-import com.mkulikov.taskb.feature.hello.api.HelloRoute
-import com.mkulikov.taskb.feature.hello.screen.hello.HelloScreen
-import com.mkulikov.taskb.feature.settings.api.IAppSettings
+import com.allintheplan.core.navigation.IAppNavigator
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.feature.calendar.api.CalendarRoute
+import com.allintheplan.feature.hello.api.HelloRoute
+import com.allintheplan.feature.hello.screen.hello.HelloScreen
+import com.allintheplan.feature.settings.api.IAppSettings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 

@@ -1,15 +1,15 @@
-package com.mkulikov.taskb.feature.group.repository
+package com.allintheplan.feature.group.repository
 
 import androidx.compose.ui.graphics.toArgb
-import com.mkulikov.taskb.feature.group.api.database.GroupEntity
-import com.mkulikov.taskb.feature.group.api.database.GroupWithTaskCounts
-import com.mkulikov.taskb.feature.group.api.database.GroupWithUsage
-import com.mkulikov.taskb.feature.group.api.database.IGroupDao
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
-import com.mkulikov.taskb.feature.group.api.model.GroupTaskSummary
-import com.mkulikov.taskb.feature.group.api.repository.GroupWriteResult
-import com.mkulikov.taskb.feature.group.api.repository.IGroupRepository
+import com.allintheplan.feature.group.api.database.GroupEntity
+import com.allintheplan.feature.group.api.database.GroupWithTaskCounts
+import com.allintheplan.feature.group.api.database.GroupWithUsage
+import com.allintheplan.feature.group.api.database.IGroupDao
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.model.GroupColor
+import com.allintheplan.feature.group.api.model.GroupTaskSummary
+import com.allintheplan.feature.group.api.repository.GroupWriteResult
+import com.allintheplan.feature.group.api.repository.IGroupRepository
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow

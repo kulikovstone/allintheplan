@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.core.database.di
+package com.allintheplan.core.database.di
 
-import com.mkulikov.taskb.core.database.AppDatabase
+import com.allintheplan.core.database.AppDatabase
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import org.koin.dsl.onClose

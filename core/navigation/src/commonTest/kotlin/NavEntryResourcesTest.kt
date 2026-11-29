@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.navigation
+package com.allintheplan.core.navigation
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -10,10 +10,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.holiday.api.model.PublicHoliday
-import com.mkulikov.taskb.ui.theme.Palette
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.holiday.api.model.PublicHoliday
+import com.allintheplan.ui.theme.Palette
+import com.allintheplan.ui.theme.AppTheme
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
 
@@ -28,7 +28,7 @@ internal fun CalendarHolidayRow(
     contentPadding: PaddingValues = PaddingValues(all = 0.dp),
     today: LocalDate,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val description = stringResource(Res.string.holiday_description, holiday.name)
     Row(
         modifier = modifier

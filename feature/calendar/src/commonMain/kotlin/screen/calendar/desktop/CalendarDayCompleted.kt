@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -17,10 +17,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.resources.Res
-import com.mkulikov.taskb.feature.calendar.resources.day_completed
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.resources.Res
+import com.allintheplan.feature.calendar.resources.day_completed
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -42,16 +42,16 @@ internal fun CalendarDayCompleted(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(resource = Res.string.all_done_for_today),
             modifier = Modifier.fillMaxWidth().semantics { heading() },
-            color = TaskBTheme.colors.heading,
-            style = TaskBTheme.typography.section,
+            color = AppTheme.colors.heading,
+            style = AppTheme.typography.section,
             textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(height = 4.dp))
         Text(
             text = stringResource(resource = Res.string.enjoy_your_free_time),
             modifier = Modifier.fillMaxWidth(),
-            color = TaskBTheme.colors.muted,
-            style = TaskBTheme.typography.body,
+            color = AppTheme.colors.muted,
+            style = AppTheme.typography.body,
             textAlign = TextAlign.Center,
         )
     }

@@ -3,9 +3,9 @@ plugins {
     alias(libs.plugins.ktor)
 }
 
-group = "com.mkulikov.taskb"
+group = "com.allintheplan"
 application {
-    mainClass = "com.mkulikov.taskb.ApplicationKt"
+    mainClass = "com.allintheplan.ApplicationKt"
 }
 
 dependencies {

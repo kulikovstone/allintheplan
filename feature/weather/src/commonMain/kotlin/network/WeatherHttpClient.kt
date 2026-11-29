@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.weather.network
+package com.allintheplan.feature.weather.network
 
 import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig

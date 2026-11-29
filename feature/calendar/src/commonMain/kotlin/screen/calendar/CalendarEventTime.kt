@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar
+package com.allintheplan.feature.calendar.screen.calendar
 
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.endDateTime
-import com.mkulikov.taskb.feature.item.api.model.startDateTime
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.endDateTime
+import com.allintheplan.feature.item.api.model.startDateTime
 import kotlin.time.Instant
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate

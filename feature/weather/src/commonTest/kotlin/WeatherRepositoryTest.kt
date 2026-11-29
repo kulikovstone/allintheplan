@@ -1,12 +1,12 @@
-package com.mkulikov.taskb.feature.weather
+package com.allintheplan.feature.weather
 
-import com.mkulikov.taskb.feature.settings.api.repository.IAppLocationRepository
-import com.mkulikov.taskb.feature.weather.api.model.DailyWeather
-import com.mkulikov.taskb.feature.weather.api.model.WeatherCondition
-import com.mkulikov.taskb.feature.weather.api.model.WeatherForecast
-import com.mkulikov.taskb.feature.weather.api.model.WeatherLocation
-import com.mkulikov.taskb.feature.weather.network.OpenMeteoApi
-import com.mkulikov.taskb.feature.weather.network.weatherCondition
+import com.allintheplan.feature.settings.api.repository.IAppLocationRepository
+import com.allintheplan.feature.weather.api.model.DailyWeather
+import com.allintheplan.feature.weather.api.model.WeatherCondition
+import com.allintheplan.feature.weather.api.model.WeatherForecast
+import com.allintheplan.feature.weather.api.model.WeatherLocation
+import com.allintheplan.feature.weather.network.OpenMeteoApi
+import com.allintheplan.feature.weather.network.weatherCondition
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

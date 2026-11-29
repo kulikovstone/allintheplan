@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.weather.api.model
+package com.allintheplan.feature.weather.api.model
 
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.model.AppLocation
 
 /** Daily values are in Celsius and dates belong to the selected city's time zone. */
 data class WeatherForecast(

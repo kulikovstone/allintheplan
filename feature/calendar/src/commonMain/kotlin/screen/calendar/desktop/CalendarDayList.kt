@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -21,13 +21,13 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.ui.component.TaskBVerticalScrollbar
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
+import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
+import com.allintheplan.feature.calendar.screen.calendar.CalendarState
+import com.allintheplan.ui.component.AppVerticalScrollbar
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -60,20 +60,20 @@ internal fun CalendarDayContext(state: CalendarState, modifier: Modifier = Modif
     } else {
         stringResource(
             if (date == state.today) Res.string.today_context else Res.string.day_context,
-            TaskBTheme.dates.weekday.format(value = date),
+            AppTheme.dates.weekday.format(value = date),
             count,
         )
     }
     Text(
         text = context,
         modifier = modifier,
-        style = TaskBTheme.typography.small.copy(
+        style = AppTheme.typography.small.copy(
             lineHeightStyle = LineHeightStyle(
                 alignment = LineHeightStyle.Alignment.Center,
                 trim = LineHeightStyle.Trim.None,
             ),
         ),
-        color = TaskBTheme.colors.muted,
+        color = AppTheme.colors.muted,
     )
 }
 
@@ -108,14 +108,14 @@ internal fun CalendarDayList(
     var eventsExpanded by remember(key1 = date) { mutableStateOf(value = true) }
     var tasksExpanded by remember(key1 = date) { mutableStateOf(value = true) }
     var completedExpanded by remember(key1 = date) { mutableStateOf(value = true) }
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     Column(modifier = modifier) {
         if (tasks.isEmpty())
             Text(
                 text = stringResource(resource = Res.string.day_empty),
                 modifier = Modifier.padding(paddingValues = calendarSidebarContentPadding),
                 color = colors.muted,
-                style = TaskBTheme.typography.body,
+                style = AppTheme.typography.body,
             )
         val scroll = rememberLazyListState()
         LaunchedEffect(key1 = date) { scroll.scrollToItem(index = 0) }
@@ -209,7 +209,7 @@ internal fun CalendarDayList(
                     calendarDayEntries(entries = completed, entry = entry)
             }
             if (scroll.canScrollForward || scroll.canScrollBackward)
-                TaskBVerticalScrollbar(state = scroll, modifier = Modifier.fillMaxHeight())
+                AppVerticalScrollbar(state = scroll, modifier = Modifier.fillMaxHeight())
         }
     }
 }
@@ -293,15 +293,15 @@ private fun CalendarSidebarSectionHeader(
         horizontalArrangement = Arrangement.spacedBy(space = 4.dp),
     ) {
         Icon(
-            imageVector = TaskBIcons.ChevronRight,
+            imageVector = AppIcons.ChevronRight,
             contentDescription = null,
-            tint = TaskBTheme.colors.muted,
+            tint = AppTheme.colors.muted,
             modifier = Modifier.size(size = 16.dp).rotate(degrees = if (expanded) 90f else 0f),
         )
         Text(
             text = title,
-            color = TaskBTheme.colors.muted,
-            style = TaskBTheme.typography.label.copy(
+            color = AppTheme.colors.muted,
+            style = AppTheme.typography.label.copy(
                 lineHeightStyle = LineHeightStyle(
                     alignment = LineHeightStyle.Alignment.Center,
                     trim = LineHeightStyle.Trim.None,

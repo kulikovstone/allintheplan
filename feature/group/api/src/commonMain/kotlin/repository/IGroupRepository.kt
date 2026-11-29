@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.group.api.repository
+package com.allintheplan.feature.group.api.repository
 
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.model.GroupColor
 import kotlinx.coroutines.flow.Flow
 
 interface IGroupRepository {

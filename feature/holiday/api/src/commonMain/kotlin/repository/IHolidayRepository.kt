@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.holiday.api.repository
+package com.allintheplan.feature.holiday.api.repository
 
-import com.mkulikov.taskb.feature.holiday.api.model.HolidayCalendar
+import com.allintheplan.feature.holiday.api.model.HolidayCalendar
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalDate
 

@@ -1,11 +1,11 @@
-package com.mkulikov.taskb.feature.item.repository
+package com.allintheplan.feature.item.repository
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.RecurrenceFrequency
-import com.mkulikov.taskb.feature.item.api.model.Task
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.feature.item.api.model.ItemChangeScope
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.RecurrenceFrequency
+import com.allintheplan.feature.item.api.model.Task
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

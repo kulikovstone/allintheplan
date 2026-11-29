@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.group.screen.group_selection
+package com.allintheplan.feature.group.screen.group_selection
 
-import com.mkulikov.taskb.feature.group.api.GroupSelectionResult
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.resources.*
+import com.allintheplan.feature.group.api.GroupSelectionResult
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.resources.*
 
 internal sealed interface GroupSelectionMessage {
     data class Loaded(val groups: List<Group>) : GroupSelectionMessage

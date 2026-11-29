@@ -1,10 +1,10 @@
-package com.mkulikov.taskb.feature.group.screen.groups
+package com.allintheplan.feature.group.screen.groups
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
-import com.mkulikov.taskb.feature.group.api.model.GroupTaskSummary
-import com.mkulikov.taskb.feature.group.testing.FakeGroupRepository
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.model.GroupColor
+import com.allintheplan.feature.group.api.model.GroupTaskSummary
+import com.allintheplan.feature.group.testing.FakeGroupRepository
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

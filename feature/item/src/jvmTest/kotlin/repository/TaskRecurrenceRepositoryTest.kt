@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.item.repository
+package com.allintheplan.feature.item.repository
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.feature.group.api.database.GroupEntity
-import com.mkulikov.taskb.feature.item.api.model.*
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.feature.group.api.database.GroupEntity
+import com.allintheplan.feature.item.api.model.*
 import kotlin.test.*
 import kotlin.time.Clock
 import kotlin.time.Instant

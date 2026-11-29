@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.ui.layout
+package com.allintheplan.ui.layout
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

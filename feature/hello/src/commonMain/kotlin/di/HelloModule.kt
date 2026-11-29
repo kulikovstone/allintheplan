@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.hello.di
+package com.allintheplan.feature.hello.di
 
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.feature.hello.navigation.HelloNavEntry
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.feature.hello.navigation.HelloNavEntry
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module

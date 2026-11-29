@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar
+package com.allintheplan.feature.calendar.screen.calendar
 
-import com.mkulikov.taskb.feature.holiday.api.model.HolidayCalendar
-import com.mkulikov.taskb.feature.holiday.api.model.PublicHoliday
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.Task
+import com.allintheplan.feature.holiday.api.model.HolidayCalendar
+import com.allintheplan.feature.holiday.api.model.PublicHoliday
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.Task
 import kotlin.test.*
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate

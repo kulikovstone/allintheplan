@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
+package com.allintheplan.feature.item.screen.item_editor.desktop
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,8 +18,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 
 @Composable
 internal fun ItemSelectionField(
@@ -40,7 +40,7 @@ internal fun ItemSelectionField(
             .fillMaxWidth()
             .height(height = height)
             .clip(shape = shape)
-            .border(width = 1.dp, color = TaskBTheme.colors.border, shape = shape),
+            .border(width = 1.dp, color = AppTheme.colors.border, shape = shape),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
@@ -56,16 +56,16 @@ internal fun ItemSelectionField(
             Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(size = 24.dp))
             Text(
                 text = label,
-                color = if (placeholder) TaskBTheme.colors.muted else TaskBTheme.colors.text,
-                style = TaskBTheme.typography.body,
+                color = if (placeholder) AppTheme.colors.muted else AppTheme.colors.text,
+                style = AppTheme.typography.body,
                 modifier = Modifier.weight(weight = 1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Icon(
-                imageVector = TaskBIcons.ChevronRight,
+                imageVector = AppIcons.ChevronRight,
                 contentDescription = null,
-                tint = TaskBTheme.colors.muted,
+                tint = AppTheme.colors.muted,
                 modifier = Modifier.size(size = 18.dp),
             )
         }
@@ -84,9 +84,9 @@ internal fun ItemSelectionField(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = TaskBIcons.Clear,
+                    imageVector = AppIcons.Clear,
                     contentDescription = clearDescription,
-                    tint = TaskBTheme.colors.muted,
+                    tint = AppTheme.colors.muted,
                 )
             }
         }

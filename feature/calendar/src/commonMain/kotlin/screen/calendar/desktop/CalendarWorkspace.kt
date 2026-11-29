@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.focusable
@@ -24,14 +24,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
-import com.mkulikov.taskb.feature.item.api.model.ItemType
-import com.mkulikov.taskb.ui.dialog.TaskBChoiceDialog
-import com.mkulikov.taskb.ui.dialog.TaskBDialogChoice
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
+import com.allintheplan.feature.calendar.screen.calendar.CalendarState
+import com.allintheplan.feature.item.api.model.ItemChangeScope
+import com.allintheplan.feature.item.api.model.ItemType
+import com.allintheplan.ui.dialog.AppChoiceDialog
+import com.allintheplan.ui.dialog.AppDialogChoice
+import com.allintheplan.ui.theme.AppTheme
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
@@ -51,7 +51,7 @@ internal fun CalendarWorkspace(
     LaunchedEffect(key1 = hasFocus, key2 = lifecycleState) {
         if (!hasFocus && lifecycleState == Lifecycle.State.RESUMED) focusRequester.requestFocus()
     }
-    Surface(modifier = Modifier.fillMaxSize(), color = TaskBTheme.colors.surface) {
+    Surface(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -76,7 +76,7 @@ internal fun CalendarWorkspace(
                         .padding(all = 34.dp)
                         .widthIn(max = 480.dp),
                     shape = RoundedCornerShape(size = 8.dp),
-                    color = TaskBTheme.colors.dangerSoft,
+                    color = AppTheme.colors.dangerSoft,
                     elevation = 4.dp,
                 ) {
                     Row(
@@ -85,12 +85,12 @@ internal fun CalendarWorkspace(
                     ) {
                         Text(
                             text = stringResource(resource = state.error),
-                            color = TaskBTheme.colors.danger,
-                            style = TaskBTheme.typography.body,
+                            color = AppTheme.colors.danger,
+                            style = AppTheme.typography.body,
                             modifier = Modifier.weight(weight = 1f, fill = false),
                         )
                         TextButton(onClick = { onIntent(CalendarIntent.DismissError) }) {
-                            Text(text = stringResource(resource = Res.string.dismiss), color = TaskBTheme.colors.danger)
+                            Text(text = stringResource(resource = Res.string.dismiss), color = AppTheme.colors.danger)
                         }
                     }
                 }
@@ -102,7 +102,7 @@ internal fun CalendarWorkspace(
                             .padding(all = 34.dp)
                             .testTag(tag = "calendar-undo"),
                         shape = RoundedCornerShape(size = 8.dp),
-                        color = TaskBTheme.colors.inverseSurface,
+                        color = AppTheme.colors.inverseSurface,
                         elevation = 4.dp,
                     ) {
                         Row(
@@ -113,10 +113,10 @@ internal fun CalendarWorkspace(
                             Text(
                                 text = stringResource(
                                     if (move.type == ItemType.Event) Res.string.event_moved else Res.string.task_moved,
-                                    TaskBTheme.dates.monthWithDay.format(value = move.date),
+                                    AppTheme.dates.monthWithDay.format(value = move.date),
                                 ),
-                                color = TaskBTheme.colors.onInverseSurface,
-                                style = TaskBTheme.typography.body,
+                                color = AppTheme.colors.onInverseSurface,
+                                style = AppTheme.typography.body,
                             )
                             TextButton(
                                 onClick = { onIntent(CalendarIntent.UndoMove) },
@@ -124,8 +124,8 @@ internal fun CalendarWorkspace(
                             ) {
                                 Text(
                                     text = stringResource(resource = Res.string.undo),
-                                    color = TaskBTheme.colors.inverseAccent,
-                                    style = TaskBTheme.typography.button,
+                                    color = AppTheme.colors.inverseAccent,
+                                    style = AppTheme.typography.button,
                                 )
                             }
                         }
@@ -163,8 +163,8 @@ internal fun CalendarWorkspace(
                         )
                         .testTag(tag = "calendar-drag-preview"),
                     shape = RoundedCornerShape(size = 8.dp),
-                    border = BorderStroke(width = 1.dp, color = TaskBTheme.colors.accent),
-                    color = TaskBTheme.colors.surface,
+                    border = BorderStroke(width = 1.dp, color = AppTheme.colors.accent),
+                    color = AppTheme.colors.surface,
                     elevation = 4.dp,
                 ) {
                     CalendarTaskRow(
@@ -184,7 +184,7 @@ internal fun CalendarWorkspace(
         }
     }
     state.moveChoice?.let { move ->
-        TaskBChoiceDialog(
+        AppChoiceDialog(
             title = stringResource(
                 resource = if (move.type == ItemType.Event) {
                     Res.string.move_repeating_event
@@ -201,11 +201,11 @@ internal fun CalendarWorkspace(
                 move.date.toString(),
             ),
             choices = listOf(
-                TaskBDialogChoice(
+                AppDialogChoice(
                     label = stringResource(resource = Res.string.only_this_event),
                     onClick = { onIntent(CalendarIntent.ConfirmMove(scope = ItemChangeScope.ThisOccurrence)) },
                 ),
-                TaskBDialogChoice(
+                AppDialogChoice(
                     label = stringResource(resource = Res.string.this_and_following_events),
                     onClick = {
                         onIntent(CalendarIntent.ConfirmMove(scope = ItemChangeScope.ThisAndFollowing))

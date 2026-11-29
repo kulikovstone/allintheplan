@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar
+package com.allintheplan.feature.calendar.screen.calendar
 
-import com.mkulikov.taskb.feature.holiday.api.model.HolidayCalendar
-import com.mkulikov.taskb.feature.weather.api.model.WeatherForecast
+import com.allintheplan.feature.holiday.api.model.HolidayCalendar
+import com.allintheplan.feature.weather.api.model.WeatherForecast
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue

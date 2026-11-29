@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.settings
+package com.allintheplan.feature.settings
 
-import com.mkulikov.taskb.feature.settings.api.IThemeSettings
-import com.mkulikov.taskb.feature.settings.api.database.ApplicationSetting
-import com.mkulikov.taskb.feature.settings.api.database.IAppSettingsDao
-import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
+import com.allintheplan.feature.settings.api.IThemeSettings
+import com.allintheplan.feature.settings.api.database.ApplicationSetting
+import com.allintheplan.feature.settings.api.database.IAppSettingsDao
+import com.allintheplan.feature.settings.api.model.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow

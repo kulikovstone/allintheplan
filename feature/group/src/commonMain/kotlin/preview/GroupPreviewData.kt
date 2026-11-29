@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.group.preview
+package com.allintheplan.feature.group.preview
 
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
-import com.mkulikov.taskb.feature.group.api.model.GroupTaskSummary
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.model.GroupColor
+import com.allintheplan.feature.group.api.model.GroupTaskSummary
 
 internal val previewGroups = listOf(
     Group(

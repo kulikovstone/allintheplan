@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.item.testing
+package com.allintheplan.feature.item.testing
 
-import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
-import com.mkulikov.taskb.feature.item.api.model.ItemOccurrenceId
-import com.mkulikov.taskb.feature.item.api.model.Task
-import com.mkulikov.taskb.feature.item.api.repository.ITaskRepository
+import com.allintheplan.feature.item.api.model.ItemChangeScope
+import com.allintheplan.feature.item.api.model.ItemOccurrenceId
+import com.allintheplan.feature.item.api.model.Task
+import com.allintheplan.feature.item.api.repository.ITaskRepository
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll

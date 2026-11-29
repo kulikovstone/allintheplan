@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.home.screen.home
+package com.allintheplan.feature.home.screen.home
 
 import androidx.compose.runtime.Composable
-import com.mkulikov.taskb.feature.home.screen.home.desktop.HomeDesktopScreen
-import com.mkulikov.taskb.ui.layout.DeviceLayout
+import com.allintheplan.feature.home.screen.home.desktop.HomeDesktopScreen
+import com.allintheplan.ui.layout.DeviceLayout
 
 @Composable
 internal fun HomeScreen(

@@ -1,12 +1,12 @@
-package com.mkulikov.taskb.core.database.migration
+package com.allintheplan.core.database.migration
 
 import androidx.room3.useReaderConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.core.database.useDatabase
-import com.mkulikov.taskb.feature.item.api.database.EventOccurrenceEntity
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.core.database.useDatabase
+import com.allintheplan.feature.item.api.database.EventOccurrenceEntity
 import kotlin.test.*
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

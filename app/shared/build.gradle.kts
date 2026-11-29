@@ -17,10 +17,10 @@ abstract class GenerateAppVersion : DefaultTask() {
 
     @TaskAction
     fun generate() {
-        val source = outputDirectory.get().file("com/mkulikov/taskb/AppVersion.kt").asFile
+        val source = outputDirectory.get().file("com/allintheplan/AppVersion.kt").asFile
         source.parentFile.mkdirs()
         source.writeText(
-            "package com.mkulikov.taskb\n\n" +
+            "package com.allintheplan\n\n" +
                 "internal object AppVersion { const val value = \"${applicationVersion.get()}\" }\n"
         )
     }
@@ -28,7 +28,7 @@ abstract class GenerateAppVersion : DefaultTask() {
 
 val generateAppVersion = tasks.register<GenerateAppVersion>("generateAppVersion") {
     applicationVersion.set(project.version.toString())
-    outputDirectory.set(layout.buildDirectory.dir("generated/appVersion/kotlin"))
+    outputDirectory.set(layout.buildDirectory.dir("generated/sources/appVersion/commonMain/kotlin"))
 }
 
 kotlin {
@@ -50,7 +50,7 @@ kotlin {
         browser()
     }
     android {
-        namespace = "com.mkulikov.taskb.app.shared"
+        namespace = "com.allintheplan.app.shared"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         compilerOptions {
@@ -111,5 +111,5 @@ dependencies {
 }
 
 compose.resources {
-    packageOfResClass = "com.mkulikov.taskb.app.shared.resources"
+    packageOfResClass = "com.allintheplan.app.shared.resources"
 }

@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar
+package com.allintheplan.feature.calendar.screen.calendar
 
-import com.mkulikov.taskb.feature.item.api.model.Task
-import com.mkulikov.taskb.feature.item.api.model.TaskFilter
+import com.allintheplan.feature.item.api.model.Task
+import com.allintheplan.feature.item.api.model.TaskFilter
 
 // Persisted group IDs are positive. Null means no group filter.
 internal const val noGroupFilterId = 0

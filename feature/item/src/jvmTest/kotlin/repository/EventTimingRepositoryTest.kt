@@ -1,15 +1,15 @@
-package com.mkulikov.taskb.feature.item.repository
+package com.allintheplan.feature.item.repository
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.feature.group.api.database.GroupEntity
-import com.mkulikov.taskb.feature.item.api.database.EventEntity
-import com.mkulikov.taskb.feature.item.api.database.EventOccurrenceEntity
-import com.mkulikov.taskb.feature.item.api.database.EventScheduleEntity
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.RecurrenceFrequency
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.feature.group.api.database.GroupEntity
+import com.allintheplan.feature.item.api.database.EventEntity
+import com.allintheplan.feature.item.api.database.EventOccurrenceEntity
+import com.allintheplan.feature.item.api.database.EventScheduleEntity
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.ItemChangeScope
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.RecurrenceFrequency
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

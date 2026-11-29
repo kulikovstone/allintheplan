@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -28,11 +28,11 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
@@ -50,9 +50,9 @@ internal fun calendarSidebarTaskTitleGap(task: CalendarItem) = if (task.isRecurr
 @Composable
 internal fun calendarTaskTitleStyle(dense: Boolean): TextStyle {
     return (if (dense) {
-        TaskBTheme.typography.button.copy(lineHeight = 17.sp)
+        AppTheme.typography.button.copy(lineHeight = 17.sp)
     } else {
-        TaskBTheme.typography.body.copy(lineHeight = 18.sp)
+        AppTheme.typography.body.copy(lineHeight = 18.sp)
     })
         .copy(
             lineHeightStyle = LineHeightStyle(
@@ -64,7 +64,7 @@ internal fun calendarTaskTitleStyle(dense: Boolean): TextStyle {
 
 @Composable
 internal fun CalendarTaskTitle(text: String, isCompleted: Boolean, style: TextStyle, modifier: Modifier = Modifier) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     Text(
         text = text,
         modifier = modifier,
@@ -144,7 +144,7 @@ internal fun CalendarTaskRow(
         if (task.isCompleted) Res.string.mark_incomplete else Res.string.complete_task,
         task.name,
     )
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val lineHeightStyle = LineHeightStyle(
         alignment = LineHeightStyle.Alignment.Center,
@@ -198,7 +198,7 @@ internal fun CalendarTaskRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = if (task.isCompleted) TaskBIcons.Checked else TaskBIcons.Unchecked,
+                    imageVector = if (task.isCompleted) AppIcons.Checked else AppIcons.Unchecked,
                     contentDescription = null,
                     tint = if (dense && group != null) {
                         group.color.color
@@ -250,7 +250,7 @@ internal fun CalendarTaskRow(
                             text = task.description,
                             modifier = openTaskModifier,
                             color = colors.muted,
-                            style = TaskBTheme.typography.small.copy(lineHeightStyle = lineHeightStyle),
+                            style = AppTheme.typography.small.copy(lineHeightStyle = lineHeightStyle),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -261,7 +261,7 @@ internal fun CalendarTaskRow(
                         group = group,
                         enabled = enabled,
                         onFilterByGroup = onFilterByGroup,
-                        style = TaskBTheme.typography.small.copy(lineHeightStyle = lineHeightStyle),
+                        style = AppTheme.typography.small.copy(lineHeightStyle = lineHeightStyle),
                     )
                 }
             }

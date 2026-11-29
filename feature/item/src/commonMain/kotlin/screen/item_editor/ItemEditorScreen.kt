@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor
+package com.allintheplan.feature.item.screen.item_editor
 
 import androidx.compose.runtime.Composable
-import com.mkulikov.taskb.feature.item.screen.item_editor.desktop.ItemEditorDesktopScreen
-import com.mkulikov.taskb.ui.layout.DeviceLayout
+import com.allintheplan.feature.item.screen.item_editor.desktop.ItemEditorDesktopScreen
+import com.allintheplan.ui.layout.DeviceLayout
 
 @Composable
 internal fun ItemEditorScreen(

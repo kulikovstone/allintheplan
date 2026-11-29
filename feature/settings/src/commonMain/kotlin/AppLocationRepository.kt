@@ -1,10 +1,10 @@
-package com.mkulikov.taskb.feature.settings
+package com.allintheplan.feature.settings
 
-import com.mkulikov.taskb.feature.settings.api.database.ApplicationSetting
-import com.mkulikov.taskb.feature.settings.api.database.IAppSettingsDao
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
-import com.mkulikov.taskb.feature.settings.api.repository.IAppLocationRepository
-import com.mkulikov.taskb.feature.settings.network.OpenMeteoGeocodingApi
+import com.allintheplan.feature.settings.api.database.ApplicationSetting
+import com.allintheplan.feature.settings.api.database.IAppSettingsDao
+import com.allintheplan.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.repository.IAppLocationRepository
+import com.allintheplan.feature.settings.network.OpenMeteoGeocodingApi
 import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred

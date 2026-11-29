@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.group.screen.group_selection
+package com.allintheplan.feature.group.screen.group_selection
 
 import androidx.compose.foundation.text.input.TextFieldState
-import com.mkulikov.taskb.feature.group.api.GroupSelectionResult
-import com.mkulikov.taskb.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.GroupSelectionResult
+import com.allintheplan.feature.group.api.model.Group
 import org.jetbrains.compose.resources.StringResource
 
 internal data class GroupSelectionState(

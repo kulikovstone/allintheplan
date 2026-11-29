@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar
+package com.allintheplan.feature.calendar.screen.calendar
 
 import androidx.compose.runtime.Composable
-import com.mkulikov.taskb.feature.calendar.screen.calendar.desktop.CalendarDesktopScreen
-import com.mkulikov.taskb.feature.item.api.ItemEditorRoute
-import com.mkulikov.taskb.ui.layout.DeviceLayout
+import com.allintheplan.feature.calendar.screen.calendar.desktop.CalendarDesktopScreen
+import com.allintheplan.feature.item.api.ItemEditorRoute
+import com.allintheplan.ui.layout.DeviceLayout
 
 @Composable
 internal fun CalendarScreen(

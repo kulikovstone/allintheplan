@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -17,19 +17,19 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.calendar.screen.calendar.countTasksByGroup
-import com.mkulikov.taskb.feature.calendar.screen.calendar.directoryTasks
-import com.mkulikov.taskb.feature.calendar.screen.calendar.noGroupFilterId
-import com.mkulikov.taskb.feature.item.api.ItemEditorRoute
-import com.mkulikov.taskb.feature.item.api.model.TaskFilter
-import com.mkulikov.taskb.ui.component.TaskBLoadError
-import com.mkulikov.taskb.ui.dialog.TaskBConfirmationDialog
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
+import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
+import com.allintheplan.feature.calendar.screen.calendar.CalendarState
+import com.allintheplan.feature.calendar.screen.calendar.countTasksByGroup
+import com.allintheplan.feature.calendar.screen.calendar.directoryTasks
+import com.allintheplan.feature.calendar.screen.calendar.noGroupFilterId
+import com.allintheplan.feature.item.api.ItemEditorRoute
+import com.allintheplan.feature.item.api.model.TaskFilter
+import com.allintheplan.ui.component.AppLoadError
+import com.allintheplan.ui.dialog.AppConfirmationDialog
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.stringResource
@@ -114,7 +114,7 @@ internal fun CalendarDesktopScreen(
                 },
             ) {
                 if (state.loadError != null) {
-                    TaskBLoadError(
+                    AppLoadError(
                         message = stringResource(resource = state.loadError),
                         onRetry = { onIntent(CalendarIntent.RetryLoad) },
                     )
@@ -148,8 +148,8 @@ internal fun CalendarDesktopScreen(
         val task = state.quickDeleteConfirmation
         val date = task?.dueDate
         if (task != null && date != null) {
-            val dateLabel = TaskBTheme.dates.dateWithYear.format(value = date)
-            TaskBConfirmationDialog(
+            val dateLabel = AppTheme.dates.dateWithYear.format(value = date)
+            AppConfirmationDialog(
                 title = stringResource(resource = Res.string.delete_task_occurrence),
                 message = stringResource(Res.string.delete_occurrence_message, task.name, dateLabel),
                 confirmText = stringResource(resource = Res.string.delete),
@@ -189,7 +189,7 @@ private fun CalendarTopBar(
     onOpenSettings: () -> Unit,
     besideSidebar: Boolean,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     Box(modifier = Modifier.fillMaxWidth().height(height = 70.dp)) {
         if (besideSidebar) {
             Spacer(modifier = Modifier.fillMaxHeight().width(width = 1.dp).background(color = colors.border))
@@ -205,9 +205,9 @@ private fun CalendarTopBar(
                 horizontalArrangement = Arrangement.spacedBy(space = 24.dp),
             ) {
                 Text(
-                    text = TaskBTheme.dates.monthWithYear.format(value = state.month),
+                    text = AppTheme.dates.monthWithYear.format(value = state.month),
                     modifier = Modifier.weight(weight = 1f, fill = false).padding(bottom = 4.dp),
-                    style = TaskBTheme.typography.display,
+                    style = AppTheme.typography.display,
                     color = colors.heading,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -216,14 +216,14 @@ private fun CalendarTopBar(
             }
             IconButton(onClick = onOpenGroups, modifier = Modifier.size(size = 48.dp)) {
                 Icon(
-                    imageVector = TaskBIcons.Folder,
+                    imageVector = AppIcons.Folder,
                     contentDescription = stringResource(resource = Res.string.groups),
                     tint = colors.accent,
                 )
             }
             IconButton(onClick = onOpenSettings, modifier = Modifier.size(size = 48.dp)) {
                 Icon(
-                    imageVector = TaskBIcons.Settings,
+                    imageVector = AppIcons.Settings,
                     contentDescription = stringResource(resource = Res.string.settings),
                     tint = colors.accent,
                 )
@@ -235,7 +235,7 @@ private fun CalendarTopBar(
 @Preview(name = "Calendar – selected day", widthDp = 1900, heightDp = 1180)
 @Composable
 private fun CalendarDesktopScreenPreview() {
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         val state = timedCalendarPreviewState()
         CalendarDesktopScreen(
             state = state.copy(taskList = state.tasks),

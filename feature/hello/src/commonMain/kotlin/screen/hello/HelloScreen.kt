@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.hello.screen.hello
+package com.allintheplan.feature.hello.screen.hello
 
 import androidx.compose.runtime.Composable
-import com.mkulikov.taskb.feature.hello.screen.hello.desktop.HelloDesktopScreen
-import com.mkulikov.taskb.ui.layout.DeviceLayout
+import com.allintheplan.feature.hello.screen.hello.desktop.HelloDesktopScreen
+import com.allintheplan.ui.layout.DeviceLayout
 
 @Composable
 internal fun HelloScreen(error: String? = null, onContinue: () -> Unit) {

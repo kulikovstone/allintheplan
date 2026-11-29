@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.holiday.network
+package com.allintheplan.feature.holiday.network
 
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.model.AppLocation
 
 internal data class HolidayLocation(val countryCode: String, val region: String?) {
     val key: String

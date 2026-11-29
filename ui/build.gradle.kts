@@ -1,5 +1,5 @@
 plugins {
-    id("taskb.compose.library")
+    id("allintheplan.compose.library")
 }
 
 kotlin {
@@ -20,5 +20,5 @@ kotlin {
 }
 
 compose.resources {
-    packageOfResClass = "com.mkulikov.taskb.ui.resources"
+    packageOfResClass = "com.allintheplan.ui.resources"
 }

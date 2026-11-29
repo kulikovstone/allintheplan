@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.utils.time
+package com.allintheplan.core.utils.time
 
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate

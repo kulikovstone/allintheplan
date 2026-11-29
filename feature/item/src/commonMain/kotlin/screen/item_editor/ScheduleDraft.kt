@@ -1,15 +1,15 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor
+package com.allintheplan.feature.item.screen.item_editor
 
 import androidx.compose.foundation.text.input.TextFieldState
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence.Companion.MAX_INTERVAL
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence.Companion.MAX_OCCURRENCE_COUNT
-import com.mkulikov.taskb.feature.item.api.model.ItemType
-import com.mkulikov.taskb.feature.item.api.model.eventEndDateTime
-import com.mkulikov.taskb.feature.item.api.recurrence.nextRecurrenceDates
-import com.mkulikov.taskb.feature.item.resources.*
-import com.mkulikov.taskb.ui.input.withTextIfChanged
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.ItemRecurrence.Companion.MAX_INTERVAL
+import com.allintheplan.feature.item.api.model.ItemRecurrence.Companion.MAX_OCCURRENCE_COUNT
+import com.allintheplan.feature.item.api.model.ItemType
+import com.allintheplan.feature.item.api.model.eventEndDateTime
+import com.allintheplan.feature.item.api.recurrence.nextRecurrenceDates
+import com.allintheplan.feature.item.resources.*
+import com.allintheplan.ui.input.withTextIfChanged
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime

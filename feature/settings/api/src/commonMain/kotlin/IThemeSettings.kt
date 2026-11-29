@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.settings.api
+package com.allintheplan.feature.settings.api
 
-import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
+import com.allintheplan.feature.settings.api.model.ThemeMode
 import kotlinx.coroutines.flow.StateFlow
 
 interface IThemeSettings {

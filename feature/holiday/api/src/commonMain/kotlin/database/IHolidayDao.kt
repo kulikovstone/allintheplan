@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.holiday.api.database
+package com.allintheplan.feature.holiday.api.database
 
 import androidx.room3.Dao
 import androidx.room3.Insert

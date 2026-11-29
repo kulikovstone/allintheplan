@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -26,17 +26,17 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarEventDuration
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarLastDate
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarMonthEventText
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarTimeLabel
-import com.mkulikov.taskb.feature.calendar.screen.calendar.isMultiDayCalendarEvent
-import com.mkulikov.taskb.feature.calendar.screen.calendar.isPastCalendarEntry
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.endDateTime
-import com.mkulikov.taskb.feature.item.api.model.startDateTime
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.screen.calendar.calendarEventDuration
+import com.allintheplan.feature.calendar.screen.calendar.calendarLastDate
+import com.allintheplan.feature.calendar.screen.calendar.calendarMonthEventText
+import com.allintheplan.feature.calendar.screen.calendar.calendarTimeLabel
+import com.allintheplan.feature.calendar.screen.calendar.isMultiDayCalendarEvent
+import com.allintheplan.feature.calendar.screen.calendar.isPastCalendarEntry
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.endDateTime
+import com.allintheplan.feature.item.api.model.startDateTime
+import com.allintheplan.ui.theme.AppTheme
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format.DateTimeFormat
@@ -60,7 +60,7 @@ internal fun CalendarEventRow(
     contentPadding: PaddingValues,
 ) {
     val hasTime = event.startDateTime != null
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val interaction = remember { MutableInteractionSource() }
     val subdued = event.isPastCalendarEntry(date = date.takeIf { dense }, now = now)
     val titleColor = if (subdued) colors.completedText else colors.text
@@ -130,7 +130,7 @@ internal fun CalendarEventRow(
                     Text(
                         text = calendarEventTimeRange(
                             task = event,
-                            dateFormat = TaskBTheme.dates.dayWithShortMonth,
+                            dateFormat = AppTheme.dates.dayWithShortMonth,
                             duration = calendarEventDuration(
                                 minutes = event.durationMinutes ?: Event.DEFAULT_DURATION_MINUTES,
                             ) { unit, count ->
@@ -141,7 +141,7 @@ internal fun CalendarEventRow(
                         ),
                         modifier = Modifier.fillMaxWidth().testTag(tag = "calendar-event-time-${event.key}"),
                         color = secondaryColor,
-                        style = TaskBTheme.typography.label.copy(lineHeightStyle = lineHeight),
+                        style = AppTheme.typography.label.copy(lineHeightStyle = lineHeight),
                         textDecoration = TextDecoration.None,
                     )
                 }
@@ -157,7 +157,7 @@ internal fun CalendarEventRow(
                     Text(
                         text = event.description,
                         color = colors.muted,
-                        style = TaskBTheme.typography.small.copy(lineHeightStyle = lineHeight),
+                        style = AppTheme.typography.small.copy(lineHeightStyle = lineHeight),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -166,7 +166,7 @@ internal fun CalendarEventRow(
                         group = group,
                         enabled = enabled,
                         onFilterByGroup = onFilterByGroup,
-                        style = TaskBTheme.typography.small.copy(lineHeightStyle = lineHeight),
+                        style = AppTheme.typography.small.copy(lineHeightStyle = lineHeight),
                     )
                 }
             }

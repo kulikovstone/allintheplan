@@ -1,5 +1,5 @@
 <resources>
-    <string name="taskb">TaskB</string>
+    <string name="app_name">All in the Plan</string>
     <string name="platform_planned">Support for this platform is planned.</string>
     <string name="settings_read_error">Couldn't read settings.</string>
 </resources>

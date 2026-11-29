@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.core.database.di
+package com.allintheplan.core.database.di
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.DatabasePaths
-import com.mkulikov.taskb.core.database.open
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.DatabasePaths
+import com.allintheplan.core.database.open
 import java.nio.file.Path
 import org.koin.core.module.Module
 

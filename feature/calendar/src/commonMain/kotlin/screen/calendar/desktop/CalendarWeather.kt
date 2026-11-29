@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -11,18 +11,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.weather.api.model.DailyWeather
-import com.mkulikov.taskb.feature.weather.api.model.WeatherCondition
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.weather.api.model.DailyWeather
+import com.allintheplan.feature.weather.api.model.WeatherCondition
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CalendarWeatherSummary(weather: DailyWeather, modifier: Modifier = Modifier) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val description = when (weather.condition) {
         WeatherCondition.Clear -> stringResource(resource = Res.string.clear_sky)
         WeatherCondition.PartlyCloudy -> stringResource(resource = Res.string.partly_cloudy)
@@ -36,16 +36,16 @@ internal fun CalendarWeatherSummary(weather: DailyWeather, modifier: Modifier = 
         WeatherCondition.Unknown -> stringResource(resource = Res.string.unknown_conditions)
     }
     val icon = when (weather.condition) {
-        WeatherCondition.Clear -> TaskBIcons.Sunny
-        WeatherCondition.PartlyCloudy -> TaskBIcons.PartlyCloudy
-        WeatherCondition.Cloudy -> TaskBIcons.Cloudy
-        WeatherCondition.Fog -> TaskBIcons.Fog
-        WeatherCondition.Drizzle -> TaskBIcons.Drizzle
-        WeatherCondition.Rain -> TaskBIcons.Rain
-        WeatherCondition.HeavyRain -> TaskBIcons.HeavyRain
-        WeatherCondition.Snow -> TaskBIcons.Snow
-        WeatherCondition.Thunderstorm -> TaskBIcons.Thunderstorm
-        WeatherCondition.Unknown -> TaskBIcons.UnknownWeather
+        WeatherCondition.Clear -> AppIcons.Sunny
+        WeatherCondition.PartlyCloudy -> AppIcons.PartlyCloudy
+        WeatherCondition.Cloudy -> AppIcons.Cloudy
+        WeatherCondition.Fog -> AppIcons.Fog
+        WeatherCondition.Drizzle -> AppIcons.Drizzle
+        WeatherCondition.Rain -> AppIcons.Rain
+        WeatherCondition.HeavyRain -> AppIcons.HeavyRain
+        WeatherCondition.Snow -> AppIcons.Snow
+        WeatherCondition.Thunderstorm -> AppIcons.Thunderstorm
+        WeatherCondition.Unknown -> AppIcons.UnknownWeather
     }
     val low = weather.minimumCelsius.roundToInt()
     val high = weather.maximumCelsius.roundToInt()
@@ -73,7 +73,7 @@ internal fun CalendarWeatherSummary(weather: DailyWeather, modifier: Modifier = 
             )
             Text(
                 text = temperature,
-                style = TaskBTheme.typography.small,
+                style = AppTheme.typography.small,
                 color = colors.muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

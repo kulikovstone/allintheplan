@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.settings.network
+package com.allintheplan.feature.settings.network
 
 internal class LocationClient : AutoCloseable {
     val client = createLocationHttpClient()

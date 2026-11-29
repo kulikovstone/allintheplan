@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.settings.api.model
+package com.allintheplan.feature.settings.api.model
 
 enum class ThemeMode {
     System,

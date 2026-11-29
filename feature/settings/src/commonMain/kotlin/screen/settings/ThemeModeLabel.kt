@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.settings.screen.settings
+package com.allintheplan.feature.settings.screen.settings
 
-import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
-import com.mkulikov.taskb.feature.settings.resources.*
+import com.allintheplan.feature.settings.api.model.ThemeMode
+import com.allintheplan.feature.settings.resources.*
 import org.jetbrains.compose.resources.StringResource
 
 internal val ThemeMode.labelResource: StringResource

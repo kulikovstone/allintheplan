@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.settings.api
+package com.allintheplan.feature.settings.api
 
 interface IItemGroupSettings {
     suspend fun rememberLastGroupEnabled(): Boolean

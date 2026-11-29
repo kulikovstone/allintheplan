@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.settings.network
+package com.allintheplan.feature.settings.network
 
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.model.AppLocation
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter

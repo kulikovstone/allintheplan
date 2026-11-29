@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.group.screen.group_editor
+package com.allintheplan.feature.group.screen.group_editor
 
 import androidx.compose.foundation.text.input.TextFieldState
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
-import com.mkulikov.taskb.feature.group.resources.*
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.model.GroupColor
+import com.allintheplan.feature.group.resources.*
 import org.jetbrains.compose.resources.StringResource
 
 internal data class GroupEditorState(

@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.weather.di
+package com.allintheplan.feature.weather.di
 
-import com.mkulikov.taskb.feature.weather.WeatherRepository
-import com.mkulikov.taskb.feature.weather.api.repository.IWeatherRepository
-import com.mkulikov.taskb.feature.weather.network.OpenMeteoApi
-import com.mkulikov.taskb.feature.weather.network.WeatherClient
+import com.allintheplan.feature.weather.WeatherRepository
+import com.allintheplan.feature.weather.api.repository.IWeatherRepository
+import com.allintheplan.feature.weather.network.OpenMeteoApi
+import com.allintheplan.feature.weather.network.WeatherClient
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import org.koin.dsl.onClose

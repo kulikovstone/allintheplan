@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.navigation
+package com.allintheplan.core.navigation
 
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow

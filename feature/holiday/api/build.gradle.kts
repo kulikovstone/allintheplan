@@ -1,4 +1,4 @@
-plugins { id("taskb.multiplatform.library") }
+plugins { id("allintheplan.multiplatform.library") }
 
 kotlin {
     sourceSets {

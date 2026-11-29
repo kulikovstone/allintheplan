@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.navigation
+package com.allintheplan.feature.group.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -7,21 +7,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.mkulikov.taskb.core.navigation.IAppNavigator
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.core.navigation.rememberNavEntryResource
-import com.mkulikov.taskb.feature.group.api.GroupEditorRoute
-import com.mkulikov.taskb.feature.group.api.GroupSelectionRoute
-import com.mkulikov.taskb.feature.group.api.GroupsRoute
-import com.mkulikov.taskb.feature.group.api.repository.IGroupRepository
-import com.mkulikov.taskb.feature.group.repository.GroupRepository
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorScreen
-import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorStore
-import com.mkulikov.taskb.feature.group.screen.group_selection.GroupSelectionScreen
-import com.mkulikov.taskb.feature.group.screen.group_selection.GroupSelectionStore
-import com.mkulikov.taskb.feature.group.screen.groups.GroupsScreen
-import com.mkulikov.taskb.feature.group.screen.groups.GroupsStore
+import com.allintheplan.core.navigation.IAppNavigator
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.core.navigation.rememberNavEntryResource
+import com.allintheplan.feature.group.api.GroupEditorRoute
+import com.allintheplan.feature.group.api.GroupSelectionRoute
+import com.allintheplan.feature.group.api.GroupsRoute
+import com.allintheplan.feature.group.api.repository.IGroupRepository
+import com.allintheplan.feature.group.repository.GroupRepository
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.group_editor.GroupEditorScreen
+import com.allintheplan.feature.group.screen.group_editor.GroupEditorStore
+import com.allintheplan.feature.group.screen.group_selection.GroupSelectionScreen
+import com.allintheplan.feature.group.screen.group_selection.GroupSelectionStore
+import com.allintheplan.feature.group.screen.groups.GroupsScreen
+import com.allintheplan.feature.group.screen.groups.GroupsStore
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 

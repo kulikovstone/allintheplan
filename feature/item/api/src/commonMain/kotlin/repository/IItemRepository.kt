@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.item.api.repository
+package com.allintheplan.feature.item.api.repository
 
-import com.mkulikov.taskb.feature.item.api.model.Item
-import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
-import com.mkulikov.taskb.feature.item.api.model.ItemOccurrenceId
+import com.allintheplan.feature.item.api.model.Item
+import com.allintheplan.feature.item.api.model.ItemChangeScope
+import com.allintheplan.feature.item.api.model.ItemOccurrenceId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalDate
 

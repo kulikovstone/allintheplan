@@ -1,5 +1,5 @@
 plugins {
-    id("taskb.multiplatform.library")
+    id("allintheplan.multiplatform.library")
 }
 
 kotlin {

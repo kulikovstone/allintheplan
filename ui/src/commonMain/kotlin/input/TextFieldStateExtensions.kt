@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.ui.input
+package com.allintheplan.ui.input
 
 import androidx.compose.foundation.text.input.TextFieldState
 

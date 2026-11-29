@@ -1,19 +1,19 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
+package com.allintheplan.feature.item.screen.item_editor.desktop
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
-import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
-import com.mkulikov.taskb.feature.item.api.model.ItemType
-import com.mkulikov.taskb.feature.item.resources.*
-import com.mkulikov.taskb.feature.item.screen.item_editor.EventSchedule
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorDialog
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorIntent
-import com.mkulikov.taskb.feature.item.screen.item_editor.ItemEditorState
-import com.mkulikov.taskb.ui.component.date_picker.TaskBDatePicker
-import com.mkulikov.taskb.ui.dialog.TaskBChoiceDialog
-import com.mkulikov.taskb.ui.dialog.TaskBConfirmationDialog
-import com.mkulikov.taskb.ui.dialog.TaskBDialogChoice
-import com.mkulikov.taskb.ui.dialog.TaskBMessageDialog
+import com.allintheplan.feature.item.api.model.ItemChangeScope
+import com.allintheplan.feature.item.api.model.ItemType
+import com.allintheplan.feature.item.resources.*
+import com.allintheplan.feature.item.screen.item_editor.EventSchedule
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorDialog
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorIntent
+import com.allintheplan.feature.item.screen.item_editor.ItemEditorState
+import com.allintheplan.ui.component.date_picker.AppDatePicker
+import com.allintheplan.ui.dialog.AppChoiceDialog
+import com.allintheplan.ui.dialog.AppConfirmationDialog
+import com.allintheplan.ui.dialog.AppDialogChoice
+import com.allintheplan.ui.dialog.AppMessageDialog
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -24,7 +24,7 @@ internal fun ItemEditorDialogs(
 ) {
     val event = state.schedule.details as? EventSchedule
     when (val dialog = state.dialog) {
-        ItemEditorDialog.ConfirmDelete -> TaskBConfirmationDialog(
+        ItemEditorDialog.ConfirmDelete -> AppConfirmationDialog(
             title = stringResource(
                 resource = if (state.type == ItemType.Task) {
                     Res.string.delete_item_task
@@ -37,7 +37,7 @@ internal fun ItemEditorDialogs(
             onConfirm = { onIntent(ItemEditorIntent.ConfirmDelete) },
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
         )
-        is ItemEditorDialog.Error -> TaskBMessageDialog(
+        is ItemEditorDialog.Error -> AppMessageDialog(
             title = stringResource(
                 resource = if (state.type == ItemType.Task) Res.string.type_task else Res.string.type_event,
             ),
@@ -45,21 +45,21 @@ internal fun ItemEditorDialogs(
         ) {
             onIntent(ItemEditorIntent.DismissDialog)
         }
-        ItemEditorDialog.DatePicker -> TaskBDatePicker(
+        ItemEditorDialog.DatePicker -> AppDatePicker(
             date = state.schedule.dueDate,
             today = state.today,
             onChoose = { date -> onIntent(ItemEditorIntent.DateChanged(date = date)) },
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
             availableHeight = availableHeight,
         )
-        ItemEditorDialog.RepeatEndDatePicker -> TaskBDatePicker(
+        ItemEditorDialog.RepeatEndDatePicker -> AppDatePicker(
             date = state.schedule.recurrence?.endDate,
             today = state.today,
             onChoose = { date -> onIntent(ItemEditorIntent.RepeatEndDateChanged(date = date)) },
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
             availableHeight = availableHeight,
         )
-        ItemEditorDialog.EventEndDatePicker -> TaskBDatePicker(
+        ItemEditorDialog.EventEndDatePicker -> AppDatePicker(
             date = event?.endDate,
             today = state.today,
             onChoose = { date -> onIntent(ItemEditorIntent.EventEndDateChanged(date = date)) },
@@ -80,7 +80,7 @@ internal fun ItemEditorDialogs(
             onConfirm = { time -> onIntent(ItemEditorIntent.EndTimeChanged(time = time)) },
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
         )
-        ItemEditorDialog.DeleteOccurrence -> TaskBChoiceDialog(
+        ItemEditorDialog.DeleteOccurrence -> AppChoiceDialog(
             title = stringResource(
                 resource = if (state.type == ItemType.Task) {
                     Res.string.delete_repeating_item_task
@@ -94,7 +94,7 @@ internal fun ItemEditorDialogs(
                 stringResource(resource = Res.string.delete_event_scope_message)
             },
             choices = listOf(
-                TaskBDialogChoice(
+                AppDialogChoice(
                     label = stringResource(resource = Res.string.only_this_event),
                     onClick = {
                         onIntent(
@@ -103,7 +103,7 @@ internal fun ItemEditorDialogs(
                     },
                     destructive = true,
                 ),
-                TaskBDialogChoice(
+                AppDialogChoice(
                     label = stringResource(resource = Res.string.this_and_following_events),
                     onClick = {
                         onIntent(
@@ -112,7 +112,7 @@ internal fun ItemEditorDialogs(
                     },
                     destructive = true,
                 ),
-                TaskBDialogChoice(
+                AppDialogChoice(
                     label = stringResource(
                         resource = if (event == null) {
                             Res.string.entire_task_and_all_events
@@ -128,7 +128,7 @@ internal fun ItemEditorDialogs(
             ),
             onDismiss = { onIntent(ItemEditorIntent.DismissDialog) },
         )
-        ItemEditorDialog.MoveOccurrence -> TaskBChoiceDialog(
+        ItemEditorDialog.MoveOccurrence -> AppChoiceDialog(
             title = stringResource(
                 resource = if (state.type == ItemType.Task) {
                     Res.string.move_repeating_item_task
@@ -142,13 +142,13 @@ internal fun ItemEditorDialogs(
                 stringResource(resource = Res.string.move_event_scope_message)
             },
             choices = listOf(
-                TaskBDialogChoice(
+                AppDialogChoice(
                     label = stringResource(resource = Res.string.only_this_event),
                     onClick = {
                         onIntent(ItemEditorIntent.SaveOccurrence(scope = ItemChangeScope.ThisOccurrence))
                     },
                 ),
-                TaskBDialogChoice(
+                AppDialogChoice(
                     label = stringResource(resource = Res.string.this_and_following_events),
                     onClick = {
                         onIntent(

@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.settings
+package com.allintheplan.feature.settings
 
 import androidx.room3.useReaderConnection
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.feature.settings.api.database.ApplicationSetting
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.feature.settings.api.database.ApplicationSetting
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
@@ -24,7 +24,7 @@ class AppSettingsTest {
 
     @BeforeTest
     fun createTemporaryDirectory() {
-        temporaryDirectory = java.nio.file.Files.createTempDirectory("taskb-database-test")
+        temporaryDirectory = java.nio.file.Files.createTempDirectory("allintheplan-database-test")
     }
 
     @AfterTest
@@ -35,7 +35,7 @@ class AppSettingsTest {
     }
 
     private val databaseFile
-        get() = temporaryDirectory.resolve("data/taskb.db")
+        get() = temporaryDirectory.resolve("data/allintheplan.db")
 
     @Test
     fun `closing before confirming welcome shows it again on the next launch`() {
@@ -101,7 +101,7 @@ class AppSettingsTest {
         runBlocking {
             val blockedConfig = Files.writeString(temporaryDirectory.resolve("config"), "existing")
 
-            withSettings(file = blockedConfig.resolve("taskb.db")) { settings ->
+            withSettings(file = blockedConfig.resolve("allintheplan.db")) { settings ->
                 val failure = assertFailsWith<InstanceCreationException> {
                     settings.markWelcomeShownIfNewer(version = "1.9")
                 }

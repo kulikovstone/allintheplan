@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.holiday.network
+package com.allintheplan.feature.holiday.network
 
 internal class HolidayClient : AutoCloseable {
     val client = createHolidayHttpClient()

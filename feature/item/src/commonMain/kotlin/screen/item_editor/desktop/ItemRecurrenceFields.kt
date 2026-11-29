@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor.desktop
+package com.allintheplan.feature.item.screen.item_editor.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,19 +18,19 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.core.utils.time.DateLabels
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence.Companion.MAX_INTERVAL
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence.Companion.MAX_OCCURRENCE_COUNT
-import com.mkulikov.taskb.feature.item.api.model.RecurrenceFrequency
-import com.mkulikov.taskb.feature.item.resources.*
-import com.mkulikov.taskb.feature.item.screen.item_editor.DEFAULT_REPEAT_COUNT
-import com.mkulikov.taskb.feature.item.screen.item_editor.ScheduleDraft
-import com.mkulikov.taskb.ui.button.TaskBSelectionButton
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.input.digitsOnlyInputTransformation
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.core.utils.time.DateLabels
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.ItemRecurrence.Companion.MAX_INTERVAL
+import com.allintheplan.feature.item.api.model.ItemRecurrence.Companion.MAX_OCCURRENCE_COUNT
+import com.allintheplan.feature.item.api.model.RecurrenceFrequency
+import com.allintheplan.feature.item.resources.*
+import com.allintheplan.feature.item.screen.item_editor.DEFAULT_REPEAT_COUNT
+import com.allintheplan.feature.item.screen.item_editor.ScheduleDraft
+import com.allintheplan.ui.button.AppSelectionButton
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.input.digitsOnlyInputTransformation
+import com.allintheplan.ui.theme.AppTheme
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.PluralStringResource
@@ -65,7 +65,7 @@ private val RecurrenceFrequency.frequencyResource: StringResource
 @Composable
 private fun ItemRecurrence.description(): String {
     val every = pluralStringResource(frequency.everyResource, interval, interval)
-    val dates = TaskBTheme.dates
+    val dates = AppTheme.dates
     return when (frequency) {
         RecurrenceFrequency.Daily -> every
         RecurrenceFrequency.Weekly -> {
@@ -102,14 +102,14 @@ internal fun ItemRepeatPattern(
         Text(
             text = stringResource(resource = Res.string.repeat),
             modifier = Modifier.height(height = 18.dp),
-            style = TaskBTheme.typography.label,
-            color = TaskBTheme.colors.text,
+            style = AppTheme.typography.label,
+            color = AppTheme.colors.text,
         )
         Spacer(modifier = Modifier.height(height = 8.dp))
         ItemSelectionField(
             label = rule?.description() ?: stringResource(resource = Res.string.does_not_repeat),
-            icon = TaskBIcons.Repeat,
-            tint = TaskBTheme.colors.muted,
+            icon = AppIcons.Repeat,
+            tint = AppTheme.colors.muted,
             placeholder = rule == null,
             description = stringResource(resource = Res.string.choose_repeat_pattern),
             enabled = enabled,
@@ -125,7 +125,7 @@ internal fun ItemRepeatPattern(
                     horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
                 ) {
                     RecurrenceFrequency.entries.forEach { frequency ->
-                        TaskBSelectionButton(
+                        AppSelectionButton(
                             label = stringResource(resource = frequency.frequencyResource),
                             selected = rule.frequency == frequency,
                             onClick = {
@@ -151,8 +151,8 @@ internal fun ItemRepeatPattern(
                     Text(
                         text = stringResource(resource = Res.string.every),
                         modifier = Modifier.width(width = 46.dp),
-                        style = TaskBTheme.typography.body,
-                        color = TaskBTheme.colors.text,
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.text,
                     )
                     RepeatNumber(
                         state = state.repeatInterval,
@@ -162,8 +162,8 @@ internal fun ItemRepeatPattern(
                     )
                     Text(
                         text = pluralStringResource(resource = rule.frequency.periodResource, quantity = rule.interval),
-                        style = TaskBTheme.typography.body,
-                        color = TaskBTheme.colors.text,
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.text,
                     )
                 }
             }
@@ -188,8 +188,8 @@ internal fun ItemRepeatOn(
             Text(
                 text = stringResource(resource = Res.string.repeat_on),
                 modifier = Modifier.height(height = 18.dp),
-                style = TaskBTheme.typography.label,
-                color = TaskBTheme.colors.text,
+                style = AppTheme.typography.label,
+                color = AppTheme.colors.text,
             )
             Spacer(modifier = Modifier.height(height = 8.dp))
         }
@@ -198,16 +198,16 @@ internal fun ItemRepeatOn(
                 RecurrenceFrequency.Weekly -> Column(verticalArrangement = Arrangement.spacedBy(space = 8.dp)) {
                     Text(
                         text = stringResource(resource = Res.string.repeat_on),
-                        style = TaskBTheme.typography.label,
-                        color = TaskBTheme.colors.text,
+                        style = AppTheme.typography.label,
+                        color = AppTheme.colors.text,
                     )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(space = if (wide) 8.dp else 4.dp),
                     ) {
                         DayOfWeek.entries.forEach { day ->
-                            TaskBSelectionButton(
-                                label = TaskBTheme.dates.shortWeekdays.names[day.ordinal],
+                            AppSelectionButton(
+                                label = AppTheme.dates.shortWeekdays.names[day.ordinal],
                                 selected = day in rule.weekdays,
                                 onClick = {
                                     val next = if (day in rule.weekdays) {
@@ -233,8 +233,8 @@ internal fun ItemRepeatOn(
                         Text(
                             text = stringResource(resource = Res.string.on),
                             modifier = Modifier.width(width = 46.dp),
-                            style = TaskBTheme.typography.body,
-                            color = TaskBTheme.colors.text,
+                            style = AppTheme.typography.body,
+                            color = AppTheme.colors.text,
                         )
                         if (rule.frequency == RecurrenceFrequency.Yearly)
                             RepeatMonth(
@@ -253,15 +253,15 @@ internal fun ItemRepeatOn(
                         if (rule.frequency == RecurrenceFrequency.Monthly)
                             Text(
                                 text = stringResource(resource = Res.string.of_the_month),
-                                style = TaskBTheme.typography.body,
-                                color = TaskBTheme.colors.text,
+                                style = AppTheme.typography.body,
+                                color = AppTheme.colors.text,
                             )
                     }
                     if (rule.dayOfMonth > 28)
                         Text(
                             text = stringResource(resource = Res.string.repeat_missing_date_hint),
-                            style = TaskBTheme.typography.small,
-                            color = TaskBTheme.colors.muted,
+                            style = AppTheme.typography.small,
+                            color = AppTheme.colors.muted,
                         )
                 }
                 RecurrenceFrequency.Daily -> Unit
@@ -273,15 +273,15 @@ internal fun ItemRepeatOn(
                 } else {
                     stringResource(
                         Res.string.upcoming,
-                        upcomingLabel(dates = dates, frequency = rule.frequency, labels = TaskBTheme.dates),
+                        upcomingLabel(dates = dates, frequency = rule.frequency, labels = AppTheme.dates),
                     )
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(color = TaskBTheme.colors.selected, shape = RoundedCornerShape(size = 8.dp))
+                    .background(color = AppTheme.colors.selected, shape = RoundedCornerShape(size = 8.dp))
                     .padding(all = 12.dp),
-                style = TaskBTheme.typography.small,
-                color = TaskBTheme.colors.secondary,
+                style = AppTheme.typography.small,
+                color = AppTheme.colors.secondary,
             )
         }
         state.recurrenceError?.let { message ->
@@ -291,8 +291,8 @@ internal fun ItemRepeatOn(
                     Res.string.invalid_repeat_count -> stringResource(message, MAX_OCCURRENCE_COUNT)
                     else -> stringResource(resource = message)
                 },
-                style = TaskBTheme.typography.small,
-                color = TaskBTheme.colors.danger,
+                style = AppTheme.typography.small,
+                color = AppTheme.colors.danger,
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
@@ -313,8 +313,8 @@ internal fun ItemRepeatEnd(
         Text(
             text = stringResource(resource = Res.string.repeat_ends),
             modifier = Modifier.height(height = 18.dp),
-            style = TaskBTheme.typography.label,
-            color = TaskBTheme.colors.text,
+            style = AppTheme.typography.label,
+            color = AppTheme.colors.text,
         )
         Spacer(modifier = Modifier.height(height = 8.dp))
         val end = when {
@@ -328,7 +328,7 @@ internal fun ItemRepeatEnd(
                 Res.string.repeat_end_on_date,
                 Res.string.repeat_end_after,
             ).forEach { label ->
-                TaskBSelectionButton(
+                AppSelectionButton(
                     label = stringResource(resource = label),
                     selected = end == label,
                     onClick = {
@@ -352,9 +352,9 @@ internal fun ItemRepeatEnd(
         if (endDate != null) {
             Spacer(modifier = Modifier.height(height = 8.dp))
             ItemSelectionField(
-                label = TaskBTheme.dates.dateWithYear.format(value = endDate),
-                icon = TaskBIcons.Calendar,
-                tint = TaskBTheme.colors.muted,
+                label = AppTheme.dates.dateWithYear.format(value = endDate),
+                icon = AppIcons.Calendar,
+                tint = AppTheme.colors.muted,
                 placeholder = false,
                 description = stringResource(resource = Res.string.choose_repeat_end_date),
                 enabled = enabled,
@@ -376,14 +376,14 @@ internal fun ItemRepeatEnd(
                 )
                 Text(
                     text = stringResource(resource = Res.string.occurrences),
-                    style = TaskBTheme.typography.body,
-                    color = TaskBTheme.colors.text,
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.text,
                 )
             }
             Text(
                 text = stringResource(resource = Res.string.repeat_includes_first),
-                style = TaskBTheme.typography.small,
-                color = TaskBTheme.colors.muted,
+                style = AppTheme.typography.small,
+                color = AppTheme.colors.muted,
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
@@ -393,7 +393,7 @@ internal fun ItemRepeatEnd(
 @Composable
 private fun RepeatNumber(state: TextFieldState, description: String, maxLength: Int, enabled: Boolean) {
     val transformation = remember(key1 = maxLength) { digitsOnlyInputTransformation(maxLength = maxLength) }
-    TaskBTextField(
+    AppTextField(
         state = state,
         description = description,
         modifier = Modifier.width(width = 72.dp),
@@ -414,28 +414,28 @@ private fun RepeatMonth(month: Int, enabled: Boolean, onChoose: (Int) -> Unit, m
                 .fillMaxWidth()
                 .height(height = 44.dp)
                 .clip(shape = shape)
-                .border(width = 1.dp, color = TaskBTheme.colors.border, shape = shape)
+                .border(width = 1.dp, color = AppTheme.colors.border, shape = shape)
                 .clickable(enabled = enabled, role = Role.Button) { open = true }
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = TaskBTheme.dates.months.names[month - 1],
+                text = AppTheme.dates.months.names[month - 1],
                 modifier = Modifier.weight(weight = 1f),
-                style = TaskBTheme.typography.body,
-                color = TaskBTheme.colors.text,
+                style = AppTheme.typography.body,
+                color = AppTheme.colors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Icon(
-                imageVector = TaskBIcons.ChevronRight,
+                imageVector = AppIcons.ChevronRight,
                 contentDescription = null,
                 modifier = Modifier.size(size = 18.dp),
-                tint = TaskBTheme.colors.muted,
+                tint = AppTheme.colors.muted,
             )
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            TaskBTheme.dates.months.names.forEachIndexed { index, name ->
+            AppTheme.dates.months.names.forEachIndexed { index, name ->
                 DropdownMenuItem(
                     onClick = {
                         open = false

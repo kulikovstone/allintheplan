@@ -1,5 +1,5 @@
 <resources>
-    <string name="welcome_title">Welcome to TaskB</string>
+    <string name="welcome_title">Welcome to\nAll in the Plan</string>
     <string name="welcome_description">Plan your day with all your tasks\nand events in one place.</string>
     <string name="welcome_get_started">Get started</string>
 </resources>

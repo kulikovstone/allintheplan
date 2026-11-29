@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,15 +27,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.countTasksByGroup
-import com.mkulikov.taskb.feature.calendar.screen.calendar.labelResource
-import com.mkulikov.taskb.feature.calendar.screen.calendar.noGroupFilterId
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.item.api.model.TaskFilter
-import com.mkulikov.taskb.ui.dialog.TaskBDialog
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.countTasksByGroup
+import com.allintheplan.feature.calendar.screen.calendar.labelResource
+import com.allintheplan.feature.calendar.screen.calendar.noGroupFilterId
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.item.api.model.TaskFilter
+import com.allintheplan.ui.dialog.AppDialog
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 private val mainFilters = listOf(
@@ -55,7 +55,7 @@ internal fun CalendarFiltersDialog(
     onDismiss: () -> Unit,
     onApply: (TaskFilter?, Int?) -> Unit,
 ) {
-    TaskBDialog(onDismissRequest = onDismiss) {
+    AppDialog(onDismissRequest = onDismiss) {
         CalendarFiltersPanel(
             groups = groups,
             groupCounts = groupCounts,
@@ -80,7 +80,7 @@ private fun CalendarFiltersPanel(
 ) {
     var draftFilter by rememberSaveable { mutableStateOf(value = filter) }
     var draftGroup by rememberSaveable { mutableStateOf(value = groupId) }
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     Surface(
         modifier = modifier
             .widthIn(max = 800.dp)
@@ -101,11 +101,11 @@ private fun CalendarFiltersPanel(
                     text = stringResource(resource = Res.string.filters),
                     modifier = Modifier.weight(weight = 1f),
                     color = colors.heading,
-                    style = TaskBTheme.typography.title,
+                    style = AppTheme.typography.title,
                 )
                 IconButton(onClick = onDismiss, modifier = Modifier.size(size = 48.dp)) {
                     Icon(
-                        imageVector = TaskBIcons.Clear,
+                        imageVector = AppIcons.Clear,
                         contentDescription = stringResource(resource = Res.string.close_filters),
                         tint = colors.muted,
                     )
@@ -159,7 +159,7 @@ private fun CalendarFiltersPanel(
                     contentColor = colors.onAction,
                 ),
             ) {
-                Text(text = stringResource(resource = Res.string.apply), style = TaskBTheme.typography.button)
+                Text(text = stringResource(resource = Res.string.apply), style = AppTheme.typography.button)
             }
         }
     }
@@ -171,8 +171,8 @@ private fun FilterSection(title: String, content: @Composable FlowRowScope.() ->
         Text(
             text = title,
             modifier = Modifier.height(height = 24.dp).wrapContentHeight(),
-            color = TaskBTheme.colors.heading,
-            style = TaskBTheme.typography.section,
+            color = AppTheme.colors.heading,
+            style = AppTheme.typography.section,
         )
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -191,7 +191,7 @@ private fun FilterOption(
     count: Int? = null,
     onToggle: (Boolean) -> Unit,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val shape = RoundedCornerShape(size = 8.dp)
     val fill = if (selected) {
         Modifier.background(color = colors.selected)
@@ -210,7 +210,7 @@ private fun FilterOption(
     ) {
         if (groupTint != null) {
             Icon(
-                imageVector = TaskBIcons.FolderFilled,
+                imageVector = AppIcons.FolderFilled,
                 contentDescription = null,
                 tint = groupTint,
                 modifier = Modifier.size(size = 14.dp),
@@ -219,17 +219,17 @@ private fun FilterOption(
         Text(
             text = label,
             color = if (selected) colors.accent else colors.text,
-            style = TaskBTheme.typography.body,
+            style = AppTheme.typography.body,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(weight = 1f, fill = false),
         )
         if (count != null) {
-            Text(text = count.toString(), color = colors.muted, style = TaskBTheme.typography.small)
+            Text(text = count.toString(), color = colors.muted, style = AppTheme.typography.small)
         }
         if (selected) {
             Icon(
-                imageVector = TaskBIcons.Done,
+                imageVector = AppIcons.Done,
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = Modifier.size(size = 24.dp),
@@ -241,7 +241,7 @@ private fun FilterOption(
 @Preview(name = "Calendar – filters", widthDp = 800, heightDp = 404)
 @Composable
 private fun CalendarFiltersPreview() {
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         val state = timedCalendarPreviewState()
         CalendarFiltersPanel(
             groups = state.groups,

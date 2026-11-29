@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.item.component
+package com.allintheplan.feature.item.component
 
-import com.mkulikov.taskb.core.utils.time.DateLabels
+import com.allintheplan.core.utils.time.DateLabels
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.datetime.LocalDate

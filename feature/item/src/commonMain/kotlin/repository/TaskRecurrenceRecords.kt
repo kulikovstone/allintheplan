@@ -1,13 +1,13 @@
-package com.mkulikov.taskb.feature.item.repository
+package com.allintheplan.feature.item.repository
 
-import com.mkulikov.taskb.feature.item.api.database.TaskOccurrenceEntity
-import com.mkulikov.taskb.feature.item.api.database.TaskRecord
-import com.mkulikov.taskb.feature.item.api.database.TaskScheduleEntity
-import com.mkulikov.taskb.feature.item.api.model.ItemOccurrenceId
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.RecurrenceFrequency
-import com.mkulikov.taskb.feature.item.api.model.Task
-import com.mkulikov.taskb.feature.item.api.recurrence.recurrenceDates
+import com.allintheplan.feature.item.api.database.TaskOccurrenceEntity
+import com.allintheplan.feature.item.api.database.TaskRecord
+import com.allintheplan.feature.item.api.database.TaskScheduleEntity
+import com.allintheplan.feature.item.api.model.ItemOccurrenceId
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.RecurrenceFrequency
+import com.allintheplan.feature.item.api.model.Task
+import com.allintheplan.feature.item.api.recurrence.recurrenceDates
 import kotlin.time.Instant
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate

@@ -1,20 +1,20 @@
-package com.mkulikov.taskb.feature.calendar.navigation
+package com.allintheplan.feature.calendar.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.mkulikov.taskb.core.navigation.IAppNavigator
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.core.navigation.rememberNavEntryResource
-import com.mkulikov.taskb.feature.calendar.api.CalendarRoute
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarScreen
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarStore
-import com.mkulikov.taskb.feature.group.api.GroupsRoute
-import com.mkulikov.taskb.feature.item.api.ItemEditorRoute
-import com.mkulikov.taskb.feature.settings.api.SettingsRoute
+import com.allintheplan.core.navigation.IAppNavigator
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.core.navigation.rememberNavEntryResource
+import com.allintheplan.feature.calendar.api.CalendarRoute
+import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
+import com.allintheplan.feature.calendar.screen.calendar.CalendarScreen
+import com.allintheplan.feature.calendar.screen.calendar.CalendarStore
+import com.allintheplan.feature.group.api.GroupsRoute
+import com.allintheplan.feature.item.api.ItemEditorRoute
+import com.allintheplan.feature.settings.api.SettingsRoute
 import org.koin.compose.getKoin
 
 internal class CalendarNavEntry : INavEntry {

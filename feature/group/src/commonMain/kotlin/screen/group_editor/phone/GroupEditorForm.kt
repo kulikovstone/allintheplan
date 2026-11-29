@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.group_editor.phone
+package com.allintheplan.feature.group.screen.group_editor.phone
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -11,26 +11,26 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorActions
-import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorState
-import com.mkulikov.taskb.ui.component.TaskBLoadError
-import com.mkulikov.taskb.ui.component.TaskBLoading
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.group_editor.GroupEditorActions
+import com.allintheplan.feature.group.screen.group_editor.GroupEditorState
+import com.allintheplan.ui.component.AppLoadError
+import com.allintheplan.ui.component.AppLoading
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupEditorForm(
     state: GroupEditorState,
-    colors: TaskBColors,
+    colors: AppColors,
     actions: GroupEditorActions,
     modifier: Modifier,
 ) {
     when {
-        state.isLoading -> TaskBLoading(modifier = modifier)
-        state.loadError != null -> TaskBLoadError(
+        state.isLoading -> AppLoading(modifier = modifier)
+        state.loadError != null -> AppLoadError(
             message = stringResource(resource = state.loadError),
             onRetry = actions::retryLoad,
             modifier = modifier,
@@ -47,11 +47,11 @@ internal fun GroupEditorForm(
             Text(
                 text = stringResource(resource = Res.string.group_name),
                 modifier = Modifier.height(height = 18.dp),
-                style = TaskBTheme.typography.label,
+                style = AppTheme.typography.label,
                 color = colors.text,
             )
             Spacer(modifier = Modifier.height(height = 8.dp))
-            TaskBTextField(
+            AppTextField(
                 state = state.name,
                 description = stringResource(resource = Res.string.group_name),
                 placeholder = stringResource(resource = Res.string.enter_group_name),
@@ -70,7 +70,7 @@ internal fun GroupEditorForm(
             if (state.isWriting)
                 Text(
                     text = stringResource(resource = if (state.isDeleting) Res.string.deleting else Res.string.saving),
-                    style = TaskBTheme.typography.small,
+                    style = AppTheme.typography.small,
                     color = colors.muted,
                 )
         }

@@ -1,4 +1,4 @@
-rootProject.name = "taskb_kmp"
+rootProject.name = "allintheplan"
 
 pluginManagement {
     includeBuild("build-logic")

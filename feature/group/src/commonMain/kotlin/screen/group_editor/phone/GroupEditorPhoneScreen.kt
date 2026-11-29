@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.group_editor.phone
+package com.allintheplan.feature.group.screen.group_editor.phone
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,25 +11,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorActions
-import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorState
-import com.mkulikov.taskb.ui.component.TaskBTopAppBar
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.group_editor.GroupEditorActions
+import com.allintheplan.feature.group.screen.group_editor.GroupEditorState
+import com.allintheplan.ui.component.AppTopAppBar
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupEditorPhoneScreen(
     state: GroupEditorState,
-    colors: TaskBColors,
+    colors: AppColors,
     actions: GroupEditorActions,
     onBack: () -> Unit,
 ) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            TaskBTopAppBar(
+            AppTopAppBar(
                 title = stringResource(resource = if (state.isNew) Res.string.new_group else Res.string.edit_group),
                 onBack = onBack,
                 backEnabled = !state.isWriting,
@@ -38,7 +38,7 @@ internal fun GroupEditorPhoneScreen(
                 if (!state.isNew) {
                     IconButton(onClick = actions::requestDelete, enabled = state.canDelete) {
                         Icon(
-                            imageVector = TaskBIcons.Delete,
+                            imageVector = AppIcons.Delete,
                             contentDescription = stringResource(resource = Res.string.delete_group),
                             tint = if (state.canDelete) colors.danger else colors.muted.copy(alpha = 0.5f),
                         )
@@ -46,7 +46,7 @@ internal fun GroupEditorPhoneScreen(
                 }
                 IconButton(onClick = actions::save, enabled = state.canSave) {
                     Icon(
-                        imageVector = TaskBIcons.Done,
+                        imageVector = AppIcons.Done,
                         contentDescription = stringResource(resource = Res.string.save_group),
                         tint = if (state.canSave) colors.accent else colors.muted.copy(alpha = 0.5f),
                     )
@@ -67,10 +67,10 @@ internal fun GroupEditorPhoneScreen(
 @Composable
 private fun GroupEditorPhonePreview() {
     val state = remember { GroupEditorState(isNew = true) }
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         GroupEditorPhoneScreen(
             state = state,
-            colors = TaskBTheme.colors,
+            colors = AppTheme.colors,
             actions = GroupEditorActions(onIntent = {}),
             onBack = {},
         )

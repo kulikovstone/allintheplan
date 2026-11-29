@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar
+package com.allintheplan.feature.calendar.screen.calendar
 
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.item.api.model.TaskFilter
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.item.api.model.TaskFilter
 import org.jetbrains.compose.resources.StringResource
 
 internal val TaskFilter.labelResource: StringResource

@@ -1,4 +1,4 @@
-import com.mkulikov.buildlogic.TaskBVersion
+import com.allintheplan.buildlogic.ProjectVersion
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -21,14 +21,14 @@ dependencies {
 }
 
 android {
-    namespace = "com.mkulikov.taskb"
+    namespace = "com.allintheplan"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.mkulikov.taskb"
+        applicationId = "com.allintheplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = rootProject.extensions.getByType<TaskBVersion>().androidVersionCode
+        versionCode = rootProject.extensions.getByType<ProjectVersion>().androidVersionCode
         versionName = project.version.toString()
     }
     packaging {

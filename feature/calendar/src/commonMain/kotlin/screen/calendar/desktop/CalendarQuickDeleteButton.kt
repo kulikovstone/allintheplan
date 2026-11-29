@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.Icon
@@ -12,11 +12,11 @@ import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
-import com.mkulikov.taskb.feature.item.api.model.Task
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
+import com.allintheplan.feature.item.api.model.Task
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 private val quickDeleteButtonSize = 24.dp
@@ -49,9 +49,9 @@ internal fun CalendarQuickDeleteButton(
             modifier = modifier.size(size = quickDeleteButtonSize),
         ) {
             Icon(
-                imageVector = TaskBIcons.Delete,
+                imageVector = AppIcons.Delete,
                 contentDescription = stringResource(Res.string.delete_occurrence, taskName),
-                tint = TaskBTheme.colors.danger,
+                tint = AppTheme.colors.danger,
                 modifier = Modifier.size(size = 20.dp),
             )
         }

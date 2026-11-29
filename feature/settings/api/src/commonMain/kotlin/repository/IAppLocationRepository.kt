@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.settings.api.repository
+package com.allintheplan.feature.settings.api.repository
 
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.model.AppLocation
 import kotlinx.coroutines.flow.Flow
 
 interface IAppLocationRepository {

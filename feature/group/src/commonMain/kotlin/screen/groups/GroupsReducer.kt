@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.group.screen.groups
+package com.allintheplan.feature.group.screen.groups
 
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.resources.*
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.resources.*
 
 internal sealed interface GroupsMessage {
     data class Loaded(val groups: List<Group>) : GroupsMessage

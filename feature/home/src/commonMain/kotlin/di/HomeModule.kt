@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.home.di
+package com.allintheplan.feature.home.di
 
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.feature.home.navigation.HomeNavEntry
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.feature.home.navigation.HomeNavEntry
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module

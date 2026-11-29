@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.group.screen.group_editor
+package com.allintheplan.feature.group.screen.group_editor
 
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
+import com.allintheplan.feature.group.api.model.GroupColor
 
 internal sealed interface GroupEditorIntent {
     data class ColorChanged(val color: GroupColor) : GroupEditorIntent

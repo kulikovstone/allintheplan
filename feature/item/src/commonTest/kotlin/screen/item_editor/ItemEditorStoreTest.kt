@@ -1,16 +1,16 @@
-package com.mkulikov.taskb.feature.item.screen.item_editor
+package com.allintheplan.feature.item.screen.item_editor
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
-import com.mkulikov.taskb.feature.item.api.ItemEditorRoute
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.ItemType
-import com.mkulikov.taskb.feature.item.api.model.Task
-import com.mkulikov.taskb.feature.item.testing.FakeEventRepository
-import com.mkulikov.taskb.feature.item.testing.FakeGroupRepository
-import com.mkulikov.taskb.feature.item.testing.FakeTaskRepository
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.model.GroupColor
+import com.allintheplan.feature.item.api.ItemEditorRoute
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.ItemType
+import com.allintheplan.feature.item.api.model.Task
+import com.allintheplan.feature.item.testing.FakeEventRepository
+import com.allintheplan.feature.item.testing.FakeGroupRepository
+import com.allintheplan.feature.item.testing.FakeTaskRepository
 import kotlin.test.*
 import kotlin.time.Instant
 import kotlinx.coroutines.CompletableDeferred

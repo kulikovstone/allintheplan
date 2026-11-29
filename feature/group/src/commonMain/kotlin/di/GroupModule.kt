@@ -1,10 +1,10 @@
-package com.mkulikov.taskb.feature.group.di
+package com.allintheplan.feature.group.di
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.feature.group.api.repository.IGroupRepository
-import com.mkulikov.taskb.feature.group.navigation.GroupNavEntry
-import com.mkulikov.taskb.feature.group.repository.GroupRepository
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.feature.group.api.repository.IGroupRepository
+import com.allintheplan.feature.group.navigation.GroupNavEntry
+import com.allintheplan.feature.group.repository.GroupRepository
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.bind

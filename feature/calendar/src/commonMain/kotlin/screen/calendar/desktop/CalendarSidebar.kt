@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,21 +25,21 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.calendar.screen.calendar.filteredGroupEvents
-import com.mkulikov.taskb.feature.calendar.screen.calendar.filteredTasks
-import com.mkulikov.taskb.feature.calendar.screen.calendar.labelResource
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.item.api.model.Task
-import com.mkulikov.taskb.feature.item.api.model.TaskFilter
-import com.mkulikov.taskb.ui.component.TaskBLoadError
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.component.TaskBVerticalScrollbar
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
+import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
+import com.allintheplan.feature.calendar.screen.calendar.CalendarState
+import com.allintheplan.feature.calendar.screen.calendar.filteredGroupEvents
+import com.allintheplan.feature.calendar.screen.calendar.filteredTasks
+import com.allintheplan.feature.calendar.screen.calendar.labelResource
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.item.api.model.Task
+import com.allintheplan.feature.item.api.model.TaskFilter
+import com.allintheplan.ui.component.AppLoadError
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.component.AppVerticalScrollbar
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
 
@@ -60,7 +60,7 @@ internal fun CalendarSidebar(
     onCreateItem: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val date = state.selectedDate
     val dayAgenda = date != null && query.text.isBlank() && filter == null && groupId == null
     val needsCalendar = date != null
@@ -82,7 +82,7 @@ internal fun CalendarSidebar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
             ) {
-                TaskBTextField(
+                AppTextField(
                     state = query,
                     description = stringResource(resource = Res.string.search_tasks),
                     placeholder = stringResource(resource = Res.string.search_tasks),
@@ -92,7 +92,7 @@ internal fun CalendarSidebar(
                 )
                 IconButton(onClick = onOpenFilters, modifier = Modifier.size(size = 44.dp)) {
                     Icon(
-                        imageVector = TaskBIcons.Filter,
+                        imageVector = AppIcons.Filter,
                         contentDescription = stringResource(resource = Res.string.filters),
                         tint = colors.accent,
                     )
@@ -106,7 +106,7 @@ internal fun CalendarSidebar(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = TaskBIcons.Add,
+                        imageVector = AppIcons.Add,
                         contentDescription = stringResource(resource = Res.string.add_item),
                         tint = colors.onAction,
                     )
@@ -119,8 +119,8 @@ internal fun CalendarSidebar(
                 ) {
                     if (date != null) {
                         ActiveFilterChip(
-                            label = TaskBTheme.dates.dateWithYear.format(value = date),
-                            icon = TaskBIcons.Calendar,
+                            label = AppTheme.dates.dateWithYear.format(value = date),
+                            icon = AppIcons.Calendar,
                             iconTint = colors.accent,
                             clearDescription = stringResource(resource = Res.string.clear_date_filter),
                             onClear = { onIntent(CalendarIntent.ShowUnscheduled) },
@@ -129,7 +129,7 @@ internal fun CalendarSidebar(
                     if (filter != null) {
                         ActiveFilterChip(
                             label = stringResource(resource = filter.labelResource),
-                            icon = TaskBIcons.Filter,
+                            icon = AppIcons.Filter,
                             iconTint = colors.accent,
                             clearDescription = stringResource(resource = Res.string.clear_task_filter),
                             onClear = onClearFilter,
@@ -138,7 +138,7 @@ internal fun CalendarSidebar(
                     if (groupId != null) {
                         ActiveFilterChip(
                             label = group?.name ?: stringResource(resource = Res.string.no_group),
-                            icon = TaskBIcons.FolderFilled,
+                            icon = AppIcons.FolderFilled,
                             iconTint = group?.color?.color ?: colors.muted,
                             clearDescription = stringResource(resource = Res.string.clear_group_filter),
                             onClear = onClearGroup,
@@ -148,7 +148,7 @@ internal fun CalendarSidebar(
             }
         }
         when {
-            error != null -> TaskBLoadError(
+            error != null -> AppLoadError(
                 message = stringResource(resource = error),
                 onRetry = { onIntent(if (needsCalendar) CalendarIntent.RetryLoad else CalendarIntent.RetryTaskList) },
             )
@@ -171,7 +171,7 @@ internal fun CalendarSidebar(
                     text = calendarItemCount(taskCount = tasks.size, eventCount = events.size),
                     modifier = summaryModifier,
                     color = colors.muted,
-                    style = TaskBTheme.typography.small,
+                    style = AppTheme.typography.small,
                 )
                 if (tasks.isEmpty() && events.isEmpty()) {
                     Text(
@@ -182,7 +182,7 @@ internal fun CalendarSidebar(
                         },
                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
                         color = colors.muted,
-                        style = TaskBTheme.typography.body,
+                        style = AppTheme.typography.body,
                     )
                 } else {
                     val scroll = rememberLazyListState()
@@ -218,7 +218,7 @@ internal fun CalendarSidebar(
                             }
                         }
                         if (scroll.canScrollForward || scroll.canScrollBackward) {
-                            TaskBVerticalScrollbar(
+                            AppVerticalScrollbar(
                                 state = scroll,
                                 modifier = Modifier.align(alignment = Alignment.CenterEnd).fillMaxHeight(),
                             )
@@ -238,7 +238,7 @@ private fun ActiveFilterChip(
     clearDescription: String,
     onClear: () -> Unit,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     Row(
         modifier = Modifier
             .height(height = 32.dp)
@@ -258,13 +258,13 @@ private fun ActiveFilterChip(
         Text(
             text = label,
             color = colors.accent,
-            style = TaskBTheme.typography.button,
+            style = AppTheme.typography.button,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(weight = 1f, fill = false),
         )
         Icon(
-            imageVector = TaskBIcons.Clear,
+            imageVector = AppIcons.Clear,
             contentDescription = clearDescription,
             tint = colors.accent,
             modifier = Modifier.size(size = 16.dp),
@@ -288,7 +288,7 @@ private fun CalendarTaskRow(
         if (task.isCompleted) Res.string.mark_incomplete else Res.string.complete_task,
         task.name,
     )
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val quickDelete = task.quickDeleteIntent()
     Row(
         modifier = Modifier
@@ -319,7 +319,7 @@ private fun CalendarTaskRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (task.isCompleted) TaskBIcons.Checked else TaskBIcons.Unchecked,
+                imageVector = if (task.isCompleted) AppIcons.Checked else AppIcons.Unchecked,
                 contentDescription = null,
                 tint = if (task.isCompleted) colors.accent else colors.muted,
                 modifier = Modifier.size(size = 24.dp),
@@ -337,13 +337,13 @@ private fun CalendarTaskRow(
                 CalendarTaskTitle(
                     text = task.name,
                     isCompleted = task.isCompleted,
-                    style = TaskBTheme.typography.body,
+                    style = AppTheme.typography.body,
                 )
                 if (task.description.isNotBlank()) {
                     Text(
                         text = task.description,
                         color = colors.muted,
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -362,9 +362,9 @@ private fun CalendarTaskRow(
                     task.dueDate?.let { date ->
                         Text(
                             text = if (date.year == today.year) {
-                                TaskBTheme.dates.dateWithWeekday.format(value = date)
+                                AppTheme.dates.dateWithWeekday.format(value = date)
                             } else {
-                                TaskBTheme.dates.dateWithYear.format(value = date)
+                                AppTheme.dates.dateWithYear.format(value = date)
                             },
                             modifier = Modifier.quickFilterClick(
                                 enabled = enabled,
@@ -373,7 +373,7 @@ private fun CalendarTaskRow(
                                 onIntent(CalendarIntent.FilterByDate(date = date))
                             },
                             color = if (date < today) colors.danger else colors.muted,
-                            style = TaskBTheme.typography.small,
+                            style = AppTheme.typography.small,
                             maxLines = 1,
                         )
                     }

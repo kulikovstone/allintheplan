@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.group.screen.group_selection
+package com.allintheplan.feature.group.screen.group_selection
 
-import com.mkulikov.taskb.core.mvi.CoroutineStore
-import com.mkulikov.taskb.feature.group.api.GroupSelectionResult
-import com.mkulikov.taskb.feature.group.api.model.Group
+import com.allintheplan.core.mvi.CoroutineStore
+import com.allintheplan.feature.group.api.GroupSelectionResult
+import com.allintheplan.feature.group.api.model.Group
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers

@@ -1,13 +1,13 @@
-package com.mkulikov.taskb.core.database.migration
+package com.allintheplan.core.database.migration
 
 import androidx.room3.useReaderConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.core.database.useDatabase
-import com.mkulikov.taskb.feature.holiday.api.database.HolidayEntity
-import com.mkulikov.taskb.feature.holiday.api.database.HolidayMonthEntity
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.core.database.useDatabase
+import com.allintheplan.feature.holiday.api.database.HolidayEntity
+import com.allintheplan.feature.holiday.api.database.HolidayMonthEntity
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

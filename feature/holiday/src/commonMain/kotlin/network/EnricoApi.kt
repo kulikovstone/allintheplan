@@ -1,6 +1,6 @@
-package com.mkulikov.taskb.feature.holiday.network
+package com.allintheplan.feature.holiday.network
 
-import com.mkulikov.taskb.feature.holiday.api.model.PublicHoliday
+import com.allintheplan.feature.holiday.api.model.PublicHoliday
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter

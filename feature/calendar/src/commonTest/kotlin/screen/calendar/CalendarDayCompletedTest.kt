@@ -1,11 +1,11 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar
+package com.allintheplan.feature.calendar.screen.calendar
 
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.ItemOccurrenceId
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.RecurrenceFrequency
-import com.mkulikov.taskb.feature.item.api.model.Task
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.ItemOccurrenceId
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.RecurrenceFrequency
+import com.allintheplan.feature.item.api.model.Task
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue

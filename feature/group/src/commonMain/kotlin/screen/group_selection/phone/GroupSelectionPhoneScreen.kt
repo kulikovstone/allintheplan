@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.group_selection.phone
+package com.allintheplan.feature.group.screen.group_selection.phone
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -15,19 +15,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.preview.previewGroups
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.group_selection.GroupSelectionState
-import com.mkulikov.taskb.ui.component.TaskBLoadError
-import com.mkulikov.taskb.ui.component.TaskBLoading
-import com.mkulikov.taskb.ui.component.TaskBSelectionRow
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.component.TaskBTopAppBar
-import com.mkulikov.taskb.ui.component.TaskBVerticalScrollbar
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.preview.previewGroups
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.group_selection.GroupSelectionState
+import com.allintheplan.ui.component.AppLoadError
+import com.allintheplan.ui.component.AppLoading
+import com.allintheplan.ui.component.AppSelectionRow
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.component.AppTopAppBar
+import com.allintheplan.ui.component.AppVerticalScrollbar
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -35,7 +35,7 @@ internal fun GroupSelectionPhoneScreen(
     state: GroupSelectionState,
     groups: List<Group>,
     emptyMessage: String?,
-    colors: TaskBColors,
+    colors: AppColors,
     onSelectGroup: (Int?) -> Unit,
     onRetry: () -> Unit,
     onBack: () -> Unit,
@@ -43,14 +43,14 @@ internal fun GroupSelectionPhoneScreen(
 ) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            TaskBTopAppBar(
+            AppTopAppBar(
                 title = stringResource(resource = Res.string.choose_group),
                 onBack = onBack,
                 titleSpacing = 4.dp,
             ) {
                 IconButton(onClick = onCreateGroup) {
                     Icon(
-                        imageVector = TaskBIcons.Add,
+                        imageVector = AppIcons.Add,
                         contentDescription = stringResource(resource = Res.string.add_group),
                         tint = colors.accent,
                     )
@@ -58,7 +58,7 @@ internal fun GroupSelectionPhoneScreen(
             }
             Box(modifier = Modifier.weight(weight = 1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                 Column(modifier = Modifier.widthIn(max = 768.dp).fillMaxSize().padding(all = 24.dp)) {
-                    TaskBTextField(
+                    AppTextField(
                         state = state.query,
                         description = stringResource(resource = Res.string.search_groups),
                         placeholder = stringResource(resource = Res.string.search_groups),
@@ -68,8 +68,8 @@ internal fun GroupSelectionPhoneScreen(
                     Spacer(modifier = Modifier.height(height = 16.dp))
                     val modifier = Modifier.weight(weight = 1f).fillMaxWidth()
                     when {
-                        state.isLoading -> TaskBLoading(modifier = modifier)
-                        state.loadError != null -> TaskBLoadError(
+                        state.isLoading -> AppLoading(modifier = modifier)
+                        state.loadError != null -> AppLoadError(
                             message = stringResource(resource = state.loadError),
                             onRetry = onRetry,
                             modifier = modifier,
@@ -94,7 +94,7 @@ private fun GroupSelectionList(
     state: GroupSelectionState,
     groups: List<Group>,
     emptyMessage: String?,
-    colors: TaskBColors,
+    colors: AppColors,
     onSelectGroup: (Int?) -> Unit,
     modifier: Modifier,
 ) {
@@ -107,7 +107,7 @@ private fun GroupSelectionList(
         ) {
             if (state.isNoGroupVisible)
                 item(key = "none") {
-                    TaskBSelectionRow(
+                    AppSelectionRow(
                         label = state.noGroupLabel(),
                         selected = state.noGroupSelected,
                         onClick = { onSelectGroup(null) },
@@ -116,7 +116,7 @@ private fun GroupSelectionList(
                 }
             items(items = groups, key = Group::id) { group ->
                 val taskCount = group.tasks.planned
-                TaskBSelectionRow(
+                AppSelectionRow(
                     label = group.name,
                     selected = state.selectedGroupId == group.id,
                     onClick = { onSelectGroup(group.id) },
@@ -135,7 +135,7 @@ private fun GroupSelectionList(
                 }
         }
         if (scrollbar)
-            TaskBVerticalScrollbar(
+            AppVerticalScrollbar(
                 state = scroll,
                 modifier = Modifier.align(alignment = Alignment.CenterEnd).fillMaxHeight(),
             )
@@ -155,12 +155,12 @@ private fun GroupSelectionPhonePreview() {
             isLoading = false,
         )
     }
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         GroupSelectionPhoneScreen(
             state = state,
             groups = state.matchingGroups,
             emptyMessage = null,
-            colors = TaskBTheme.colors,
+            colors = AppTheme.colors,
             onSelectGroup = {},
             onRetry = {},
             onBack = {},

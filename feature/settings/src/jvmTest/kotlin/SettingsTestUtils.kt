@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.settings
+package com.allintheplan.feature.settings
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.di.databaseModule
-import com.mkulikov.taskb.feature.settings.api.IAppSettings
-import com.mkulikov.taskb.feature.settings.di.settingsModule
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.di.databaseModule
+import com.allintheplan.feature.settings.api.IAppSettings
+import com.allintheplan.feature.settings.di.settingsModule
 import java.nio.file.Path
 import org.koin.dsl.koinApplication
 

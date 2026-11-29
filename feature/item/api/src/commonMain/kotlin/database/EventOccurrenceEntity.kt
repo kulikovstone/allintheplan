@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.item.api.database
+package com.allintheplan.feature.item.api.database
 
 import androidx.room3.ColumnInfo
 import androidx.room3.Entity

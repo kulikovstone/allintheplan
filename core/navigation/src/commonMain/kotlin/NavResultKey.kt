@@ -1,3 +1,3 @@
-package com.mkulikov.taskb.core.navigation
+package com.allintheplan.core.navigation
 
 class NavResultKey<T : Any> internal constructor()

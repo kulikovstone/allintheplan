@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.ui.component
+package com.allintheplan.ui.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -22,9 +22,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.Palette
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.Palette
+import com.allintheplan.ui.theme.AppTheme
 
 @Composable
 fun ColorSelector(
@@ -36,11 +36,11 @@ fun ColorSelector(
     enabled: Boolean = true,
 ) {
     val hasFill = selected && color.alpha != 0f
-    val contentColor = if (hasFill) Palette.Grey.s900 else TaskBTheme.colors.text
+    val contentColor = if (hasFill) Palette.Grey.s900 else AppTheme.colors.text
     val borderColor = when {
         hasFill -> Palette.Transparent
-        selected -> TaskBTheme.colors.accent
-        else -> TaskBTheme.colors.text.copy(alpha = 0.24f)
+        selected -> AppTheme.colors.accent
+        else -> AppTheme.colors.text.copy(alpha = 0.24f)
     }
     Surface(
         modifier = modifier
@@ -58,7 +58,7 @@ fun ColorSelector(
         ) {
             if (selected) {
                 Icon(
-                    imageVector = TaskBIcons.Done,
+                    imageVector = AppIcons.Done,
                     contentDescription = null,
                     modifier = Modifier.size(size = 20.dp),
                 )

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.ui.theme
+package com.allintheplan.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

@@ -1,12 +1,12 @@
-package com.mkulikov.taskb.feature.settings
+package com.allintheplan.feature.settings
 
 import androidx.room3.withWriteTransaction
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.feature.settings.api.IItemGroupSettings
-import com.mkulikov.taskb.feature.settings.api.database.ApplicationSetting
-import com.mkulikov.taskb.feature.settings.api.database.LAST_SELECTED_GROUP_ID
-import com.mkulikov.taskb.feature.settings.api.database.REMEMBER_LAST_GROUP
-import com.mkulikov.taskb.feature.settings.api.database.rememberLastGroupEnabled
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.feature.settings.api.IItemGroupSettings
+import com.allintheplan.feature.settings.api.database.ApplicationSetting
+import com.allintheplan.feature.settings.api.database.LAST_SELECTED_GROUP_ID
+import com.allintheplan.feature.settings.api.database.REMEMBER_LAST_GROUP
+import com.allintheplan.feature.settings.api.database.rememberLastGroupEnabled
 
 internal class ItemGroupSettings(private val database: Lazy<AppDatabase>) : IItemGroupSettings {
     override suspend fun rememberLastGroupEnabled(): Boolean = database.value.settingsDao().rememberLastGroupEnabled()

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.database
+package com.allintheplan.core.database
 
 import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver

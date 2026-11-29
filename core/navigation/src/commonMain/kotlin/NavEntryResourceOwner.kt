@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.navigation
+package com.allintheplan.core.navigation
 
 import androidx.compose.runtime.RememberObserver
 

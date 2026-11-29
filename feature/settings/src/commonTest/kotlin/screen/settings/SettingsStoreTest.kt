@@ -1,10 +1,10 @@
-package com.mkulikov.taskb.feature.settings.screen.settings
+package com.allintheplan.feature.settings.screen.settings
 
-import com.mkulikov.taskb.feature.settings.api.IItemGroupSettings
-import com.mkulikov.taskb.feature.settings.api.IThemeSettings
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
-import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
-import com.mkulikov.taskb.feature.settings.api.repository.IAppLocationRepository
+import com.allintheplan.feature.settings.api.IItemGroupSettings
+import com.allintheplan.feature.settings.api.IThemeSettings
+import com.allintheplan.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.api.model.ThemeMode
+import com.allintheplan.feature.settings.api.repository.IAppLocationRepository
 import kotlin.test.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation

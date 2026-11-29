@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.ui.theme
+package com.allintheplan.ui.theme
 
 import androidx.compose.material.Colors
 
-internal fun TaskBColors.toMaterialColors(darkTheme: Boolean): Colors {
+internal fun AppColors.toMaterialColors(darkTheme: Boolean): Colors {
     return Colors(
         primary = accent,
         primaryVariant = actionFill,

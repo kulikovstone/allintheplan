@@ -1,9 +1,9 @@
-package com.mkulikov.taskb.feature.settings
+package com.allintheplan.feature.settings
 
-import com.mkulikov.taskb.feature.settings.api.database.ApplicationSetting
-import com.mkulikov.taskb.feature.settings.api.database.IAppSettingsDao
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
-import com.mkulikov.taskb.feature.settings.network.OpenMeteoGeocodingApi
+import com.allintheplan.feature.settings.api.database.ApplicationSetting
+import com.allintheplan.feature.settings.api.database.IAppSettingsDao
+import com.allintheplan.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.settings.network.OpenMeteoGeocodingApi
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandler

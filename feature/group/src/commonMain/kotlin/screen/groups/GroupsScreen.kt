@@ -1,11 +1,11 @@
-package com.mkulikov.taskb.feature.group.screen.groups
+package com.allintheplan.feature.group.screen.groups
 
 import androidx.compose.runtime.Composable
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.groups.desktop.GroupsDesktopScreen
-import com.mkulikov.taskb.feature.group.screen.groups.phone.GroupsPhoneScreen
-import com.mkulikov.taskb.ui.layout.DeviceLayout
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.groups.desktop.GroupsDesktopScreen
+import com.allintheplan.feature.group.screen.groups.phone.GroupsPhoneScreen
+import com.allintheplan.ui.layout.DeviceLayout
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -17,7 +17,7 @@ internal fun GroupsScreen(
     onCreateGroup: () -> Unit,
     onEditGroup: (Int) -> Unit,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val onFilter: (GroupFilter) -> Unit = { filter -> onIntent(GroupsIntent.Filter(filter = filter)) }
     val onSort: (GroupSort) -> Unit = { sort -> onIntent(GroupsIntent.Sort(sort = sort)) }
     val onRetry = { onIntent(GroupsIntent.RetryLoad) }

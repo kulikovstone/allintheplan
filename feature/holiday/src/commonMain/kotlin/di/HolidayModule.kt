@@ -1,11 +1,11 @@
-package com.mkulikov.taskb.feature.holiday.di
+package com.allintheplan.feature.holiday.di
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.feature.holiday.HolidayRepository
-import com.mkulikov.taskb.feature.holiday.api.database.IHolidayDao
-import com.mkulikov.taskb.feature.holiday.api.repository.IHolidayRepository
-import com.mkulikov.taskb.feature.holiday.network.EnricoApi
-import com.mkulikov.taskb.feature.holiday.network.HolidayClient
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.feature.holiday.HolidayRepository
+import com.allintheplan.feature.holiday.api.database.IHolidayDao
+import com.allintheplan.feature.holiday.api.repository.IHolidayRepository
+import com.allintheplan.feature.holiday.network.EnricoApi
+import com.allintheplan.feature.holiday.network.HolidayClient
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import org.koin.dsl.onClose

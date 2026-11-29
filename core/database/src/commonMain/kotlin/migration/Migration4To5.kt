@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.database.migration
+package com.allintheplan.core.database.migration
 
 import androidx.room3.migration.Migration
 import androidx.sqlite.SQLiteConnection

@@ -1,5 +1,5 @@
 plugins {
-    id("taskb.compose.library")
+    id("allintheplan.compose.library")
 }
 
 kotlin {

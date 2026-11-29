@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,13 +34,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarIntent
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarItem
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.calendar.screen.calendar.calendarMonthItemText
-import com.mkulikov.taskb.feature.weather.api.model.DailyWeather
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
+import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
+import com.allintheplan.feature.calendar.screen.calendar.CalendarState
+import com.allintheplan.feature.calendar.screen.calendar.calendarMonthItemText
+import com.allintheplan.feature.weather.api.model.DailyWeather
+import com.allintheplan.ui.theme.AppTheme
 import kotlin.math.ceil
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.isoDayNumber
@@ -56,7 +56,7 @@ internal fun CalendarMonthGrid(
     onPrepared: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val tasks = remember(state.month, state.today, state.tasks, state.events, state.holidayCalendar.holidays) {
         state.monthItemsByDate
     }
@@ -84,12 +84,12 @@ internal fun CalendarMonthGrid(
     ) {
         Box(modifier = Modifier.fillMaxWidth().height(height = 40.dp)) {
             Row(modifier = Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-                TaskBTheme.dates.weekdays.names.forEach { name ->
+                AppTheme.dates.weekdays.names.forEach { name ->
                     Text(
                         text = name,
                         modifier = Modifier.weight(weight = 1f).padding(horizontal = 12.dp),
                         color = colors.muted,
-                        style = TaskBTheme.typography.button,
+                        style = AppTheme.typography.button,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -134,7 +134,7 @@ private fun CalendarDayCell(
     bottomBorder: Boolean,
     modifier: Modifier,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val outsideMonth = date.yearMonth != state.month
     val isToday = date == state.today
     val hovered = drag.hoveredDay == date
@@ -197,16 +197,16 @@ private fun CalendarDayCell(
                     Text(
                         text = date.day.toString(),
                         color = if (isToday) colors.onAction else if (outsideMonth) colors.muted else colors.text,
-                        style = TaskBTheme.typography.button,
+                        style = AppTheme.typography.button,
                     )
                 }
                 if (weather != null)
                     CalendarWeatherSummary(weather = weather, modifier = Modifier.weight(weight = 1f, fill = false))
                 if (outsideMonth)
                     Text(
-                        text = TaskBTheme.dates.shortMonth.format(value = date),
+                        text = AppTheme.dates.shortMonth.format(value = date),
                         color = colors.muted,
-                        style = TaskBTheme.typography.button,
+                        style = AppTheme.typography.button,
                         maxLines = 1,
                     )
             }
@@ -248,10 +248,10 @@ private fun CalendarDayTasks(
     onSelectDay: () -> Unit,
     modifier: Modifier,
 ) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val titleStyle = calendarTaskTitleStyle(dense = true)
     val allItemsOverflowLabel = stringResource(Res.string.more_items, tasks.size)
-    val moreStyle = TaskBTheme.typography.body.copy(
+    val moreStyle = AppTheme.typography.body.copy(
         lineHeight = 18.sp,
         lineHeightStyle = LineHeightStyle(
             alignment = LineHeightStyle.Alignment.Center,

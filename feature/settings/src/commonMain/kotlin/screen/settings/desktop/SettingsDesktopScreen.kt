@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.settings.screen.settings.desktop
+package com.allintheplan.feature.settings.screen.settings.desktop
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,24 +15,24 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.settings.api.model.ThemeMode
-import com.mkulikov.taskb.feature.settings.resources.*
-import com.mkulikov.taskb.feature.settings.screen.settings.SettingsIntent
-import com.mkulikov.taskb.feature.settings.screen.settings.SettingsState
-import com.mkulikov.taskb.feature.settings.screen.settings.labelResource
-import com.mkulikov.taskb.ui.button.TaskBSelectionButton
-import com.mkulikov.taskb.ui.component.TaskBOptionSwitch
-import com.mkulikov.taskb.ui.component.TaskBTextField
-import com.mkulikov.taskb.ui.component.TaskBTopAppBar
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.settings.api.model.ThemeMode
+import com.allintheplan.feature.settings.resources.*
+import com.allintheplan.feature.settings.screen.settings.SettingsIntent
+import com.allintheplan.feature.settings.screen.settings.SettingsState
+import com.allintheplan.feature.settings.screen.settings.labelResource
+import com.allintheplan.ui.button.AppSelectionButton
+import com.allintheplan.ui.component.AppOptionSwitch
+import com.allintheplan.ui.component.AppTextField
+import com.allintheplan.ui.component.AppTopAppBar
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun SettingsDesktopScreen(
     state: SettingsState,
     query: TextFieldState,
-    colors: TaskBColors,
+    colors: AppColors,
     onIntent: (SettingsIntent) -> Unit,
     onOpenUri: (String) -> Unit,
     onBack: () -> Unit,
@@ -43,7 +43,7 @@ internal fun SettingsDesktopScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(space = 32.dp),
         ) {
-            TaskBTopAppBar(
+            AppTopAppBar(
                 title = stringResource(resource = Res.string.settings),
                 onBack = onBack,
                 modifier = Modifier.height(height = 70.dp),
@@ -59,12 +59,12 @@ internal fun SettingsDesktopScreen(
             ) {
                 Text(
                     text = stringResource(resource = Res.string.location),
-                    style = TaskBTheme.typography.section,
+                    style = AppTheme.typography.section,
                     color = colors.heading,
                 )
                 Text(
                     text = stringResource(resource = Res.string.location_description),
-                    style = TaskBTheme.typography.body,
+                    style = AppTheme.typography.body,
                     color = colors.secondary,
                 )
                 if (state.isLoading) {
@@ -73,7 +73,7 @@ internal fun SettingsDesktopScreen(
                     Text(
                         text = state.location?.name
                             ?: stringResource(resource = Res.string.location_missing),
-                        style = TaskBTheme.typography.button,
+                        style = AppTheme.typography.button,
                         color = colors.text,
                         modifier = Modifier.testTag(tag = "settings-app-location"),
                     )
@@ -89,11 +89,11 @@ internal fun SettingsDesktopScreen(
                     Text(
                         text =
                             (stringResource(resource = Res.string.location_country_hint)),
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         color = colors.muted,
                     )
                 }
-                TaskBTextField(
+                AppTextField(
                     state = query,
                     description = stringResource(resource = Res.string.search_city),
                     placeholder = stringResource(resource = Res.string.city_name),
@@ -107,7 +107,7 @@ internal fun SettingsDesktopScreen(
                     Text(
                         text = stringResource(resource = message),
                         color = colors.danger,
-                        style = TaskBTheme.typography.body,
+                        style = AppTheme.typography.body,
                     )
                     TextButton(
                         onClick = {
@@ -132,10 +132,10 @@ internal fun SettingsDesktopScreen(
                             }
                             .padding(vertical = 12.dp)
                     ) {
-                        Text(text = location.name, style = TaskBTheme.typography.body, color = colors.text)
+                        Text(text = location.name, style = AppTheme.typography.body, color = colors.text)
                         Text(
                             text = location.timeZone,
-                            style = TaskBTheme.typography.small,
+                            style = AppTheme.typography.small,
                             color = colors.muted,
                         )
                     }
@@ -144,13 +144,13 @@ internal fun SettingsDesktopScreen(
                 Text(
                     text =
                         (stringResource(resource = Res.string.location_forecast_hint)),
-                    style = TaskBTheme.typography.small,
+                    style = AppTheme.typography.small,
                     color = colors.muted,
                 )
                 Spacer(modifier = Modifier.height(height = 8.dp))
                 Text(
                     text = stringResource(resource = Res.string.theme),
-                    style = TaskBTheme.typography.section,
+                    style = AppTheme.typography.section,
                     color = colors.heading,
                 )
                 Row(
@@ -158,7 +158,7 @@ internal fun SettingsDesktopScreen(
                     horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
                 ) {
                     ThemeMode.entries.forEach { mode ->
-                        TaskBSelectionButton(
+                        AppSelectionButton(
                             label = stringResource(resource = mode.labelResource),
                             selected = state.themeMode == mode,
                             onClick = { onIntent(SettingsIntent.SetThemeMode(mode = mode)) },
@@ -171,17 +171,17 @@ internal fun SettingsDesktopScreen(
                     Text(
                         text = stringResource(resource = Res.string.theme_save_error),
                         color = colors.danger,
-                        style = TaskBTheme.typography.body,
+                        style = AppTheme.typography.body,
                     )
                 }
                 Spacer(modifier = Modifier.height(height = 8.dp))
                 Text(
                     text = stringResource(resource = Res.string.miscellaneous),
-                    style = TaskBTheme.typography.section,
+                    style = AppTheme.typography.section,
                     color = colors.heading,
                 )
                 if (state.rememberLastGroup != null) {
-                    TaskBOptionSwitch(
+                    AppOptionSwitch(
                         label = stringResource(resource = Res.string.remember_last_selected_group),
                         checked = state.rememberLastGroup,
                         enabled = !state.isUpdatingGroupSetting,
@@ -199,7 +199,7 @@ internal fun SettingsDesktopScreen(
                     } else {
                         stringResource(resource = Res.string.setting_save_error)
                     }
-                    Text(text = message, color = colors.danger, style = TaskBTheme.typography.body)
+                    Text(text = message, color = colors.danger, style = AppTheme.typography.body)
                     if (state.rememberLastGroup == null) {
                         TextButton(onClick = { onIntent(SettingsIntent.LoadGroupSetting) }) {
                             Text(text = stringResource(resource = Res.string.try_again), color = colors.accent)
@@ -209,13 +209,13 @@ internal fun SettingsDesktopScreen(
                 Spacer(modifier = Modifier.height(height = 8.dp))
                 Text(
                     text = stringResource(resource = Res.string.data_sources),
-                    style = TaskBTheme.typography.section,
+                    style = AppTheme.typography.section,
                     color = colors.heading,
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(space = 6.dp)) {
                     Text(
                         text = stringResource(resource = Res.string.weather_and_location_data_by_open_meteo),
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         color = colors.accent,
                         modifier = Modifier
                             .clickable(role = Role.Button) {
@@ -224,7 +224,7 @@ internal fun SettingsDesktopScreen(
                     )
                     Text(
                         text = stringResource(resource = Res.string.creative_commons_license),
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         color = colors.accent,
                         modifier = Modifier
                             .clickable(role = Role.Button) {
@@ -233,7 +233,7 @@ internal fun SettingsDesktopScreen(
                     )
                     Text(
                         text = stringResource(resource = Res.string.public_holidays_by_enrico),
-                        style = TaskBTheme.typography.small,
+                        style = AppTheme.typography.small,
                         color = colors.accent,
                         modifier = Modifier
                             .clickable(role = Role.Button) {
@@ -249,11 +249,11 @@ internal fun SettingsDesktopScreen(
 @Preview(name = "Settings – desktop", widthDp = 1900, heightDp = 1180)
 @Composable
 private fun SettingsPreview() {
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         SettingsDesktopScreen(
             state = SettingsState(isLoading = false, rememberLastGroup = true),
             query = rememberTextFieldState(),
-            colors = TaskBTheme.colors,
+            colors = AppTheme.colors,
             onIntent = {},
             onOpenUri = {},
             onBack = {},

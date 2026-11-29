@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.group.screen.group_editor.desktop
+package com.allintheplan.feature.group.screen.group_editor.desktop
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.input.TextFieldState
@@ -11,21 +11,21 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.group.preview.previewGroups
-import com.mkulikov.taskb.feature.group.resources.*
-import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorActions
-import com.mkulikov.taskb.feature.group.screen.group_editor.GroupEditorState
-import com.mkulikov.taskb.ui.component.TaskBEditorButton
-import com.mkulikov.taskb.ui.component.TaskBEditorTopAppBar
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBColors
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.preview.previewGroups
+import com.allintheplan.feature.group.resources.*
+import com.allintheplan.feature.group.screen.group_editor.GroupEditorActions
+import com.allintheplan.feature.group.screen.group_editor.GroupEditorState
+import com.allintheplan.ui.component.AppEditorButton
+import com.allintheplan.ui.component.AppEditorTopAppBar
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppColors
+import com.allintheplan.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun GroupEditorDesktopScreen(
     state: GroupEditorState,
-    colors: TaskBColors,
+    colors: AppColors,
     actions: GroupEditorActions,
     onBack: () -> Unit,
 ) {
@@ -33,26 +33,26 @@ internal fun GroupEditorDesktopScreen(
     val saveDescription = stringResource(resource = Res.string.save_group)
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            TaskBEditorTopAppBar(
+            AppEditorTopAppBar(
                 title = stringResource(resource = if (state.isNew) Res.string.new_group else Res.string.edit_group),
                 onBack = onBack,
                 backEnabled = !state.isWriting,
                 height = 70.dp,
             ) {
                 if (!state.isNew)
-                    TaskBEditorButton(
+                    AppEditorButton(
                         label = stringResource(resource = Res.string.delete),
-                        icon = TaskBIcons.Delete,
+                        icon = AppIcons.Delete,
                         onClick = actions::requestDelete,
                         enabled = state.canDelete,
                         destructive = true,
                         modifier = Modifier.semantics { contentDescription = deleteDescription },
                     )
-                TaskBEditorButton(
+                AppEditorButton(
                     label = stringResource(
                         resource = if (state.isNew) Res.string.create_group else Res.string.save_changes,
                     ),
-                    icon = if (state.isNew) TaskBIcons.Add else TaskBIcons.Done,
+                    icon = if (state.isNew) AppIcons.Add else AppIcons.Done,
                     onClick = actions::save,
                     enabled = state.canSave,
                     modifier = Modifier.semantics { contentDescription = saveDescription },
@@ -87,10 +87,10 @@ private fun GroupEditorDesktopPreview() {
             isLoading = false,
         )
     }
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         GroupEditorDesktopScreen(
             state = state,
-            colors = TaskBTheme.colors,
+            colors = AppTheme.colors,
             actions = GroupEditorActions(onIntent = {}),
             onBack = {},
         )

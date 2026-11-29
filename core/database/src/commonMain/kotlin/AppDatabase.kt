@@ -1,28 +1,28 @@
-package com.mkulikov.taskb.core.database
+package com.allintheplan.core.database
 
 import androidx.room3.AutoMigration
 import androidx.room3.ConstructedBy
 import androidx.room3.Database
 import androidx.room3.RoomDatabase
 import androidx.sqlite.SQLiteDriver
-import com.mkulikov.taskb.core.database.migration.Migration10To11
-import com.mkulikov.taskb.core.database.migration.Migration11To12
-import com.mkulikov.taskb.core.database.migration.Migration12To13
-import com.mkulikov.taskb.core.database.migration.Migration3To4
-import com.mkulikov.taskb.core.database.migration.Migration4To5
-import com.mkulikov.taskb.core.database.migration.Migration5To6
-import com.mkulikov.taskb.core.database.migration.Migration6To7
-import com.mkulikov.taskb.core.database.migration.Migration7To8
-import com.mkulikov.taskb.core.database.migration.Migration8To9
-import com.mkulikov.taskb.core.database.migration.Migration9To10
-import com.mkulikov.taskb.feature.group.api.database.GroupEntity
-import com.mkulikov.taskb.feature.group.api.database.IGroupDao
-import com.mkulikov.taskb.feature.holiday.api.database.HolidayEntity
-import com.mkulikov.taskb.feature.holiday.api.database.HolidayMonthEntity
-import com.mkulikov.taskb.feature.holiday.api.database.IHolidayDao
-import com.mkulikov.taskb.feature.item.api.database.*
-import com.mkulikov.taskb.feature.settings.api.database.ApplicationSetting
-import com.mkulikov.taskb.feature.settings.api.database.IAppSettingsDao
+import com.allintheplan.core.database.migration.Migration10To11
+import com.allintheplan.core.database.migration.Migration11To12
+import com.allintheplan.core.database.migration.Migration12To13
+import com.allintheplan.core.database.migration.Migration3To4
+import com.allintheplan.core.database.migration.Migration4To5
+import com.allintheplan.core.database.migration.Migration5To6
+import com.allintheplan.core.database.migration.Migration6To7
+import com.allintheplan.core.database.migration.Migration7To8
+import com.allintheplan.core.database.migration.Migration8To9
+import com.allintheplan.core.database.migration.Migration9To10
+import com.allintheplan.feature.group.api.database.GroupEntity
+import com.allintheplan.feature.group.api.database.IGroupDao
+import com.allintheplan.feature.holiday.api.database.HolidayEntity
+import com.allintheplan.feature.holiday.api.database.HolidayMonthEntity
+import com.allintheplan.feature.holiday.api.database.IHolidayDao
+import com.allintheplan.feature.item.api.database.*
+import com.allintheplan.feature.settings.api.database.ApplicationSetting
+import com.allintheplan.feature.settings.api.database.IAppSettingsDao
 import kotlinx.coroutines.Dispatchers
 
 @Database(

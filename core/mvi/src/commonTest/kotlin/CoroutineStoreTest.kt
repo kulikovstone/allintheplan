@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.mvi
+package com.allintheplan.core.mvi
 
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test

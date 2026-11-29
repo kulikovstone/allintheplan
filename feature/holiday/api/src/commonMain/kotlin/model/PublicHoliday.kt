@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.holiday.api.model
+package com.allintheplan.feature.holiday.api.model
 
 import kotlinx.datetime.LocalDate
 

@@ -1,8 +1,9 @@
-package com.mkulikov.taskb.core.database
+package com.allintheplan.core.database
 
 import java.nio.file.Path
 
 object DatabasePaths {
+    // Keep the original data location so existing desktops open the same database.
     fun databaseFile(): Path {
         val home = Path.of(System.getProperty("user.home"))
         val directory = when {

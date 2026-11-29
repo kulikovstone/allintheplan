@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.ui.layout
+package com.allintheplan.ui.layout
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf

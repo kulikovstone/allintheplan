@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		08D28A079EE9AE09ACC8EF3C /* taskb_kmp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = taskb_kmp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		08D28A079EE9AE09ACC8EF3C /* All in the Plan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "All in the Plan.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -59,7 +59,7 @@
 		F8D1EDB45FE947D93E1F9C25 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				08D28A079EE9AE09ACC8EF3C /* taskb_kmp.app */,
+				08D28A079EE9AE09ACC8EF3C /* All in the Plan.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -87,7 +87,7 @@
 			packageProductDependencies = (
 			);
 			productName = iosApp;
-			productReference = 08D28A079EE9AE09ACC8EF3C /* taskb_kmp.app */;
+			productReference = 08D28A079EE9AE09ACC8EF3C /* All in the Plan.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

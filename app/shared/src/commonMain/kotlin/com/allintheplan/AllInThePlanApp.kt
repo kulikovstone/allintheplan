@@ -1,0 +1,62 @@
+package com.allintheplan
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.navigation3.runtime.NavKey
+import com.allintheplan.app.shared.resources.*
+import com.allintheplan.core.navigation.AppRoot
+import com.allintheplan.feature.calendar.api.CalendarRoute
+import com.allintheplan.feature.hello.api.HelloRoute
+import com.allintheplan.feature.settings.api.IAppSettings
+import com.allintheplan.feature.settings.api.IThemeSettings
+import com.allintheplan.ui.component.AppLoading
+import com.allintheplan.ui.theme.AppTheme
+import kotlinx.coroutines.CancellationException
+import org.jetbrains.compose.resources.getString
+
+@Composable
+internal fun AllInThePlanApp(
+    settings: IAppSettings,
+    themeSettings: IThemeSettings,
+    appVersion: String = AppVersion.value,
+) {
+    var startDestination by remember(key1 = settings, key2 = appVersion) { mutableStateOf<NavKey?>(value = null) }
+
+    LaunchedEffect(key1 = settings, key2 = themeSettings, key3 = appVersion) {
+        var initialError: String? = null
+        val showWelcomeScreen = try {
+            themeSettings.loadThemeMode()
+            settings.shouldShowWelcomeScreen(version = appVersion)
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (_: Exception) {
+            initialError = getString(resource = Res.string.settings_read_error)
+            true
+        }
+        startDestination = if (showWelcomeScreen) {
+            HelloRoute(version = appVersion, initialError = initialError)
+        } else {
+            CalendarRoute
+        }
+    }
+
+    Surface(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
+        Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+            val destination = startDestination
+            if (destination == null) {
+                AppLoading(fastRotation = true)
+            } else {
+                AppRoot(startDestination = destination)
+            }
+        }
+    }
+}

@@ -1,7 +1,7 @@
-package com.mkulikov.taskb.feature.item.api.repository
+package com.allintheplan.feature.item.api.repository
 
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.ItemChangeScope
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.ItemChangeScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalDate
 

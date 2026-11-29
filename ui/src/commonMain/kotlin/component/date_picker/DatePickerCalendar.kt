@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.ui.component.date_picker
+package com.allintheplan.ui.component.date_picker
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,8 +15,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.ui.resources.*
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.ui.resources.*
+import com.allintheplan.ui.theme.AppTheme
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
 import kotlinx.datetime.isoDayNumber
@@ -36,8 +36,8 @@ internal fun DatePickerCalendar(
             stringArrayResource(resource = Res.array.weekdays_narrow).forEach { weekday ->
                 Text(
                     text = weekday,
-                    color = TaskBTheme.colors.muted,
-                    style = TaskBTheme.typography.small,
+                    color = AppTheme.colors.muted,
+                    style = AppTheme.typography.small,
                     modifier = Modifier.weight(weight = 1f).fillMaxHeight().wrapContentSize(),
                 )
             }
@@ -56,7 +56,7 @@ internal fun DatePickerCalendar(
                             val chosen = value == date
                             val description = stringResource(
                                 Res.string.choose_date_value,
-                                TaskBTheme.dates.fullDate.format(value = value),
+                                AppTheme.dates.fullDate.format(value = value),
                             )
                             Box(
                                 modifier = Modifier
@@ -64,7 +64,7 @@ internal fun DatePickerCalendar(
                                     .clip(shape = CircleShape)
                                     .then(
                                         other = if (chosen) {
-                                            Modifier.background(color = TaskBTheme.colors.selected)
+                                            Modifier.background(color = AppTheme.colors.selected)
                                         } else {
                                             Modifier
                                         }
@@ -73,7 +73,7 @@ internal fun DatePickerCalendar(
                                         other = if (value == today) {
                                             Modifier.border(
                                                 width = 1.dp,
-                                                color = TaskBTheme.colors.accent,
+                                                color = AppTheme.colors.accent,
                                                 shape = CircleShape,
                                             )
                                         } else {
@@ -89,8 +89,8 @@ internal fun DatePickerCalendar(
                             ) {
                                 Text(
                                     text = number.toString(),
-                                    color = if (chosen) TaskBTheme.colors.accent else TaskBTheme.colors.text,
-                                    style = TaskBTheme.typography.body,
+                                    color = if (chosen) AppTheme.colors.accent else AppTheme.colors.text,
+                                    style = AppTheme.typography.body,
                                 )
                             }
                         }

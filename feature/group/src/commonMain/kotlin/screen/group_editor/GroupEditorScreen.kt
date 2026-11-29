@@ -1,15 +1,15 @@
-package com.mkulikov.taskb.feature.group.screen.group_editor
+package com.allintheplan.feature.group.screen.group_editor
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import com.mkulikov.taskb.feature.group.screen.group_editor.desktop.GroupEditorDesktopScreen
-import com.mkulikov.taskb.feature.group.screen.group_editor.phone.GroupEditorPhoneScreen
-import com.mkulikov.taskb.ui.layout.DeviceLayout
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.group.screen.group_editor.desktop.GroupEditorDesktopScreen
+import com.allintheplan.feature.group.screen.group_editor.phone.GroupEditorPhoneScreen
+import com.allintheplan.ui.layout.DeviceLayout
+import com.allintheplan.ui.theme.AppTheme
 
 @Composable
 internal fun GroupEditorScreen(state: GroupEditorState, onIntent: (GroupEditorIntent) -> Unit, onBack: () -> Unit) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val actions = remember(key1 = onIntent) { GroupEditorActions(onIntent = onIntent) }
 
     DeviceLayout(

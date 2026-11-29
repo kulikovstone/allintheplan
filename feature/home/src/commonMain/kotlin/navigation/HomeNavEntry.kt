@@ -1,14 +1,14 @@
-package com.mkulikov.taskb.feature.home.navigation
+package com.allintheplan.feature.home.navigation
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.mkulikov.taskb.core.navigation.IAppNavigator
-import com.mkulikov.taskb.core.navigation.INavEntry
-import com.mkulikov.taskb.feature.calendar.api.CalendarRoute
-import com.mkulikov.taskb.feature.group.api.GroupsRoute
-import com.mkulikov.taskb.feature.home.api.HomeRoute
-import com.mkulikov.taskb.feature.home.screen.home.HomeScreen
-import com.mkulikov.taskb.feature.settings.api.SettingsRoute
+import com.allintheplan.core.navigation.IAppNavigator
+import com.allintheplan.core.navigation.INavEntry
+import com.allintheplan.feature.calendar.api.CalendarRoute
+import com.allintheplan.feature.group.api.GroupsRoute
+import com.allintheplan.feature.home.api.HomeRoute
+import com.allintheplan.feature.home.screen.home.HomeScreen
+import com.allintheplan.feature.settings.api.SettingsRoute
 
 internal class HomeNavEntry(private val appVersion: String) : INavEntry {
     override fun register(scope: EntryProviderScope<NavKey>, navigator: IAppNavigator) {

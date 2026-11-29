@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.core.database
+package com.allintheplan.core.database
 
 internal inline fun <T> AppDatabase.useDatabase(block: (AppDatabase) -> T): T {
     return try {

@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.item.api.model
+package com.allintheplan.feature.item.api.model
 
 import kotlin.time.Clock
 import kotlin.time.Instant

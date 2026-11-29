@@ -1,8 +1,8 @@
-package com.mkulikov.taskb.feature.item.repository
+package com.allintheplan.feature.item.repository
 
-import com.mkulikov.taskb.core.database.AppDatabase
-import com.mkulikov.taskb.core.database.open
-import com.mkulikov.taskb.feature.item.api.model.*
+import com.allintheplan.core.database.AppDatabase
+import com.allintheplan.core.database.open
+import com.allintheplan.feature.item.api.model.*
 import kotlin.test.*
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

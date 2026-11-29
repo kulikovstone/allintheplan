@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.settings.screen.settings
+package com.allintheplan.feature.settings.screen.settings
 
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
@@ -8,14 +8,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalUriHandler
-import com.mkulikov.taskb.feature.settings.screen.settings.desktop.SettingsDesktopScreen
-import com.mkulikov.taskb.feature.settings.screen.settings.phone.SettingsPhoneScreen
-import com.mkulikov.taskb.ui.layout.DeviceLayout
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.settings.screen.settings.desktop.SettingsDesktopScreen
+import com.allintheplan.feature.settings.screen.settings.phone.SettingsPhoneScreen
+import com.allintheplan.ui.layout.DeviceLayout
+import com.allintheplan.ui.theme.AppTheme
 
 @Composable
 internal fun SettingsScreen(state: SettingsState, onIntent: (SettingsIntent) -> Unit, onBack: () -> Unit) {
-    val colors = TaskBTheme.colors
+    val colors = AppTheme.colors
     val openUri = LocalUriHandler.current::openUri
     val query = rememberTextFieldState(initialText = state.query)
     val currentQuery by rememberUpdatedState(newValue = state.query)

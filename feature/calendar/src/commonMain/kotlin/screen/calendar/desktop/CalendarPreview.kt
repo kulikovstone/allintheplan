@@ -1,22 +1,22 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.mkulikov.taskb.feature.calendar.screen.calendar.CalendarState
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.feature.group.api.model.GroupColor
-import com.mkulikov.taskb.feature.holiday.api.model.HolidayCalendar
-import com.mkulikov.taskb.feature.holiday.api.model.PublicHoliday
-import com.mkulikov.taskb.feature.item.api.model.Event
-import com.mkulikov.taskb.feature.item.api.model.ItemOccurrenceId
-import com.mkulikov.taskb.feature.item.api.model.ItemRecurrence
-import com.mkulikov.taskb.feature.item.api.model.RecurrenceFrequency
-import com.mkulikov.taskb.feature.item.api.model.Task
-import com.mkulikov.taskb.feature.settings.api.model.AppLocation
-import com.mkulikov.taskb.feature.weather.api.model.DailyWeather
-import com.mkulikov.taskb.feature.weather.api.model.WeatherCondition
-import com.mkulikov.taskb.feature.weather.api.model.WeatherForecast
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.screen.calendar.CalendarState
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.feature.group.api.model.GroupColor
+import com.allintheplan.feature.holiday.api.model.HolidayCalendar
+import com.allintheplan.feature.holiday.api.model.PublicHoliday
+import com.allintheplan.feature.item.api.model.Event
+import com.allintheplan.feature.item.api.model.ItemOccurrenceId
+import com.allintheplan.feature.item.api.model.ItemRecurrence
+import com.allintheplan.feature.item.api.model.RecurrenceFrequency
+import com.allintheplan.feature.item.api.model.Task
+import com.allintheplan.feature.settings.api.model.AppLocation
+import com.allintheplan.feature.weather.api.model.DailyWeather
+import com.allintheplan.feature.weather.api.model.WeatherCondition
+import com.allintheplan.feature.weather.api.model.WeatherForecast
+import com.allintheplan.ui.theme.AppTheme
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
@@ -301,7 +301,7 @@ private fun CalendarCompletedDayPreview() {
             ),
         ),
     )
-    TaskBTheme(darkTheme = false) {
+    AppTheme(darkTheme = false) {
         CalendarDesktopScreen(
             state = state.copy(taskList = state.tasks),
             onIntent = {},

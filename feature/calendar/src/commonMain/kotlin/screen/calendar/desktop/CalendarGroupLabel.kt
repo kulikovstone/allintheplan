@@ -1,4 +1,4 @@
-package com.mkulikov.taskb.feature.calendar.screen.calendar.desktop
+package com.allintheplan.feature.calendar.screen.calendar.desktop
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -17,10 +17,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mkulikov.taskb.feature.calendar.resources.*
-import com.mkulikov.taskb.feature.group.api.model.Group
-import com.mkulikov.taskb.ui.icon.TaskBIcons
-import com.mkulikov.taskb.ui.theme.TaskBTheme
+import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.group.api.model.Group
+import com.allintheplan.ui.icon.AppIcons
+import com.allintheplan.ui.theme.AppTheme
 import kotlinx.coroutines.flow.filterNot
 import org.jetbrains.compose.resources.stringResource
 
@@ -47,7 +47,7 @@ internal fun CalendarGroupLabel(
     group: Group,
     enabled: Boolean,
     onFilterByGroup: ((Int) -> Unit)?,
-    style: TextStyle = TaskBTheme.typography.small,
+    style: TextStyle = AppTheme.typography.small,
 ) {
     val modifier = if (onFilterByGroup == null) {
         Modifier
@@ -65,14 +65,14 @@ internal fun CalendarGroupLabel(
         horizontalArrangement = Arrangement.spacedBy(space = 4.dp),
     ) {
         Icon(
-            imageVector = TaskBIcons.FolderFilled,
+            imageVector = AppIcons.FolderFilled,
             contentDescription = null,
             tint = group.color.color,
             modifier = Modifier.size(size = 14.dp),
         )
         Text(
             text = group.name,
-            color = TaskBTheme.colors.muted,
+            color = AppTheme.colors.muted,
             style = style,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
