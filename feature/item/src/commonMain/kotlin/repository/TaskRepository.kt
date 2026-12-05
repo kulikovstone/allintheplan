@@ -185,17 +185,21 @@ internal class TaskRepository(
                     listOfNotNull(element = oldDate.takeIf { record.task.completedAt != null }))
                 .maxOrNull()
             val today = clock.now().toLocalDateTime(timeZone = timeZone()).date.toEpochDays()
+            val afterCompletedHistory = lastCompleted?.plus(other = 1) ?: Long.MIN_VALUE
             val boundary = maxOf(
                 a = occurrence?.scheduledDate?.toEpochDays() ?: today,
-                b = lastCompleted?.plus(other = 1) ?: Long.MIN_VALUE,
+                b = afterCompletedHistory,
             )
             closeFrom(record = record, boundary = boundary)
-            val date = task.dueDate?.let { date ->
-                LocalDate.fromEpochDays(
-                    epochDays = maxOf(a = date.toEpochDays(), b = lastCompleted?.plus(other = 1) ?: Long.MIN_VALUE)
-                )
-            }
             val newRule = task.recurrence
+            val date = task.dueDate?.let { date ->
+                val earliestStart = if (original.recurrence != null && newRule != null && date == original.dueDate) {
+                    boundary
+                } else {
+                    afterCompletedHistory
+                }
+                LocalDate.fromEpochDays(epochDays = maxOf(a = date.toEpochDays(), b = earliestStart))
+            }
             if (newRule != null) {
                 val start = requireNotNull(value = date)
                 require(value = newRule.endDate?.let { date -> date >= start } != false)
