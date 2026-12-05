@@ -1,5 +1,7 @@
 package com.allintheplan.feature.calendar.screen.calendar
 
+import com.allintheplan.feature.calendar.resources.Res
+import com.allintheplan.feature.calendar.resources.completed_occurrence_on_date
 import com.allintheplan.feature.group.api.model.Group
 import com.allintheplan.feature.group.api.model.GroupColor
 import com.allintheplan.feature.group.api.repository.GroupWriteResult
@@ -15,6 +17,7 @@ import com.allintheplan.feature.item.api.model.RecurrenceFrequency
 import com.allintheplan.feature.item.api.model.Task
 import com.allintheplan.feature.item.api.model.TaskFilter
 import com.allintheplan.feature.item.api.repository.ITaskRepository
+import com.allintheplan.feature.item.api.repository.TaskMoveResult
 import com.allintheplan.feature.weather.api.model.DailyWeather
 import com.allintheplan.feature.weather.api.model.WeatherCondition
 import com.allintheplan.feature.weather.api.model.WeatherForecast
@@ -483,6 +486,52 @@ class CalendarStoreTest {
                 }
             runCurrent()
             assertEquals(expected = 0, actual = repository.subscriptions)
+        }
+    }
+
+    @Test
+    fun `dragging a completed occurrence skips the scope choice and reports a date collision`(): TestResult = runTest {
+        val target = LocalDate(year = 2026, month = 10, day = 31)
+        val key = ItemOccurrenceId(scheduleId = 4, scheduledDate = today)
+        val source = Task(
+            id = 1,
+            name = "Morning walk",
+            dueDate = today,
+            occurrenceId = key,
+            recurrence = ItemRecurrence(frequency = RecurrenceFrequency.Daily),
+            completedAt = created,
+        )
+        val other = source.copy(dueDate = target, occurrenceId = key.copy(scheduledDate = target))
+        val repository = Tasks(tasks = listOf(source, other))
+        CalendarStore(
+            repository = repository,
+            groups = Groups(),
+            dispatcher = StandardTestDispatcher(scheduler = testScheduler),
+            today = { today },
+        ).use { store ->
+            runCurrent()
+            val drop = CalendarIntent.MoveItem(id = source.id, type = ItemType.Task, date = target, occurrenceId = key)
+            repository.occurrenceMoveResult = TaskMoveResult.CompletedOnDate
+            store.accept(intent = drop)
+            runCurrent()
+            assertNull(actual = store.state.value.moveChoice)
+            assertEquals(expected = Res.string.completed_occurrence_on_date, actual = store.state.value.error)
+            assertNull(actual = store.state.value.undo)
+            assertEquals(expected = listOf(source, other), actual = store.state.value.tasks)
+
+            store.accept(intent = CalendarIntent.DismissError)
+            val pending = other.copy(completedAt = null)
+            repository.values.value = listOf(source, pending)
+            repository.occurrenceMoveResult = TaskMoveResult.MovedOccurrence
+            store.accept(intent = drop)
+            runCurrent()
+            assertNull(actual = store.state.value.error)
+            assertNull(actual = store.state.value.moveChoice)
+            assertEquals(expected = listOf(source.copy(dueDate = target), pending), actual = store.state.value.tasks)
+            assertEquals(expected = ItemChangeScope.ThisOccurrence, actual = store.state.value.undo?.scope)
+            store.accept(intent = CalendarIntent.UndoMove)
+            runCurrent()
+            assertEquals(expected = listOf(source, pending), actual = store.state.value.tasks)
         }
     }
 
@@ -976,6 +1025,7 @@ class CalendarStoreTest {
         var boundedCalendar = false
         val calendarRanges = mutableListOf<Pair<LocalDate, LocalDate>>()
         var beforeMove: suspend () -> Unit = {}
+        var occurrenceMoveResult = TaskMoveResult.MovedOccurrence
         override val tasks = flow {
             if (fail) error(message = "Read failed")
             subscriptions++
@@ -1035,23 +1085,23 @@ class CalendarStoreTest {
             return true
         }
 
-        override suspend fun moveOccurrence(
+        override suspend fun moveCalendarOccurrence(
             id: Int,
-            occurrence: ItemOccurrenceId?,
+            occurrence: ItemOccurrenceId,
             expectedDate: LocalDate?,
             date: LocalDate,
             scope: ItemChangeScope,
-        ): Boolean {
-            if (occurrence == null) return reschedule(id = id, expectedDate = expectedDate, date = date)
+        ): TaskMoveResult {
             writes++
+            if (occurrenceMoveResult == TaskMoveResult.CompletedOnDate) return occurrenceMoveResult
             if (values.value.none { task ->
                 task.id == id && task.occurrenceId == occurrence && task.dueDate == expectedDate
             })
-                return false
+                return TaskMoveResult.Conflict
             values.value = values.value.map { task ->
                 if (task.id == id && task.occurrenceId == occurrence) task.copy(dueDate = date) else task
             }
-            return true
+            return occurrenceMoveResult
         }
 
         override suspend fun reschedule(id: Int, expectedDate: LocalDate?, date: LocalDate?): Boolean {

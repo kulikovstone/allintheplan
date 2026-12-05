@@ -13,6 +13,7 @@ import com.allintheplan.feature.item.api.model.Task
 import com.allintheplan.feature.item.api.recurrence.nextRecurrenceDates
 import com.allintheplan.feature.item.api.recurrence.recurrenceOrdinal
 import com.allintheplan.feature.item.api.repository.ITaskRepository
+import com.allintheplan.feature.item.api.repository.TaskMoveResult
 import com.allintheplan.feature.settings.api.database.rememberCreatedItemGroup
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.Flow
@@ -322,6 +323,39 @@ internal class TaskRepository(
         }
     }
 
+    override suspend fun moveCalendarOccurrence(
+        id: Int,
+        occurrence: ItemOccurrenceId,
+        expectedDate: LocalDate?,
+        date: LocalDate,
+        scope: ItemChangeScope,
+    ): TaskMoveResult = database.value.withWriteTransaction {
+        val record = dao.getRecord(id = id) ?: return@withWriteTransaction TaskMoveResult.Conflict
+        val schedule = record.schedules.find { schedule -> schedule.id == occurrence.scheduleId }
+            ?: return@withWriteTransaction TaskMoveResult.Conflict
+        val task = record.occurrence(schedule = schedule, date = occurrence.scheduledDate)
+            ?: return@withWriteTransaction TaskMoveResult.Conflict
+        if (task.dueDate != expectedDate) return@withWriteTransaction TaskMoveResult.Conflict
+        if (!task.isCompleted && scope == ItemChangeScope.ThisAndFollowing) {
+            val moved = moveFollowing(
+                record = record,
+                occurrence = occurrence,
+                expectedDate = expectedDate,
+                date = date,
+            )
+            return@withWriteTransaction if (moved) TaskMoveResult.MovedFollowing else TaskMoveResult.Conflict
+        }
+        if (task.isCompleted) {
+            val occupied = record.calendar(from = date, through = date).any { other ->
+                other.isCompleted && other.occurrenceId != null && other.occurrenceId != occurrence
+            }
+            if (occupied) return@withWriteTransaction TaskMoveResult.CompletedOnDate
+        }
+
+        saveMovedDate(record = record, occurrence = occurrence, date = date)
+        TaskMoveResult.MovedOccurrence
+    }
+
     private suspend fun moveFollowing(
         record: TaskRecord,
         occurrence: ItemOccurrenceId,
@@ -504,6 +538,11 @@ internal class TaskRepository(
         val schedule = record.schedules.find { schedule -> schedule.id == occurrence.scheduleId } ?: return false
         val event = record.occurrence(schedule = schedule, date = occurrence.scheduledDate) ?: return false
         if (event.dueDate != expectedDate) return false
+        saveMovedDate(record = record, occurrence = occurrence, date = date)
+        return true
+    }
+
+    private suspend fun saveMovedDate(record: TaskRecord, occurrence: ItemOccurrenceId, date: LocalDate) {
         val previous = record.exception(id = occurrence)
         dao.saveOccurrence(
             occurrence = previous.copy(
@@ -512,7 +551,6 @@ internal class TaskRepository(
                 }
             )
         )
-        return true
     }
 
     private suspend fun closeFrom(record: TaskRecord, boundary: Long) {

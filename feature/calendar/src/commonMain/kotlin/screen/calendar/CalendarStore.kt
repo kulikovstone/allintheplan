@@ -13,6 +13,7 @@ import com.allintheplan.feature.item.api.model.ItemType
 import com.allintheplan.feature.item.api.model.Task
 import com.allintheplan.feature.item.api.repository.IEventRepository
 import com.allintheplan.feature.item.api.repository.ITaskRepository
+import com.allintheplan.feature.item.api.repository.TaskMoveResult
 import com.allintheplan.feature.weather.api.model.WeatherForecast
 import com.allintheplan.feature.weather.api.repository.IWeatherRepository
 import kotlin.time.Clock
@@ -226,7 +227,7 @@ internal class CalendarStore(
                     date = intent.date,
                     occurrenceId = item.occurrenceId,
                 )
-                if (item.occurrenceId == null) {
+                if (item.occurrenceId == null || item is Task && item.isCompleted) {
                     move(move = request, undoing = false)
                 } else {
                     reduce(message = CalendarMessage.MoveChoice(value = request))
@@ -419,50 +420,66 @@ internal class CalendarStore(
         reduce(message = CalendarMessage.Moving(id = move.itemId, undoing = undoing))
         collectEffect(
             messages = flow {
-                val error = try {
-                    val items = when (move.type) {
-                        ItemType.Task -> repository
-                        ItemType.Event -> requireNotNull(value = eventRepository)
-                    }
-                    val expectedDate = if (undoing) move.date else move.previousDate
-                    val date = if (undoing) move.previousDate else move.date
-                    val updated = if (move.occurrenceId != null) {
-                        items.moveOccurrence(
-                            id = move.itemId,
-                            occurrence = move.occurrenceId,
-                            expectedDate = expectedDate,
-                            date = requireNotNull(value = date),
-                            scope = move.scope,
-                        )
-                    } else {
-                        items.reschedule(id = move.itemId, expectedDate = expectedDate, date = date)
-                    }
-                    if (updated) {
-                        null
-                    } else if (move.type == ItemType.Task && move.scope == ItemChangeScope.ThisAndFollowing) {
-                        Res.string.move_history_conflict
-                    } else {
-                        if (move.type == ItemType.Task) {
-                            Res.string.task_move_conflict
-                        } else {
-                            Res.string.event_move_conflict
-                        }
-                    }
+                val result = try {
+                    persistMove(move = move, undoing = undoing)
                 } catch (exception: CancellationException) {
                     throw exception
                 } catch (_: Exception) {
-                    if (undoing) {
+                    val error = if (undoing) {
                         Res.string.undo_move_error
                     } else {
                         if (move.type == ItemType.Task) Res.string.task_move_error else Res.string.event_move_error
                     }
+                    CalendarMessage.Moved(move = move, undoing = undoing, error = error)
                 }
-                emit(value = CalendarMessage.Moved(move = move, undoing = undoing, error = error))
-                if (error == null && !undoing) {
+                emit(value = result)
+                if (result.error == null && !undoing) {
                     delay(timeMillis = 3_000)
                     emit(value = CalendarMessage.ExpireUndo(token = move.token))
                 }
             }
         )
+    }
+
+    private suspend fun persistMove(move: CalendarMove, undoing: Boolean): CalendarMessage.Moved {
+        val expectedDate = if (undoing) move.date else move.previousDate
+        val date = if (undoing) move.previousDate else move.date
+        val moved = CalendarMessage.Moved(move = move, undoing = undoing)
+        if (move.type == ItemType.Task && move.occurrenceId != null) {
+            val result = repository.moveCalendarOccurrence(
+                id = move.itemId,
+                occurrence = move.occurrenceId,
+                expectedDate = expectedDate,
+                date = requireNotNull(value = date),
+                scope = move.scope,
+            )
+            return when (result) {
+                TaskMoveResult.MovedOccurrence -> moved.copy(move = move.copy(scope = ItemChangeScope.ThisOccurrence))
+                TaskMoveResult.MovedFollowing -> moved
+                TaskMoveResult.CompletedOnDate -> moved.copy(error = Res.string.completed_occurrence_on_date)
+                TaskMoveResult.Conflict -> moved.copy(
+                    error = if (move.scope == ItemChangeScope.ThisAndFollowing) {
+                        Res.string.move_history_conflict
+                    } else {
+                        Res.string.task_move_conflict
+                    },
+                )
+            }
+        }
+        val items = if (move.type == ItemType.Task) repository else requireNotNull(value = eventRepository)
+        val updated = if (move.occurrenceId == null) {
+            items.reschedule(id = move.itemId, expectedDate = expectedDate, date = date)
+        } else {
+            items.moveOccurrence(
+                id = move.itemId,
+                occurrence = move.occurrenceId,
+                expectedDate = expectedDate,
+                date = requireNotNull(value = date),
+                scope = move.scope,
+            )
+        }
+        if (updated) return moved
+        val error = if (move.type == ItemType.Task) Res.string.task_move_conflict else Res.string.event_move_conflict
+        return moved.copy(error = error)
     }
 }

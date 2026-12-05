@@ -70,6 +70,7 @@
     <string name="undo_move_error">Couldn't undo the move. Please try again.</string>
     <string name="move_history_conflict">This event changed, was deleted, or overlaps completed history. Reopen it and try again.</string>
     <string name="task_move_conflict">This task has changed or was deleted. Please try again.</string>
+    <string name="completed_occurrence_on_date">This task already has a completed occurrence on that day.</string>
     <string name="event_move_conflict">This event has changed or was deleted. Please try again.</string>
     <string name="task_move_error">Couldn't move this task. Please try again.</string>
     <string name="event_move_error">Couldn't move this event. Please try again.</string>

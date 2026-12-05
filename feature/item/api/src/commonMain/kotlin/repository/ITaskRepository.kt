@@ -13,6 +13,15 @@ interface ITaskRepository : IItemRepository<Task> {
 
     suspend fun setCompleted(id: Int, completed: Boolean)
 
+    /** A completed occurrence moves individually, even if it was completed after the calendar requested a scope. */
+    suspend fun moveCalendarOccurrence(
+        id: Int,
+        occurrence: ItemOccurrenceId,
+        expectedDate: LocalDate?,
+        date: LocalDate,
+        scope: ItemChangeScope,
+    ): TaskMoveResult
+
     override fun observeCalendar(from: LocalDate, through: LocalDate): Flow<List<Task>> = tasks
 
     fun observeTaskList(today: LocalDate): Flow<List<Task>> = tasks

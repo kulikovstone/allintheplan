@@ -4,6 +4,7 @@ import com.allintheplan.core.database.AppDatabase
 import com.allintheplan.core.database.open
 import com.allintheplan.feature.group.api.database.GroupEntity
 import com.allintheplan.feature.item.api.model.*
+import com.allintheplan.feature.item.api.repository.TaskMoveResult
 import kotlin.test.*
 import kotlin.time.Clock
 import kotlin.time.Instant
@@ -202,6 +203,75 @@ class TaskRecurrenceRepositoryTest {
     }
 
     @Test
+    fun `calendar moves a completed occurrence individually even when following was requested`() {
+        withRepository { repo, _ ->
+            val template = Task(name = "Workout", dueDate = date(day = 3), recurrence = weekly)
+            assertTrue(actual = repo.save(task = template))
+            val source = event(events = repo.events(), day = 3)
+            assertTrue(actual = repo.save(task = template))
+            val target = date(day = 5)
+            val otherTask = repo.events().single { task -> task.id != source.id && task.dueDate == target }
+            for (task in listOf(source, otherTask)) {
+                assertTrue(
+                    actual = repo.setOccurrenceCompleted(id = task.id, occurrence = id(task = task), completed = true)
+                )
+            }
+            val before = repo.events().associateBy(keySelector = Task::key)
+            val completed = before.getValue(key = source.key)
+            assertEquals(
+                expected = TaskMoveResult.MovedOccurrence,
+                actual = repo.moveCalendarOccurrence(
+                    id = source.id,
+                    occurrence = id(task = source),
+                    expectedDate = source.dueDate,
+                    date = target,
+                    scope = ItemChangeScope.ThisAndFollowing,
+                ),
+            )
+            assertEquals(
+                expected = before + (source.key to completed.copy(dueDate = target)),
+                actual = repo.events().associateBy(keySelector = Task::key),
+            )
+        }
+    }
+
+    @Test
+    fun `calendar detects a completed sibling across schedule revisions by its current date`() {
+        withRepository { repo, _ ->
+            assertTrue(actual = repo.save(task = Task(name = "Workout", dueDate = date(day = 3), recurrence = weekly)))
+            val old = repo.events()
+            val source = event(events = old, day = 3)
+            assertTrue(
+                actual = repo.setOccurrenceCompleted(id = source.id, occurrence = id(task = source), completed = true)
+            )
+            val revised = event(events = old, day = 10).copy(
+                recurrence = ItemRecurrence(frequency = RecurrenceFrequency.Daily)
+            )
+            assertTrue(actual = repo.save(task = revised))
+            val sibling = event(events = repo.events(), day = 10)
+            assertNotEquals(illegal = id(task = source).scheduleId, actual = id(task = sibling).scheduleId)
+            assertTrue(
+                actual = repo.setOccurrenceCompleted(id = sibling.id, occurrence = id(task = sibling), completed = true)
+            )
+            suspend fun move(task: Task, day: Int) = repo.moveCalendarOccurrence(
+                id = task.id,
+                occurrence = id(task = task),
+                expectedDate = task.dueDate,
+                date = date(day = day),
+                scope = ItemChangeScope.ThisOccurrence,
+            )
+            val before = repo.events()
+            assertEquals(expected = TaskMoveResult.CompletedOnDate, actual = move(task = source, day = 10))
+            assertEquals(expected = before, actual = repo.events())
+            assertEquals(expected = TaskMoveResult.MovedOccurrence, actual = move(task = sibling, day = 12))
+            val afterMove = repo.events()
+            assertEquals(expected = TaskMoveResult.CompletedOnDate, actual = move(task = source, day = 12))
+            assertEquals(expected = afterMove, actual = repo.events())
+            assertEquals(expected = TaskMoveResult.MovedOccurrence, actual = move(task = source, day = 10))
+        }
+    }
+
+    @Test
     fun `single moves keep stable identity completion and all other dates and support stale-safe undo`() {
         withRepository { repo, _ ->
             repo.save(task = Task(name = "Workout", dueDate = date(day = 3), recurrence = weekly))
@@ -355,14 +425,15 @@ class TaskRecurrenceRepositoryTest {
             val done = event(events = repo.events(), day = 3)
             repo.setOccurrenceCompleted(id = done.id, occurrence = id(task = done), completed = true)
             val selected = event(events = repo.events(), day = 10)
-            assertTrue(
-                actual = repo.moveOccurrence(
+            assertEquals(
+                expected = TaskMoveResult.MovedFollowing,
+                actual = repo.moveCalendarOccurrence(
                     id = selected.id,
                     occurrence = id(task = selected),
                     expectedDate = date(day = 10),
                     date = date(day = 11),
                     scope = ItemChangeScope.ThisAndFollowing,
-                )
+                ),
             )
             val events = repo.events()
             assertEquals(expected = listOf(3, 5, 11, 13, 18, 20), actual = events.map { task -> task.dueDate?.day })

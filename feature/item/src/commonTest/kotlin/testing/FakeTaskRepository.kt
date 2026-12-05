@@ -4,6 +4,7 @@ import com.allintheplan.feature.item.api.model.ItemChangeScope
 import com.allintheplan.feature.item.api.model.ItemOccurrenceId
 import com.allintheplan.feature.item.api.model.Task
 import com.allintheplan.feature.item.api.repository.ITaskRepository
+import com.allintheplan.feature.item.api.repository.TaskMoveResult
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll
@@ -82,6 +83,14 @@ internal class FakeTaskRepository(private val clock: Clock = Clock.System) : ITa
     override suspend fun deleteOverdueOccurrences(date: LocalDate, taskIds: Set<Int>) {
         error(message = "Unused")
     }
+
+    override suspend fun moveCalendarOccurrence(
+        id: Int,
+        occurrence: ItemOccurrenceId,
+        expectedDate: LocalDate?,
+        date: LocalDate,
+        scope: ItemChangeScope,
+    ): TaskMoveResult = error(message = "Unused")
 
     override suspend fun saveOccurrence(task: Task, scope: ItemChangeScope): Boolean {
         lastScope = scope
