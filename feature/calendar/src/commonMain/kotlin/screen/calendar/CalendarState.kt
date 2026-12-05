@@ -36,7 +36,7 @@ internal data class CalendarState(
     val error: StringResource? = null,
     val pendingMove: Int? = null,
     val pendingTaskUpdates: Set<Int> = emptySet(),
-    val quickDeleteConfirmation: Task? = null,
+    val deleteConfirmation: CalendarDeleteConfirmation? = null,
     val undo: CalendarMove? = null,
     val moveChoice: CalendarMove? = null,
     val now: Instant = Clock.System.now(),
@@ -50,6 +50,11 @@ internal data class CalendarState(
 
     fun canUndo(move: CalendarMove): Boolean {
         return pendingMove == null && (move.type != ItemType.Task || move.itemId !in pendingTaskUpdates)
+    }
+
+    fun canDeleteOverdueOccurrences(taskIds: Set<Int>): Boolean {
+        return taskIds.isNotEmpty() && pendingMove == null && moveChoice == null &&
+            taskIds.none(predicate = pendingTaskUpdates::contains)
     }
 
     val weatherByDate
@@ -111,6 +116,14 @@ internal data class CalendarState(
 
     val sidebarUntimedTasks: List<Task>
         get() = sidebarTasks.filter { task -> !task.isCompleted && (selectedDate == null || !task.isRecurring) }
+
+    val overdueRecurringTaskIds: Set<Int>
+        get() = if (selectedDate != null && selectedDate < today) {
+            sidebarRecurringTasks.filter { task -> task.occurrenceId != null }
+                .mapTo(destination = mutableSetOf(), transform = Task::id)
+        } else {
+            emptySet()
+        }
 
     val sidebarCompletedTasks: List<Task>
         get() = sidebarTasks
@@ -201,6 +214,12 @@ internal val Task.isRecurring: Boolean
 
 private val Task.repeatsDaily: Boolean
     get() = recurrence?.frequency == RecurrenceFrequency.Daily
+
+internal sealed interface CalendarDeleteConfirmation {
+    data class Single(val task: Task) : CalendarDeleteConfirmation
+
+    data class AllOverdue(val date: LocalDate) : CalendarDeleteConfirmation
+}
 
 internal data class CalendarMove(
     val token: Long,

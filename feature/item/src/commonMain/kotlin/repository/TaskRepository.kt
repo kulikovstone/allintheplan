@@ -431,6 +431,22 @@ internal class TaskRepository(
         }
     }
 
+    override suspend fun deleteOverdueOccurrences(date: LocalDate, taskIds: Set<Int>) {
+        database.value.withWriteTransaction {
+            require(value = date < clock.now().toLocalDateTime(timeZone = timeZone()).date)
+            for (id in taskIds) {
+                val record = dao.getRecord(id = id) ?: continue
+                val pending = record.calendar(from = date, through = date)
+                    .filterNot(predicate = Task::isCompleted)
+                    .mapNotNull(transform = Task::occurrenceId)
+                for (occurrence in pending) {
+                    skipOccurrence(record = record, occurrence = occurrence)
+                }
+                if (pending.isNotEmpty()) refreshSeriesCompletion(id = id)
+            }
+        }
+    }
+
     private suspend fun skipOccurrence(record: TaskRecord, occurrence: ItemOccurrenceId) {
         dao.saveOccurrence(occurrence = record.exception(id = occurrence).copy(skipped = true, completedAt = null))
     }

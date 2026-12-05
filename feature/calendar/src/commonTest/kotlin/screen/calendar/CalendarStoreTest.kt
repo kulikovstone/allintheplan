@@ -38,6 +38,70 @@ class CalendarStoreTest {
     private val created = Instant.parse(input = "2026-10-01T10:00:00Z")
 
     @Test
+    fun `delete all needs a selected past day with pending recurring tasks and confirmation`(): TestResult = runTest {
+        val past = LocalDate(year = 2026, month = 10, day = 29)
+        val future = LocalDate(year = 2026, month = 10, day = 31)
+        fun occurrence(date: LocalDate) = Task(
+            id = 1,
+            name = "Workout",
+            dueDate = date,
+            recurrence = ItemRecurrence(frequency = RecurrenceFrequency.Daily),
+            occurrenceId = ItemOccurrenceId(scheduleId = 2, scheduledDate = date),
+        )
+        val history = occurrence(date = past).copy(
+            id = 3,
+            occurrenceId = ItemOccurrenceId(scheduleId = 3, scheduledDate = past),
+            completedAt = created,
+        )
+        val ordinary = Task(id = 4, name = "Read", dueDate = past)
+        val retained = listOf(occurrence(date = today), occurrence(date = future), history, ordinary)
+        val repository = Tasks(tasks = retained + occurrence(date = past))
+        CalendarStore(
+            repository = repository,
+            groups = Groups(),
+            dispatcher = StandardTestDispatcher(scheduler = testScheduler),
+            today = { today },
+        ).use { store ->
+            for (date in listOf(today, future)) {
+                store.accept(intent = CalendarIntent.SelectDay(date = date))
+                store.accept(intent = CalendarIntent.PrepareDeleteAllOverdue(date = date))
+                runCurrent()
+                assertTrue(actual = store.state.value.overdueRecurringTaskIds.isEmpty())
+                assertNull(actual = store.state.value.deleteConfirmation)
+            }
+            store.accept(intent = CalendarIntent.SelectDay(date = past))
+            val prepare = CalendarIntent.PrepareDeleteAllOverdue(date = past)
+            store.accept(intent = prepare)
+            runCurrent()
+            assertEquals(expected = setOf(element = 1), actual = store.state.value.overdueRecurringTaskIds)
+            assertEquals(
+                expected = CalendarDeleteConfirmation.AllOverdue(date = past),
+                actual = store.state.value.deleteConfirmation,
+            )
+            store.accept(intent = CalendarIntent.DismissDelete)
+            store.accept(intent = CalendarIntent.ConfirmDelete)
+            runCurrent()
+            assertEquals(expected = 0, actual = repository.writes)
+
+            store.accept(intent = prepare)
+            store.accept(intent = CalendarIntent.SelectDay(date = today))
+            store.accept(intent = CalendarIntent.ConfirmDelete)
+            runCurrent()
+            assertEquals(expected = 0, actual = repository.writes)
+
+            store.accept(intent = CalendarIntent.SelectDay(date = past))
+            store.accept(intent = prepare)
+            store.accept(intent = CalendarIntent.ConfirmDelete)
+            store.accept(intent = CalendarIntent.ConfirmDelete)
+            runCurrent()
+            assertEquals(expected = 1, actual = repository.writes)
+            assertEquals(expected = retained, actual = repository.values.value)
+            assertTrue(actual = store.state.value.overdueRecurringTaskIds.isEmpty())
+            assertTrue(actual = store.state.value.pendingTaskUpdates.isEmpty())
+        }
+    }
+
+    @Test
     fun `year navigation preserves the displayed month and selected day`(): TestResult {
         return runTest {
             CalendarStore(
@@ -935,6 +999,13 @@ class CalendarStoreTest {
 
         override suspend fun delete(id: Int) {
             values.value = values.value.filter { task -> task.id != id }
+        }
+
+        override suspend fun deleteOverdueOccurrences(date: LocalDate, taskIds: Set<Int>) {
+            writes++
+            values.value = values.value.filterNot { task ->
+                task.id in taskIds && task.dueDate == date && task.occurrenceId != null && !task.isCompleted
+            }
         }
 
         override suspend fun setCompleted(id: Int, completed: Boolean) {

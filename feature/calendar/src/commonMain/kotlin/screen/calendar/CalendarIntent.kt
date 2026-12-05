@@ -45,9 +45,11 @@ internal sealed interface CalendarIntent {
 
     data class PrepareQuickDelete(val id: Int, val occurrenceId: ItemOccurrenceId) : CalendarIntent
 
-    data object ConfirmQuickDelete : CalendarIntent
+    data class PrepareDeleteAllOverdue(val date: LocalDate) : CalendarIntent
 
-    data object DismissQuickDelete : CalendarIntent
+    data object ConfirmDelete : CalendarIntent
+
+    data object DismissDelete : CalendarIntent
 
     data class ConfirmMove(val scope: ItemChangeScope) : CalendarIntent
 

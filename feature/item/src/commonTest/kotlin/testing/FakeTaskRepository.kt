@@ -79,6 +79,10 @@ internal class FakeTaskRepository(private val clock: Clock = Clock.System) : ITa
         values.value = values.value.filter { task -> task.id != id }
     }
 
+    override suspend fun deleteOverdueOccurrences(date: LocalDate, taskIds: Set<Int>) {
+        error(message = "Unused")
+    }
+
     override suspend fun saveOccurrence(task: Task, scope: ItemChangeScope): Boolean {
         lastScope = scope
         return save(task = task)

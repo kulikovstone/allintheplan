@@ -252,6 +252,24 @@ internal fun timedCalendarPreviewState(): CalendarState {
     )
 }
 
+@Preview(name = "Calendar – overdue recurring tasks", widthDp = 340, heightDp = 640, showBackground = true)
+@Composable
+private fun CalendarOverdueTasksPreview() {
+    val state = timedCalendarPreviewState().copy(
+        today = LocalDate(year = 2026, month = 11, day = 7),
+        now = Instant.parse(input = "2026-11-07T12:00:00Z"),
+    )
+    AppTheme(darkTheme = false) {
+        CalendarDayList(
+            state = state,
+            onIntent = {},
+            onOpenTask = {},
+            onFilterByGroup = {},
+            drag = CalendarDragState(),
+        )
+    }
+}
+
 @Preview(name = "Calendar – completed day, weather and holiday", widthDp = 1440, heightDp = 900)
 @Composable
 private fun CalendarCompletedDayPreview() {

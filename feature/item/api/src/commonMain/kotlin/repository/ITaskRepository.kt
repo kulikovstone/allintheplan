@@ -32,4 +32,7 @@ interface ITaskRepository : IItemRepository<Task> {
         occurrence: ItemOccurrenceId,
         expectedDate: LocalDate,
     ): Boolean = false
+
+    /** Skips unfinished occurrences of these tasks whose effective due date is the given past day. */
+    suspend fun deleteOverdueOccurrences(date: LocalDate, taskIds: Set<Int>)
 }

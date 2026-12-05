@@ -18,6 +18,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.allintheplan.feature.calendar.resources.*
+import com.allintheplan.feature.calendar.screen.calendar.CalendarDeleteConfirmation
 import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
 import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
 import com.allintheplan.feature.calendar.screen.calendar.CalendarState
@@ -145,18 +146,42 @@ internal fun CalendarDesktopScreen(
                 },
             )
         }
-        val task = state.quickDeleteConfirmation
-        val date = task?.dueDate
-        if (task != null && date != null) {
-            val dateLabel = AppTheme.dates.dateWithYear.format(value = date)
-            AppConfirmationDialog(
-                title = stringResource(resource = Res.string.delete_task_occurrence),
-                message = stringResource(Res.string.delete_occurrence_message, task.name, dateLabel),
-                confirmText = stringResource(resource = Res.string.delete),
-                onConfirm = { onIntent(CalendarIntent.ConfirmQuickDelete) },
-                onDismiss = { onIntent(CalendarIntent.DismissQuickDelete) },
+        state.deleteConfirmation?.let { confirmation ->
+            CalendarDeleteDialog(
+                confirmation = confirmation,
+                onConfirm = { onIntent(CalendarIntent.ConfirmDelete) },
+                onDismiss = { onIntent(CalendarIntent.DismissDelete) },
             )
         }
+    }
+}
+
+@Composable
+private fun CalendarDeleteDialog(
+    confirmation: CalendarDeleteConfirmation,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val dates = AppTheme.dates.dateWithYear
+    when (confirmation) {
+        is CalendarDeleteConfirmation.Single -> {
+            val task = confirmation.task
+            val date = task.dueDate ?: return
+            AppConfirmationDialog(
+                title = stringResource(resource = Res.string.delete_task_occurrence),
+                message = stringResource(Res.string.delete_occurrence_message, task.name, dates.format(value = date)),
+                confirmText = stringResource(resource = Res.string.delete),
+                onConfirm = onConfirm,
+                onDismiss = onDismiss,
+            )
+        }
+        is CalendarDeleteConfirmation.AllOverdue -> AppConfirmationDialog(
+            title = stringResource(resource = Res.string.delete_all_title),
+            message = stringResource(Res.string.delete_all_message, dates.format(value = confirmation.date)),
+            confirmText = stringResource(resource = Res.string.delete_all),
+            onConfirm = onConfirm,
+            onDismiss = onDismiss,
+        )
     }
 }
 

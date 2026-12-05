@@ -266,36 +266,61 @@ internal class CalendarStore(
                     !task.canQuickDelete ||
                         current.pendingMove != null ||
                         current.moveChoice != null ||
-                        current.quickDeleteConfirmation != null ||
+                        current.deleteConfirmation != null ||
                         task.id in current.pendingTaskUpdates
                 ) return
-                reduce(message = CalendarMessage.QuickDeleteConfirmation(task = task))
+                val confirmation = CalendarDeleteConfirmation.Single(task = task)
+                reduce(message = CalendarMessage.DeleteConfirmation(value = confirmation))
             }
-            CalendarIntent.DismissQuickDelete -> reduce(message = CalendarMessage.QuickDeleteConfirmation(task = null))
-            CalendarIntent.ConfirmQuickDelete -> {
-                val task = state.value.quickDeleteConfirmation ?: return
-                val occurrence = task.occurrenceId ?: return
-                val date = task.dueDate ?: return
-                reduce(message = CalendarMessage.QuickDeleteConfirmation(task = null))
-                reduce(message = CalendarMessage.UpdatingTask(id = task.id))
-                launchEffect {
-                    val deleted = try {
-                        repository.quickDeleteOccurrence(
-                            id = task.id,
-                            occurrence = occurrence,
-                            expectedDate = date,
-                        )
-                    } catch (exception: CancellationException) {
-                        throw exception
-                    } catch (_: Exception) {
-                        false
-                    }
-                    CalendarMessage.QuickDeleteFinished(
-                        id = task.id,
-                        occurrenceId = occurrence,
-                        failed = !deleted,
-                    )
+            is CalendarIntent.PrepareDeleteAllOverdue -> {
+                val current = state.value
+                if (current.deleteConfirmation != null || current.selectedDate != intent.date) return
+                if (current.canDeleteOverdueOccurrences(taskIds = current.overdueRecurringTaskIds)) {
+                    val confirmation = CalendarDeleteConfirmation.AllOverdue(date = intent.date)
+                    reduce(message = CalendarMessage.DeleteConfirmation(value = confirmation))
                 }
+            }
+            CalendarIntent.DismissDelete -> reduce(message = CalendarMessage.DeleteConfirmation(value = null))
+            CalendarIntent.ConfirmDelete -> {
+                val confirmation = state.value.deleteConfirmation ?: return
+                reduce(message = CalendarMessage.DeleteConfirmation(value = null))
+                when (confirmation) {
+                    is CalendarDeleteConfirmation.Single -> quickDelete(task = confirmation.task)
+                    is CalendarDeleteConfirmation.AllOverdue -> deleteOverdueOccurrences(date = confirmation.date)
+                }
+            }
+        }
+    }
+
+    private fun quickDelete(task: Task) {
+        val occurrence = task.occurrenceId ?: return
+        val date = task.dueDate ?: return
+        reduce(message = CalendarMessage.UpdatingTask(id = task.id))
+        launchEffect {
+            val deleted = try {
+                repository.quickDeleteOccurrence(id = task.id, occurrence = occurrence, expectedDate = date)
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (_: Exception) {
+                false
+            }
+            CalendarMessage.QuickDeleteFinished(id = task.id, occurrenceId = occurrence, failed = !deleted)
+        }
+    }
+
+    private fun deleteOverdueOccurrences(date: LocalDate) {
+        val current = state.value
+        val taskIds = current.overdueRecurringTaskIds
+        if (date != current.selectedDate || !current.canDeleteOverdueOccurrences(taskIds = taskIds)) return
+        reduce(message = CalendarMessage.DeletingOverdue(taskIds = taskIds))
+        launchEffect {
+            try {
+                repository.deleteOverdueOccurrences(date = date, taskIds = taskIds)
+                CalendarMessage.OverdueDeleted(taskIds = taskIds, failed = false)
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (_: Exception) {
+                CalendarMessage.OverdueDeleted(taskIds = taskIds, failed = true)
             }
         }
     }

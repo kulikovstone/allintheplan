@@ -25,6 +25,7 @@ import com.allintheplan.feature.calendar.resources.*
 import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
 import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
 import com.allintheplan.feature.calendar.screen.calendar.CalendarState
+import com.allintheplan.ui.component.AppEditorButton
 import com.allintheplan.ui.component.AppVerticalScrollbar
 import com.allintheplan.ui.icon.AppIcons
 import com.allintheplan.ui.theme.AppTheme
@@ -148,8 +149,24 @@ internal fun CalendarDayList(
                         )
                         if (recurringExpanded) Spacer(modifier = Modifier.height(height = 8.dp))
                     }
-                if (recurringExpanded)
+                if (recurringExpanded) {
                     calendarDayEntries(entries = recurring, entry = entry)
+                    val overdueTaskIds = state.overdueRecurringTaskIds
+                    if (date != null && overdueTaskIds.isNotEmpty()) {
+                        item(key = "delete-all-overdue") {
+                            AppEditorButton(
+                                label = stringResource(resource = Res.string.delete_all),
+                                icon = AppIcons.Delete,
+                                onClick = { onIntent(CalendarIntent.PrepareDeleteAllOverdue(date = date)) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .wrapContentWidth(align = Alignment.End),
+                                enabled = state.canDeleteOverdueOccurrences(taskIds = overdueTaskIds),
+                                destructive = true,
+                            )
+                        }
+                    }
+                }
                 if (events.isNotEmpty())
                     item(key = "events-heading") {
                         if (recurring.isNotEmpty()) Spacer(modifier = Modifier.height(height = sectionGap))

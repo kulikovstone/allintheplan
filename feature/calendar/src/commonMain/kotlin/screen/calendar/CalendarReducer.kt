@@ -61,7 +61,11 @@ internal sealed interface CalendarMessage {
 
     data class Completed(val id: Int, val failed: Boolean) : CalendarMessage
 
-    data class QuickDeleteConfirmation(val task: Task?) : CalendarMessage
+    data class DeleteConfirmation(val value: CalendarDeleteConfirmation?) : CalendarMessage
+
+    data class DeletingOverdue(val taskIds: Set<Int>) : CalendarMessage
+
+    data class OverdueDeleted(val taskIds: Set<Int>, val failed: Boolean) : CalendarMessage
 
     data class QuickDeleteFinished(
         val id: Int,
@@ -165,7 +169,14 @@ internal fun reduceCalendar(state: CalendarState, message: CalendarMessage): Cal
             pendingTaskUpdates = state.pendingTaskUpdates - message.id,
             error = if (message.failed) Res.string.task_update_error else state.error,
         )
-        is CalendarMessage.QuickDeleteConfirmation -> state.copy(quickDeleteConfirmation = message.task)
+        is CalendarMessage.DeleteConfirmation -> state.copy(deleteConfirmation = message.value)
+        is CalendarMessage.DeletingOverdue -> state.copy(
+            pendingTaskUpdates = state.pendingTaskUpdates + message.taskIds,
+        )
+        is CalendarMessage.OverdueDeleted -> state.copy(
+            pendingTaskUpdates = state.pendingTaskUpdates - message.taskIds,
+            error = if (message.failed) Res.string.overdue_delete_error else state.error,
+        )
         is CalendarMessage.QuickDeleteFinished -> {
             val pending = state.pendingTaskUpdates - message.id
             if (message.failed) {

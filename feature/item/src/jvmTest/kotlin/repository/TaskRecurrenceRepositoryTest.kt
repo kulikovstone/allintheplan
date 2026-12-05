@@ -48,6 +48,47 @@ class TaskRecurrenceRepositoryTest {
     }
 
     @Test
+    fun `bulk deletion skips just the pending occurrences due on the selected past day`() {
+        withRepository { repo, _ ->
+            val day = date(day = 3)
+            val daily = ItemRecurrence(frequency = RecurrenceFrequency.Daily)
+            repo.save(task = Task(name = "Walk", dueDate = date(day = 1), recurrence = daily))
+            repo.save(task = Task(name = "Read", dueDate = date(day = 1), recurrence = daily, quickDelete = true))
+            repo.save(task = Task(name = "Appointment", dueDate = day))
+            val original = repo.events()
+            val walks = original.filter { task -> task.name == "Walk" }
+            val books = original.filter { task -> task.name == "Read" }
+            suspend fun move(task: Task, to: LocalDate) {
+                assertTrue(
+                    actual = repo.moveOccurrence(
+                        id = task.id,
+                        occurrence = id(task = task),
+                        expectedDate = task.dueDate,
+                        date = to,
+                        scope = ItemChangeScope.ThisOccurrence,
+                    )
+                )
+            }
+            move(task = event(events = walks, day = 1), to = day)
+            move(task = event(events = walks, day = 2), to = day)
+            move(task = event(events = books, day = 3), to = date(day = 5))
+            move(task = event(events = books, day = 2), to = day)
+            val completed = event(events = walks, day = 1)
+            repo.setOccurrenceCompleted(id = completed.id, occurrence = id(task = completed), completed = true)
+
+            val before = repo.events()
+            val expected = before.filterNot { task ->
+                task.dueDate == day && task.occurrenceId != null && !task.isCompleted
+            }
+            assertEquals(expected = 3, actual = before.size - expected.size)
+            val taskIds = before.mapTo(destination = mutableSetOf(), transform = Task::id)
+            repo.deleteOverdueOccurrences(date = day, taskIds = taskIds)
+            repo.deleteOverdueOccurrences(date = day, taskIds = taskIds)
+            assertEquals(expected = expected, actual = repo.events())
+        }
+    }
+
+    @Test
     fun `quick delete skips only the selected pending occurrence and protects completed occurrences`() {
         withRepository { repo, _ ->
             repo.save(task = Task(name = "Workout", dueDate = date(day = 3), recurrence = weekly, quickDelete = true))
