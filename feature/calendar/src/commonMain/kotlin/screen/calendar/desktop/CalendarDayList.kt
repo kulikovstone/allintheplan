@@ -137,8 +137,39 @@ internal fun CalendarDayList(
                                 .padding(bottom = 24.dp)
                         )
                     }
+                if (events.isNotEmpty())
+                    item(key = "events-heading") {
+                        CalendarSidebarSectionHeader(
+                            title = stringResource(Res.string.events_count, events.size),
+                            expanded = eventsExpanded,
+                            onToggle = { eventsExpanded = !eventsExpanded },
+                            modifier = Modifier
+                                .padding(paddingValues = calendarSidebarContentPadding)
+                                .testTag(tag = "calendar-sidebar-events-heading"),
+                        )
+                    }
+                if (eventsExpanded)
+                    calendarDayEntries(entries = events, entry = entry, eventSpacing = true)
+                if (mainTasks.isNotEmpty())
+                    item(key = "tasks-heading") {
+                        if (events.isNotEmpty()) Spacer(modifier = Modifier.height(height = sectionGap))
+                        CalendarSidebarSectionHeader(
+                            title = stringResource(Res.string.tasks_count, mainTasks.size),
+                            expanded = tasksExpanded,
+                            onToggle = { tasksExpanded = !tasksExpanded },
+                            modifier = Modifier
+                                .padding(paddingValues = calendarSidebarContentPadding)
+                                .testTag(tag = "calendar-sidebar-tasks-heading"),
+                        )
+                        if (tasksExpanded) Spacer(modifier = Modifier.height(height = 8.dp))
+                    }
+                if (tasksExpanded)
+                    calendarDayEntries(entries = mainTasks, entry = entry)
                 if (recurring.isNotEmpty())
                     item(key = "recurring-heading") {
+                        if (events.isNotEmpty() || mainTasks.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(height = sectionGap))
+                        }
                         CalendarSidebarSectionHeader(
                             title = stringResource(Res.string.recurring_count, recurring.size),
                             expanded = recurringExpanded,
@@ -167,49 +198,9 @@ internal fun CalendarDayList(
                         }
                     }
                 }
-                if (events.isNotEmpty())
-                    item(key = "events-heading") {
-                        if (recurring.isNotEmpty()) Spacer(modifier = Modifier.height(height = sectionGap))
-                        CalendarSidebarSectionHeader(
-                            title = stringResource(Res.string.events_count, events.size),
-                            expanded = eventsExpanded,
-                            onToggle = { eventsExpanded = !eventsExpanded },
-                            modifier = Modifier
-                                .padding(paddingValues = calendarSidebarContentPadding)
-                                .testTag(tag = "calendar-sidebar-events-heading"),
-                        )
-                        if (eventsExpanded) Spacer(modifier = Modifier.height(height = 4.dp))
-                    }
-                if (eventsExpanded)
-                    calendarDayEntries(entries = events, entry = entry, eventSpacing = true)
-                if (mainTasks.isNotEmpty())
-                    item(key = "tasks-heading") {
-                        if (events.isNotEmpty()) {
-                            val gap = if (eventsExpanded) sectionGap - 4.dp else sectionGap
-                            Spacer(modifier = Modifier.height(height = gap))
-                        } else if (recurring.isNotEmpty()) {
-                            Spacer(modifier = Modifier.height(height = sectionGap))
-                        }
-                        CalendarSidebarSectionHeader(
-                            title = stringResource(Res.string.tasks_count, mainTasks.size),
-                            expanded = tasksExpanded,
-                            onToggle = { tasksExpanded = !tasksExpanded },
-                            modifier = Modifier
-                                .padding(paddingValues = calendarSidebarContentPadding)
-                                .testTag(tag = "calendar-sidebar-tasks-heading"),
-                        )
-                        if (tasksExpanded) Spacer(modifier = Modifier.height(height = 8.dp))
-                    }
-                if (tasksExpanded)
-                    calendarDayEntries(entries = mainTasks, entry = entry)
                 if (completed.isNotEmpty())
                     item(key = "completed-heading") {
-                        if (mainTasks.isNotEmpty()) {
-                            Spacer(modifier = Modifier.height(height = sectionGap))
-                        } else if (events.isNotEmpty()) {
-                            val gap = if (eventsExpanded) sectionGap - 4.dp else sectionGap
-                            Spacer(modifier = Modifier.height(height = gap))
-                        } else if (recurring.isNotEmpty()) {
+                        if (events.isNotEmpty() || mainTasks.isNotEmpty() || recurring.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(height = sectionGap))
                         }
                         CalendarSidebarSectionHeader(
@@ -237,10 +228,10 @@ private fun LazyListScope.calendarDayEntries(
     eventSpacing: Boolean = false,
 ) {
     items(items = entries, key = CalendarItem::key) { item ->
-        entry(item)
         if (eventSpacing) {
             Spacer(modifier = Modifier.height(height = 4.dp))
         }
+        entry(item)
     }
 }
 
