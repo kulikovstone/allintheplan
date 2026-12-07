@@ -29,6 +29,7 @@ internal data class CalendarState(
     val month: YearMonth = today.yearMonth,
     val selectedDate: LocalDate? = today,
     val tasks: List<Task> = emptyList(),
+    /** In usage order from the group repository. */
     val groups: List<Group> = emptyList(),
     val events: List<Event> = emptyList(),
     val isLoading: Boolean = true,
@@ -108,10 +109,12 @@ internal data class CalendarState(
             ?: undatedTasks
 
     val sidebarRecurringTasks: List<Task>
-        get() = if (selectedDate == null) {
-            emptyList()
-        } else {
-            sidebarTasks.filter { task -> !task.isCompleted && task.isRecurring }
+        get() {
+            if (selectedDate == null) return emptyList()
+            val groupRanks = groups.mapIndexed { index, group -> group.id to index }.toMap()
+            return sidebarTasks
+                .filter { task -> !task.isCompleted && task.isRecurring }
+                .sortedBy { task -> groupRanks[task.groupId] ?: groups.size }
         }
 
     val sidebarUntimedTasks: List<Task>

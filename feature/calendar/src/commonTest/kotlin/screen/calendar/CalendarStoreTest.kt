@@ -41,6 +41,44 @@ class CalendarStoreTest {
     private val created = Instant.parse(input = "2026-10-01T10:00:00Z")
 
     @Test
+    fun `recurring tasks follow group usage updates and keep their order within each group`(): TestResult = runTest {
+        val reading = Group(id = 1, name = "Books", color = GroupColor.Green)
+        val health = Group(id = 2, name = "Health", color = GroupColor.Blue)
+        val groups = Groups()
+        groups.byUsage.value = listOf(health, reading)
+        fun recurring(id: Int, group: Group?, ageHours: Int = 0) = Task(
+            id = id,
+            name = "Task $id",
+            dueDate = today,
+            groupId = group?.id,
+            createdAt = created - ageHours.hours,
+            recurrence = ItemRecurrence(frequency = RecurrenceFrequency.Daily),
+        )
+        val tasks = listOf(
+            recurring(id = 3, group = reading),
+            recurring(id = 5, group = null),
+            recurring(id = 1, group = health),
+            recurring(id = 6, group = reading, ageHours = 2),
+            recurring(id = 2, group = null),
+            recurring(id = 4, group = reading),
+        )
+        CalendarStore(
+            repository = Tasks(tasks = tasks),
+            groups = groups,
+            dispatcher = StandardTestDispatcher(scheduler = testScheduler),
+            today = { today },
+        ).use { store ->
+            runCurrent()
+            fun recurringIds() = store.state.value.sidebarRecurringItems.map(transform = CalendarItem::id)
+            assertEquals(expected = listOf(1, 4, 3, 6, 5, 2), actual = recurringIds())
+
+            groups.byUsage.value = listOf(reading, health)
+            runCurrent()
+            assertEquals(expected = listOf(4, 3, 6, 1, 5, 2), actual = recurringIds())
+        }
+    }
+
+    @Test
     fun `delete all needs a selected past day with pending recurring tasks and confirmation`(): TestResult = runTest {
         val past = LocalDate(year = 2026, month = 10, day = 29)
         val future = LocalDate(year = 2026, month = 10, day = 31)
@@ -1116,10 +1154,13 @@ class CalendarStoreTest {
 
     private class Groups : IGroupRepository {
         var subscriptions = 0
-        override val groups = flow<List<Group>> {
+        override val groups = MutableStateFlow(value = emptyList<Group>())
+        val byUsage = MutableStateFlow(value = emptyList<Group>())
+
+        override fun observeGroupsByUsage() = flow {
             subscriptions++
             try {
-                emitAll(flow = MutableStateFlow(value = emptyList<Group>()))
+                emitAll(flow = byUsage)
             } finally {
                 subscriptions--
             }

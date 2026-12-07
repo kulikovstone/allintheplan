@@ -188,8 +188,12 @@ internal class CalendarStore(
                             }
                         }
                     }
+                val groupsByUsage = state
+                    .map { state -> state.today }
+                    .distinctUntilChanged()
+                    .flatMapLatest { groups.observeGroupsByUsage() }
                 observation = collectEffect(
-                    messages = combine(flow = events, flow2 = groups.groups, flow3 = calendarEvents) {
+                    messages = combine(flow = events, flow2 = groupsByUsage, flow3 = calendarEvents) {
                             tasks,
                             groups,
                             savedEvents ->

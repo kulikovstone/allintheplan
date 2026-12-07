@@ -30,7 +30,7 @@ internal class GroupRepository(
         )
     }
 
-    fun observeGroupsByUsage() = flow {
+    override fun observeGroupsByUsage() = flow {
         val monthAgo = clock.now().minus(
             value = 1,
             unit = DateTimeUnit.MONTH,

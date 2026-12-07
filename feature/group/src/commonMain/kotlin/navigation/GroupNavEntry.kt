@@ -14,7 +14,6 @@ import com.allintheplan.feature.group.api.GroupEditorRoute
 import com.allintheplan.feature.group.api.GroupSelectionRoute
 import com.allintheplan.feature.group.api.GroupsRoute
 import com.allintheplan.feature.group.api.repository.IGroupRepository
-import com.allintheplan.feature.group.repository.GroupRepository
 import com.allintheplan.feature.group.resources.*
 import com.allintheplan.feature.group.screen.group_editor.GroupEditorScreen
 import com.allintheplan.feature.group.screen.group_editor.GroupEditorStore
@@ -28,7 +27,7 @@ import org.koin.compose.koinInject
 internal class GroupNavEntry : INavEntry {
     override fun register(scope: EntryProviderScope<NavKey>, navigator: IAppNavigator) {
         scope.entry<GroupSelectionRoute> { route ->
-            val repository = koinInject<GroupRepository>()
+            val repository = koinInject<IGroupRepository>()
             val noGroupLabel = rememberUpdatedState(newValue = stringResource(resource = Res.string.no_group))
             val store = rememberNavEntryResource(key = "group-selection") {
                 GroupSelectionStore(

@@ -28,6 +28,8 @@ internal class FakeGroupRepository : IGroupRepository {
         }
     }
 
+    override fun observeGroupsByUsage() = groups
+
     override suspend fun getById(id: Int): Group? {
         if (failRead) error(message = "Storage unavailable")
         return group
