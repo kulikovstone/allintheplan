@@ -25,6 +25,7 @@ import com.allintheplan.feature.calendar.resources.*
 import com.allintheplan.feature.calendar.screen.calendar.CalendarIntent
 import com.allintheplan.feature.calendar.screen.calendar.CalendarItem
 import com.allintheplan.feature.calendar.screen.calendar.CalendarState
+import com.allintheplan.feature.group.api.model.Group
 import com.allintheplan.ui.component.AppEditorButton
 import com.allintheplan.ui.component.AppVerticalScrollbar
 import com.allintheplan.ui.icon.AppIcons
@@ -95,7 +96,7 @@ internal fun CalendarDayList(
     val completed = state.sidebarCompletedItems
     val isDayCompleted = state.isSelectedDayCompleted
     val entry: @Composable (CalendarItem) -> Unit = { item ->
-        CalendarDayEntry(
+        CalendarSidebarEntry(
             item = item,
             state = state,
             drag = drag,
@@ -236,23 +237,30 @@ private fun LazyListScope.calendarDayEntries(
 }
 
 @Composable
-internal fun CalendarDayEntry(
+internal fun CalendarSidebarEntry(
     item: CalendarItem,
     state: CalendarState,
     drag: CalendarDragState,
     onIntent: (CalendarIntent) -> Unit,
     onOpenTask: (CalendarItem) -> Unit,
     onFilterByGroup: (Int) -> Unit,
+    group: Group? = state.groups.find { group -> group.id == item.groupId },
+    inTaskList: Boolean = false,
 ) {
     val date = state.selectedDate ?: item.dueDate
     val quickDelete = (item as? CalendarItem.TaskItem)?.task?.quickDeleteIntent()
     val enabled = !item.isHoliday &&
         (item.isEvent || item.id !in state.pendingTaskUpdates) &&
         state.pendingMove == null
-    val tag = if (item is CalendarItem.TaskItem) "calendar-task-${item.key}" else "calendar-${item.key}"
+    val tag = when {
+        inTaskList -> "calendar-list-task-${item.key}"
+        item is CalendarItem.TaskItem -> "calendar-task-${item.key}"
+        else -> "calendar-${item.key}"
+    }
     CalendarTaskRow(
         task = item,
-        group = state.groups.find { group -> group.id == item.groupId },
+        group = group,
+        inTaskList = inTaskList,
         onOpenTask = { onOpenTask(item) },
         onFilterByGroup = onFilterByGroup,
         onFilterByDate = { selected -> onIntent(CalendarIntent.FilterByDate(date = selected)) },

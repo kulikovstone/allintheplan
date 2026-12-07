@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.Icon
@@ -17,12 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.allintheplan.feature.calendar.resources.*
@@ -40,7 +36,6 @@ import com.allintheplan.ui.component.AppTextField
 import com.allintheplan.ui.component.AppVerticalScrollbar
 import com.allintheplan.ui.icon.AppIcons
 import com.allintheplan.ui.theme.AppTheme
-import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -187,14 +182,14 @@ internal fun CalendarSidebar(
                 } else {
                     val scroll = rememberLazyListState()
                     val groupsById = state.groups.associateBy(keySelector = Group::id)
-                    Box(modifier = Modifier.weight(weight = 1f).fillMaxWidth()) {
+                    Row(modifier = Modifier.weight(weight = 1f).fillMaxWidth()) {
                         LazyColumn(
                             state = scroll,
-                            modifier = Modifier.fillMaxSize().testTag(tag = "calendar-task-list"),
+                            modifier = Modifier.weight(weight = 1f).fillMaxHeight().testTag(tag = "calendar-task-list"),
                             contentPadding = PaddingValues(bottom = 12.dp),
                         ) {
                             items(items = events, key = CalendarItem::key) { item ->
-                                CalendarDayEntry(
+                                CalendarSidebarEntry(
                                     item = item,
                                     state = state,
                                     drag = drag,
@@ -204,23 +199,22 @@ internal fun CalendarSidebar(
                                 )
                             }
                             items(items = tasks, key = Task::key) { task ->
-                                val item = CalendarItem.TaskItem(task = task)
-                                CalendarTaskRow(
-                                    item = item,
-                                    group = groupsById[task.groupId],
-                                    today = state.today,
-                                    enabled = task.id !in state.pendingTaskUpdates && state.pendingMove == null,
+                                CalendarSidebarEntry(
+                                    item = CalendarItem.TaskItem(task = task),
+                                    state = state,
                                     drag = drag,
                                     onIntent = onIntent,
+                                    onOpenTask = onOpenItem,
                                     onFilterByGroup = onFilterByGroup,
-                                    onOpen = { onOpenItem(item) },
+                                    group = groupsById[task.groupId],
+                                    inTaskList = true,
                                 )
                             }
                         }
                         if (scroll.canScrollForward || scroll.canScrollBackward) {
                             AppVerticalScrollbar(
                                 state = scroll,
-                                modifier = Modifier.align(alignment = Alignment.CenterEnd).fillMaxHeight(),
+                                modifier = Modifier.fillMaxHeight(),
                             )
                         }
                     }
@@ -269,116 +263,5 @@ private fun ActiveFilterChip(
             tint = colors.accent,
             modifier = Modifier.size(size = 16.dp),
         )
-    }
-}
-
-@Composable
-private fun CalendarTaskRow(
-    item: CalendarItem.TaskItem,
-    group: Group?,
-    today: LocalDate,
-    enabled: Boolean,
-    drag: CalendarDragState,
-    onIntent: (CalendarIntent) -> Unit,
-    onOpen: () -> Unit,
-    onFilterByGroup: (Int) -> Unit,
-) {
-    val task = item.task
-    val completionDescription = stringResource(
-        if (task.isCompleted) Res.string.mark_incomplete else Res.string.complete_task,
-        task.name,
-    )
-    val colors = AppTheme.colors
-    val quickDelete = task.quickDeleteIntent()
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 60.dp)
-            .testTag(tag = "calendar-list-task-${task.key}")
-            .graphicsLayer { alpha = if (drag.item?.key == item.key) 0.25f else 1f }
-            .calendarTaskDrag(task = item, dragState = drag, enabled = enabled) { _, target ->
-                onIntent(item.moveTo(date = target))
-            }
-            .clickable(enabled = enabled, role = Role.Button, onClick = onOpen)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(space = 12.dp),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(size = 44.dp)
-                .toggleable(
-                    value = task.isCompleted,
-                    enabled = enabled,
-                    role = Role.Checkbox,
-                    onValueChange = {
-                        onIntent(CalendarIntent.ToggleCompleted(id = task.id, occurrenceId = task.occurrenceId))
-                    },
-                )
-                .semantics { contentDescription = completionDescription },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = if (task.isCompleted) AppIcons.Checked else AppIcons.Unchecked,
-                contentDescription = null,
-                tint = if (task.isCompleted) colors.accent else colors.muted,
-                modifier = Modifier.size(size = 24.dp),
-            )
-        }
-        Column(
-            modifier = Modifier.weight(weight = 1f),
-            verticalArrangement = Arrangement.spacedBy(space = 2.dp),
-        ) {
-            CalendarTaskHeader(
-                taskName = task.name,
-                enabled = enabled,
-                onQuickDelete = quickDelete?.let { intent -> { onIntent(intent) } },
-            ) {
-                CalendarTaskTitle(
-                    text = task.name,
-                    isCompleted = task.isCompleted,
-                    style = AppTheme.typography.body,
-                )
-                if (task.description.isNotBlank()) {
-                    Text(
-                        text = task.description,
-                        color = colors.muted,
-                        style = AppTheme.typography.small,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
-            ) {
-                Box(modifier = Modifier.weight(weight = 1f)) {
-                    if (group != null) {
-                        CalendarGroupLabel(group = group, enabled = enabled, onFilterByGroup = onFilterByGroup)
-                    }
-                }
-                if (!task.isCompleted) {
-                    task.dueDate?.let { date ->
-                        Text(
-                            text = if (date.year == today.year) {
-                                AppTheme.dates.dateWithWeekday.format(value = date)
-                            } else {
-                                AppTheme.dates.dateWithYear.format(value = date)
-                            },
-                            modifier = Modifier.quickFilterClick(
-                                enabled = enabled,
-                                onClickLabel = stringResource(resource = Res.string.filter_by_date),
-                            ) {
-                                onIntent(CalendarIntent.FilterByDate(date = date))
-                            },
-                            color = if (date < today) colors.danger else colors.muted,
-                            style = AppTheme.typography.small,
-                            maxLines = 1,
-                        )
-                    }
-                }
-            }
-        }
     }
 }

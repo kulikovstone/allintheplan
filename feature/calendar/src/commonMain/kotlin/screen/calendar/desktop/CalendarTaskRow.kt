@@ -79,7 +79,7 @@ internal fun CalendarTaskTitle(text: String, isCompleted: Boolean, style: TextSt
 }
 
 @Composable
-internal fun CalendarTaskHeader(
+private fun CalendarTaskHeader(
     taskName: String,
     enabled: Boolean,
     onQuickDelete: (() -> Unit)?,
@@ -103,6 +103,7 @@ internal fun CalendarTaskRow(
     onToggle: (Int) -> Unit,
     modifier: Modifier = Modifier,
     dense: Boolean = false,
+    inTaskList: Boolean = false,
     enabled: Boolean = true,
     dragging: Boolean = false,
     date: LocalDate? = task.dueDate,
@@ -152,13 +153,29 @@ internal fun CalendarTaskRow(
     )
     val titleStyle = calendarTaskTitleStyle(dense = dense)
     val overdue = !task.isCompleted && task.dueDate?.let { date -> date < today } == true
-    Column(modifier = modifier.graphicsLayer { alpha = if (dragging) 0.25f else 1f }) {
+    val dueDate = if (inTaskList && !task.isCompleted) task.dueDate else null
+    val openTask = Modifier.clickable(
+        interactionSource = interactionSource,
+        indication = null,
+        enabled = enabled,
+        role = Role.Button,
+    ) { onOpenTask(task.id) }
+    val openTitle = Modifier.fillMaxWidth().then(other = if (inTaskList) Modifier else openTask)
+    Column(
+        modifier = modifier
+            .graphicsLayer { alpha = if (dragging) 0.25f else 1f }
+            .then(other = if (inTaskList) openTask else Modifier),
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(shape = if (dense) RoundedCornerShape(size = 8.dp) else RectangleShape)
                 .then(
-                    other = if (overdue) Modifier.background(color = colors.overdueTaskBackground) else Modifier
+                    other = if (overdue && !inTaskList) {
+                        Modifier.background(color = colors.overdueTaskBackground)
+                    } else {
+                        Modifier
+                    }
                 )
                 .hoverable(interactionSource = interactionSource, enabled = enabled)
                 .indication(interactionSource = interactionSource, indication = LocalIndication.current)
@@ -229,26 +246,16 @@ internal fun CalendarTaskRow(
                 ),
             ) {
                 CalendarTaskHeader(taskName = task.name, enabled = enabled, onQuickDelete = onQuickDelete) {
-                    val openTaskModifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(
-                            interactionSource = interactionSource,
-                            indication = null,
-                            enabled = enabled,
-                            role = Role.Button,
-                        ) {
-                            onOpenTask(task.id)
-                        }
                     CalendarTaskTitle(
                         text = task.name,
                         isCompleted = task.isCompleted,
                         style = titleStyle,
-                        modifier = openTaskModifier,
+                        modifier = openTitle,
                     )
                     if (!dense && task.description.isNotBlank()) {
                         Text(
                             text = task.description,
-                            modifier = openTaskModifier,
+                            modifier = openTitle,
                             color = colors.muted,
                             style = AppTheme.typography.small.copy(lineHeightStyle = lineHeightStyle),
                             maxLines = 2,
@@ -256,13 +263,39 @@ internal fun CalendarTaskRow(
                         )
                     }
                 }
-                if (!dense && group != null) {
-                    CalendarGroupLabel(
-                        group = group,
-                        enabled = enabled,
-                        onFilterByGroup = onFilterByGroup,
-                        style = AppTheme.typography.small.copy(lineHeightStyle = lineHeightStyle),
-                    )
+                if (!dense && (group != null || dueDate != null)) {
+                    val style = AppTheme.typography.small.copy(lineHeightStyle = lineHeightStyle)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(space = 8.dp),
+                    ) {
+                        Box(modifier = Modifier.weight(weight = 1f)) {
+                            if (group != null) {
+                                CalendarGroupLabel(
+                                    group = group,
+                                    enabled = enabled,
+                                    onFilterByGroup = onFilterByGroup,
+                                    style = style,
+                                )
+                            }
+                        }
+                        if (dueDate != null) {
+                            Text(
+                                text = if (dueDate.year == today.year) {
+                                    AppTheme.dates.dateWithWeekday.format(value = dueDate)
+                                } else {
+                                    AppTheme.dates.dateWithYear.format(value = dueDate)
+                                },
+                                modifier = Modifier.quickFilterClick(
+                                    enabled = enabled && onFilterByDate != null,
+                                    onClickLabel = stringResource(resource = Res.string.filter_by_date),
+                                ) { onFilterByDate?.invoke(dueDate) },
+                                color = if (overdue) colors.danger else colors.muted,
+                                style = style,
+                                maxLines = 1,
+                            )
+                        }
+                    }
                 }
             }
         }
